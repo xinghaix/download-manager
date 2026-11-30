@@ -486,14 +486,91 @@
     <img src={resolvedIconUrl ?? undefined} alt="" draggable="false" />
   </div>
   <div class="file-content">
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <span
-      class="filename"
-      onclick={() => leftClickFile && openfile(item)}
-      oncontextmenu={handleFilenameContextMenu}
-    >
-      {item.basename}
-    </span>
+    <div class="filename-row">
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <span
+        class="filename"
+        onclick={() => leftClickFile && openfile(item)}
+        oncontextmenu={handleFilenameContextMenu}
+      >
+        {item.basename}
+      </span>
+      <div class="content-operator-wrapper">
+        <div class="content-operator">
+          {#if canCopyUrl}
+            <button
+              type="button"
+              class="icon-button"
+              class:is-copied={copiedUrl}
+              aria-label={i18data.copyDownloadUrl}
+              onmouseenter={(e) => onActionEnter(e, i18data.copyDownloadUrl)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => handleCopyUrlButton(e))}
+            >
+              <Icon name={copiedUrl ? 'Check' : 'Link'} />
+            </button>
+          {/if}
+          {#if canOpenFolder}
+            <button
+              type="button"
+              class="icon-button"
+              aria-label={i18data.openFileInFolder}
+              onmouseenter={(e) => onActionEnter(e, i18data.openFileInFolder)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => showInFolder(item))}
+            >
+              <Icon name="FolderOpened" />
+            </button>
+          {/if}
+          {#if item.state === 'in_progress'}
+            <button
+              type="button"
+              class="icon-button"
+              aria-label={item.paused ? i18data.resume : i18data.pause}
+              onmouseenter={(e) => onActionEnter(e, item.paused ? i18data.resume : i18data.pause)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => pauseOrResume(item))}
+            >
+              <Icon name={item.paused ? 'VideoPlay' : 'VideoPause'} />
+            </button>
+          {/if}
+          {#if canRemove}
+            <button
+              type="button"
+              class="icon-button"
+              aria-label={i18data.delete}
+              onmouseenter={(e) => onActionEnter(e, i18data.delete)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => remove(item))}
+            >
+              <Icon name="Delete" />
+            </button>
+          {/if}
+          {#if canRetry}
+            <button
+              type="button"
+              class="icon-button"
+              aria-label={i18data.retry}
+              onmouseenter={(e) => onActionEnter(e, i18data.retry)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => retryDownload(item))}
+            >
+              <Icon name="RefreshRight" />
+            </button>
+          {/if}
+          <button
+            type="button"
+            class="icon-button"
+            aria-label={i18data.erase}
+            onmouseenter={(e) => onActionEnter(e, i18data.erase)}
+            onmouseleave={onActionLeave}
+            onclick={(e) => onActionClick(e, () => erase(item))}
+          >
+            <Icon name="Close" />
+          </button>
+        </div>
+      </div>
+    </div>
     {#if showDownloadUrl}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <span
@@ -561,81 +638,6 @@
           </span>
         </div>
       {/if}
-    </div>
-  </div>
-  <div class="content-operator-wrapper">
-    <div class="content-operator">
-      {#if canCopyUrl}
-        <button
-          type="button"
-          class="icon-button"
-          class:is-copied={copiedUrl}
-          aria-label={i18data.copyDownloadUrl}
-          onmouseenter={(e) => onActionEnter(e, i18data.copyDownloadUrl)}
-          onmouseleave={onActionLeave}
-          onclick={(e) => onActionClick(e, () => handleCopyUrlButton(e))}
-        >
-          <Icon name={copiedUrl ? 'Check' : 'Link'} />
-        </button>
-      {/if}
-      {#if canOpenFolder}
-        <button
-          type="button"
-          class="icon-button"
-          aria-label={i18data.openFileInFolder}
-          onmouseenter={(e) => onActionEnter(e, i18data.openFileInFolder)}
-          onmouseleave={onActionLeave}
-          onclick={(e) => onActionClick(e, () => showInFolder(item))}
-        >
-          <Icon name="FolderOpened" />
-        </button>
-      {/if}
-      {#if item.state === 'in_progress'}
-        <button
-          type="button"
-          class="icon-button"
-          aria-label={item.paused ? i18data.resume : i18data.pause}
-          onmouseenter={(e) => onActionEnter(e, item.paused ? i18data.resume : i18data.pause)}
-          onmouseleave={onActionLeave}
-          onclick={(e) => onActionClick(e, () => pauseOrResume(item))}
-        >
-          <Icon name={item.paused ? 'VideoPlay' : 'VideoPause'} />
-        </button>
-      {/if}
-      {#if canRemove}
-        <button
-          type="button"
-          class="icon-button"
-          aria-label={i18data.delete}
-          onmouseenter={(e) => onActionEnter(e, i18data.delete)}
-          onmouseleave={onActionLeave}
-          onclick={(e) => onActionClick(e, () => remove(item))}
-        >
-          <Icon name="Delete" />
-        </button>
-      {/if}
-      {#if canRetry}
-        <button
-          type="button"
-          class="icon-button"
-          aria-label={i18data.retry}
-          onmouseenter={(e) => onActionEnter(e, i18data.retry)}
-          onmouseleave={onActionLeave}
-          onclick={(e) => onActionClick(e, () => retryDownload(item))}
-        >
-          <Icon name="RefreshRight" />
-        </button>
-      {/if}
-      <button
-        type="button"
-        class="icon-button"
-        aria-label={i18data.erase}
-        onmouseenter={(e) => onActionEnter(e, i18data.erase)}
-        onmouseleave={onActionLeave}
-        onclick={(e) => onActionClick(e, () => erase(item))}
-      >
-        <Icon name="Close" />
-      </button>
     </div>
   </div>
 </div>
@@ -726,6 +728,13 @@
     flex-direction: column;
     justify-content: center;
     padding: 6px 10px 6px 0;
+  }
+
+  /* 文件名称行 */
+  .file .filename-row {
+    position: relative;
+    height: 20px;
+    flex-shrink: 0;
   }
 
   /* 文件名称 */
@@ -882,17 +891,14 @@
   /* 内容栏 操作按钮 父元素 */
   .file .content-operator-wrapper {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: calc(50% + 1px);
+    right: -2px;
+    transform: translateY(-50%);
     height: 22px;
     padding-left: 16px;
     background-image: linear-gradient(90deg, transparent 0, var(--file-surface-color) 24%);
     z-index: 1;
     display: none;
-  }
-
-  .file.compact .content-operator-wrapper {
-    top: 5px;
   }
 
   .file:hover .content-operator-wrapper {

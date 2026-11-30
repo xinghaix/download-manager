@@ -769,7 +769,20 @@
                                 {/if}
                               </div>
                               <div class="file-content">
-                                <span class="filename">{file.name}</span>
+                                <div class="filename-row">
+                                  <span class="filename">{file.name}</span>
+                                  <div class="content-operator-wrapper">
+                                    <div class="content-operator">
+                                      {#if showCopyUrlButton}
+                                        <span class="icon-button"><Icon name="Link" /></span>
+                                      {/if}
+                                      <span class="icon-button"><Icon name="FolderOpened" /></span>
+                                      <span class="icon-button"><Icon name="VideoPause" /></span>
+                                      <span class="icon-button"><Icon name="RefreshRight" /></span>
+                                      <span class="icon-button"><Icon name="Close" /></span>
+                                    </div>
+                                  </div>
+                                </div>
                                 {#if showDownloadUrl}
                                   <span class="file-url">{file.url}</span>
                                 {/if}
@@ -794,17 +807,6 @@
                                       <span class="size small-size">{file.total}</span>
                                     </div>
                                   {/if}
-                                </div>
-                              </div>
-                              <div class="content-operator-wrapper">
-                                <div class="content-operator">
-                                  {#if showCopyUrlButton}
-                                    <span class="icon-button"><Icon name="Link" /></span>
-                                  {/if}
-                                  <span class="icon-button"><Icon name="FolderOpened" /></span>
-                                  <span class="icon-button"><Icon name="VideoPause" /></span>
-                                  <span class="icon-button"><Icon name="RefreshRight" /></span>
-                                  <span class="icon-button"><Icon name="Close" /></span>
                                 </div>
                               </div>
                             </div>
@@ -1448,6 +1450,12 @@
     padding: 6px 10px 6px 0;
   }
 
+  .popup-preview .file .filename-row {
+    position: relative;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
   .popup-preview .file .filename {
     display: block;
     height: 20px;
@@ -1524,17 +1532,14 @@
 
   .popup-preview .file .content-operator-wrapper {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: calc(50% + 1px);
+    right: -2px;
+    transform: translateY(-50%);
     height: 22px;
     padding-left: 16px;
     background-image: linear-gradient(90deg, transparent 0, var(--file-surface-color) 24%);
     z-index: 1;
     display: none;
-  }
-
-  .popup-preview .file.compact .content-operator-wrapper {
-    top: 5px;
   }
 
   .popup-preview .file .content-operator {
