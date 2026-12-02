@@ -283,6 +283,10 @@
     "message": "Menyimpan unduhan otomatis ke subfolder di dalam folder Unduhan berdasarkan ekstensi file atau domain sumber (nonaktif secara default). Aturan domain diprioritaskan secara default.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Karena keterbatasan browser, mengaktifkan fitur ini dapat berkonflik dengan ekstensi unduhan lain yang mengganti nama file. Biarkan nonaktif jika Anda menggunakan ekstensi semacam itu.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Aturan ekstensi",
     "description": "Plugin settings description"

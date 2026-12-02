@@ -283,6 +283,10 @@
     "message": "บันทึกไฟล์ที่ดาวน์โหลดไปยังโฟลเดอร์ย่อยภายในโฟลเดอร์ดาวน์โหลดโดยอัตโนมัติตามนามสกุลไฟล์หรือโดเมนต้นทาง (ปิดอยู่โดยค่าเริ่มต้น) โดยค่าเริ่มต้นจะให้ความสำคัญกับกฎโดเมนก่อน",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "เนื่องจากข้อจำกัดของเบราว์เซอร์ การเปิดใช้งานอาจขัดแย้งกับส่วนขยายดาวน์โหลดอื่นที่เปลี่ยนชื่อไฟล์อัตโนมัติ แนะนำให้ปิดไว้หากคุณใช้ส่วนขยายเหล่านั้นร่วมด้วย",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "กฎตามนามสกุลไฟล์",
     "description": "Plugin settings description"

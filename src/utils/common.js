@@ -303,6 +303,7 @@ const common = {
     this.i18data.fileRoutingSetting = this.loadI18nMessage('fileRoutingSetting')
     this.i18data.fileRoutingEnableSetting = this.loadI18nMessage('fileRoutingEnableSetting')
     this.i18data.fileRoutingDescription = this.loadI18nMessage('fileRoutingDescription')
+    this.i18data.fileRoutingCompatNote = this.loadI18nMessage('fileRoutingCompatNote')
     this.i18data.fileRoutingRulesSetting = this.loadI18nMessage('fileRoutingRulesSetting')
     this.i18data.fileRoutingFolderLabel = this.loadI18nMessage('fileRoutingFolderLabel')
     this.i18data.fileRoutingExtensionsLabel = this.loadI18nMessage('fileRoutingExtensionsLabel')

@@ -283,6 +283,10 @@
     "message": "Salva automaticamente i download in sottocartelle della cartella Download in base all'estensione o al dominio di origine (disattivato per impostazione predefinita). I domini hanno priorità predefinita.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "A causa delle limitazioni del browser, attivare questa opzione potrebbe entrare in conflitto con altre estensioni di download che rinominano i file. Mantienila disattivata se usi tali estensioni.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Regole per estensione",
     "description": "Plugin settings description"

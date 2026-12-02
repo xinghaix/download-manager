@@ -283,6 +283,10 @@
     "message": "Guarda automáticamente las descargas en subcarpetas dentro de Descargas según su extensión o dominio de origen (desactivado por defecto). Las reglas de dominio tienen prioridad predeterminada.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Debido a limitaciones del navegador, activar esta opción puede generar conflictos con otras extensiones de descarga que renombran archivos. Mantenla desactivada si usas este tipo de extensiones.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Reglas por extensión",
     "description": "Plugin settings description"

@@ -1085,6 +1085,12 @@
             <Switch checked={downloadFileRoutingEnabled} ariaLabel={i18data.fileRoutingEnableSetting} onchange={updateFileRoutingEnabled} />
           </div>
         </div>
+        {#if i18data.fileRoutingCompatNote}
+          <div class="file-routing-compat-note" role="note">
+            <Icon name="InfoFilled" size="13px" class="file-routing-compat-icon" />
+            <span>{i18data.fileRoutingCompatNote}</span>
+          </div>
+        {/if}
         <hr class="divider" />
         <div class="item">
           <div class="content">
@@ -1894,6 +1900,25 @@
   /* 文件分类下载表格 */
   .file-routing-card {
     max-width: 920px;
+  }
+
+  .file-routing-compat-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: var(--opt-radius-control, 6px);
+    background-color: var(--opt-surface-subtle, #f8fafc);
+    border: 1px solid var(--opt-border-subtle, #edf1f7);
+    color: var(--opt-text-muted, #5b6472);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .file-routing-compat-note :global(.file-routing-compat-icon) {
+    margin-top: 2px;
+    color: var(--opt-accent, #409eff);
   }
 
   .file-routing-toolbar {

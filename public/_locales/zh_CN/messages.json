@@ -283,6 +283,10 @@
     "message": "根据来源域名或文件后缀，将下载自动保存到默认下载目录下的指定子文件夹（默认关闭）。默认优先匹配域名规则。",
     "description": "插件设置细节说明"
   },
+  "fileRoutingCompatNote": {
+    "message": "受浏览器机制限制，开启后可能会与其他支持自动重命名的下载扩展发生冲突；如同时使用此类扩展，建议保持关闭。",
+    "description": "文件自动分类兼容性提示"
+  },
   "fileRoutingRulesSetting": {
     "message": "后缀分类规则",
     "description": "插件设置说明"

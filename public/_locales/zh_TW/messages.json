@@ -283,6 +283,10 @@
     "message": "依據來源網域或副檔名，自動將下載儲存至預設下載目錄下的指定子資料夾（預設關閉）。預設優先套用網域規則。",
     "description": "插件設置細節說明"
   },
+  "fileRoutingCompatNote": {
+    "message": "受瀏覽器機制限制，啟用後可能會與其他支援自動重新命名的下載擴充功能發生衝突；若同時使用此類擴充功能，建議保持關閉。",
+    "description": "檔案自動分類相容性提示"
+  },
   "fileRoutingRulesSetting": {
     "message": "副檔名分類規則",
     "description": "擴充功能設定說明"

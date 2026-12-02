@@ -283,6 +283,10 @@
     "message": "Speichert Downloads je nach Dateiendung oder Quelldomain automatisch in Unterordnern des Standard-Download-Ordners (standardmäßig aus). Domain-Regeln haben standardmäßig Vorrang.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Aufgrund von Browser-Einschränkungen kann diese Option mit anderen Download-Erweiterungen kollidieren, die Dateien umbenennen. Lassen Sie sie deaktiviert, wenn Sie solche Erweiterungen verwenden.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Endungsregeln",
     "description": "Plugin settings description"

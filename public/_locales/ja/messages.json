@@ -283,6 +283,10 @@
     "message": "拡張子やダウンロード元ドメインに応じて、既定のダウンロードフォルダ配下のサブフォルダへ自動保存します（既定ではオフ）。デフォルトはドメインルール優先です。",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "ブラウザの仕様上、有効にするとファイル名を自動変更する他のダウンロード拡張機能と競合する場合があります。そのような拡張機能を併用している場合はオフのままにしてください。",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "拡張子ルール",
     "description": "プラグイン設定の説明"

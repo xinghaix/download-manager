@@ -283,6 +283,10 @@
     "message": "Automatically save downloads into subfolders under your default Downloads directory based on file extension or source domain (off by default). Domain rules take priority over extension rules unless changed.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Due to browser limitations, enabling this may conflict with other download extensions that rename files. Keep it off if you use such extensions.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Extension rules",
     "description": "Plugin settings description"

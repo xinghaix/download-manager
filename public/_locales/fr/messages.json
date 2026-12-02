@@ -283,6 +283,10 @@
     "message": "Enregistre automatiquement les fichiers dans des sous-dossiers du dossier Téléchargements selon l'extension ou le domaine source (désactivé par défaut). Les règles de domaine ont la priorité par défaut.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "En raison des limites du navigateur, activer cette option peut entrer en conflit avec d'autres extensions de téléchargement qui renomment les fichiers. Laissez-la désactivée si vous utilisez de telles extensions.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Règles par extension",
     "description": "Description des paramètres du plugin"

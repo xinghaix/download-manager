@@ -283,6 +283,10 @@
     "message": "Tự động lưu tệp vào thư mục con trong thư mục Tải xuống mặc định theo phần mở rộng hoặc tên miền nguồn (mặc định tắt). Quy tắc tên miền được ưu tiên theo mặc định.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Do giới hạn của trình duyệt, việc bật tính năng này có thể xung đột với các tiện ích tải xuống khác có chức năng đổi tên tệp. Hãy giữ tắt nếu bạn đang dùng các tiện ích như vậy.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Quy tắc theo phần mở rộng",
     "description": "Plugin settings description"

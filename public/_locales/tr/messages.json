@@ -283,6 +283,10 @@
     "message": "İndirilenleri dosya uzantısına veya kaynak alan adına göre varsayılan İndirilenler klasörü altındaki alt klasörlere kaydeder (varsayılan kapalı). Alan adı kuralları önceliklidir.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Tarayıcı kısıtlamaları nedeniyle bu özelliği açmak, dosya adını otomatik değiştiren diğer indirme uzantılarıyla çakışabilir. Bu tür uzantılar kullanıyorsanız kapalı tutmanız önerilir.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Uzantı kuralları",
     "description": "Plugin settings description"

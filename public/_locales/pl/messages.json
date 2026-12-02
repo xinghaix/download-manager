@@ -283,6 +283,10 @@
     "message": "Automatycznie zapisuje pobierane pliki w podfolderach folderu Pobrane na podstawie rozszerzenia lub domeny źródłowej (domyślnie wyłączone). Domyślnie pierwszeństwo mają reguły domen.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Ze względu na ograniczenia przeglądarki włączenie tej opcji może powodować konflikty z innymi rozszerzeniami do pobierania zmieniającymi nazwy plików. Pozostaw ją wyłączoną, jeśli korzystasz z takich rozszerzeń.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Reguły rozszerzeń",
     "description": "Plugin settings description"

@@ -283,6 +283,10 @@
     "message": "Автоматично зберігає завантаження у підпапки стандартної папки завантажень за розширенням або доменом джерела (типово вимкнено). Типово пріоритет мають правила доменів.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Через обмеження браузера ввімкнення цієї опції може конфліктувати з іншими розширеннями для завантажень, які перейменовують файли. Залиште її вимкненою, якщо користуєтеся такими розширеннями.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Правила за розширеннями",
     "description": "Plugin settings description"

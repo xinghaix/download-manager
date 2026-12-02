@@ -43,6 +43,7 @@ let iconAppearanceCache = null
 let iconAppearancePromise = null
 let confirmNotificationSeq = 0
 let contextMenuQueue = Promise.resolve()
+let fileRoutingListenerQueue = Promise.resolve()
 let notifiedEventsQueue = Promise.resolve()
 let notificationStackQueue = Promise.resolve()
 
@@ -60,11 +61,17 @@ chrome.runtime.onStartup.addListener(() => {
   ensureBrowserDownloadUiDisabled(true).catch(error => {
     console.warn('Disable download UI on startup failed:', error)
   })
+  syncDownloadFileRoutingListener({ forceClearLazy: true }).catch(error => {
+    console.warn('Sync download file routing listener on startup failed:', error)
+  })
 })
 
 chrome.runtime.onInstalled.addListener(() => {
   ensureBrowserDownloadUiDisabled(true).catch(error => {
     console.warn('Disable download UI on installed failed:', error)
+  })
+  syncDownloadFileRoutingListener({ forceClearLazy: true }).catch(error => {
+    console.warn('Sync download file routing listener on installed failed:', error)
   })
 })
 
@@ -83,6 +90,9 @@ async function initialize() {
 
     // 禁用浏览器原生下载 UI
     await ensureBrowserDownloadUiDisabled(true)
+
+    // 按当前配置同步文件自动分类监听（默认关闭时不挂载，避免触发 Chromium 命名冲突）
+    await syncDownloadFileRoutingListener({ forceClearLazy: true })
 
     // 初始化下载进度
     handleDownloadingNumber(0)
@@ -166,9 +176,19 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   })
 })
 
-chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
+function handleDeterminingFilename(item, suggest) {
   ;(async () => {
-    const filename = await getSuggestedRoutingFilename(item)
+    const { enabled, filename } = await resolveSuggestedRoutingResult(item)
+    if (!enabled) {
+      // 防御性清理：若关闭后仍有残留监听被触发，移除监听即可直接释放下载，
+      // 避免调用无参 suggest() 触发 Chromium 的空文件名覆盖问题
+      if (chrome.downloads && chrome.downloads.onDeterminingFilename) {
+        detachDownloadFileRoutingListener(true)
+        return
+      }
+      suggest()
+      return
+    }
     if (filename) {
       suggest({ filename })
       return
@@ -180,6 +200,55 @@ chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
   })
 
   return true
+}
+
+function attachDownloadFileRoutingListener() {
+  if (!chrome.downloads || !chrome.downloads.onDeterminingFilename) {
+    return
+  }
+  const eventApi = chrome.downloads.onDeterminingFilename
+  if (!eventApi.hasListener(handleDeterminingFilename)) {
+    eventApi.addListener(handleDeterminingFilename)
+  }
+}
+
+function detachDownloadFileRoutingListener(forceClearLazy = false) {
+  if (!chrome.downloads || !chrome.downloads.onDeterminingFilename) {
+    return
+  }
+  const eventApi = chrome.downloads.onDeterminingFilename
+  if (eventApi.hasListener(handleDeterminingFilename)) {
+    eventApi.removeListener(handleDeterminingFilename)
+    return
+  }
+  if (forceClearLazy) {
+    // Service Worker 重启或升级后当前实例可能尚未挂载监听，但浏览器仍保留持久化的 lazy listener；
+    // 先挂载再立即移除可触发浏览器同步清理 lazy listener。
+    eventApi.addListener(handleDeterminingFilename)
+    eventApi.removeListener(handleDeterminingFilename)
+  }
+}
+
+function enqueueFileRoutingListenerUpdate(task) {
+  fileRoutingListenerQueue = fileRoutingListenerQueue
+    .catch(() => {})
+    .then(task)
+  return fileRoutingListenerQueue
+}
+
+function syncDownloadFileRoutingListener({ forceClearLazy = false } = {}) {
+  return enqueueFileRoutingListenerUpdate(async () => {
+    const enabled = Boolean(await storage.get('download_file_routing_enabled'))
+    if (enabled) {
+      attachDownloadFileRoutingListener()
+    } else {
+      detachDownloadFileRoutingListener(forceClearLazy)
+    }
+  })
+}
+
+syncDownloadFileRoutingListener().catch(error => {
+  console.warn('Sync download file routing listener on boot failed:', error)
 })
 
 // 通知按钮点击
@@ -396,23 +465,25 @@ function prepareRuntimeDownloadItem(item) {
   return item
 }
 
-async function getSuggestedRoutingFilename(item) {
-  const enabled = await storage.get('download_file_routing_enabled')
+async function resolveSuggestedRoutingResult(item) {
+  const settings = await storage.getMany([
+    'download_file_routing_enabled',
+    'download_file_routing_rules',
+    'download_domain_routing_rules',
+    'download_routing_precedence'
+  ])
+  const enabled = Boolean(settings && settings.download_file_routing_enabled)
   if (!enabled || !item) {
-    return null
+    return { enabled, filename: null }
   }
 
-  const [extensionRules, domainRules, precedence] = await Promise.all([
-    storage.get('download_file_routing_rules'),
-    storage.get('download_domain_routing_rules'),
-    storage.get('download_routing_precedence')
-  ])
-
-  return resolveRoutingFilename(item, {
-    extensionRules,
-    domainRules,
-    precedence
+  const filename = resolveRoutingFilename(item, {
+    extensionRules: settings.download_file_routing_rules,
+    domainRules: settings.download_domain_routing_rules,
+    precedence: settings.download_routing_precedence
   })
+
+  return { enabled: true, filename }
 }
 
 async function getDownloadById(id) {
@@ -1358,25 +1429,38 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     invalidateIconAppearanceCache()
   }
 
-  if (!changes.download_context_menus && !changes.download_context_menu_contexts && !(areaName === 'sync' && changes.sync)) {
+  const syncModeChanged = areaName === 'sync' && Object.prototype.hasOwnProperty.call(changes, 'sync')
+  const contextMenusChanged = Object.prototype.hasOwnProperty.call(changes, 'download_context_menus') ||
+    Object.prototype.hasOwnProperty.call(changes, 'download_context_menu_contexts')
+  const fileRoutingChanged = Object.prototype.hasOwnProperty.call(changes, 'download_file_routing_enabled')
+
+  if (!contextMenusChanged && !fileRoutingChanged && !syncModeChanged) {
     return
   }
 
   ;(async () => {
+    // 等待当前同步事件派发完成，确保 storage.js 中的 sync 缓存已完成更新
+    await Promise.resolve()
     const useSync = await storage.getSyncPreference()
     const activeArea = useSync ? 'sync' : 'local'
-    if (areaName !== activeArea && !(areaName === 'sync' && changes.sync)) {
+    if (areaName !== activeArea && !syncModeChanged) {
       return
     }
 
-    const enabled = await storage.get('download_context_menus')
-    if (enabled) {
-      await createDownloadContextMenus()
-    } else {
-      await removeDownloadContextMenus()
+    if (contextMenusChanged || syncModeChanged) {
+      const enabled = await storage.get('download_context_menus')
+      if (enabled) {
+        await createDownloadContextMenus()
+      } else {
+        await removeDownloadContextMenus()
+      }
+    }
+
+    if (fileRoutingChanged || syncModeChanged) {
+      await syncDownloadFileRoutingListener({ forceClearLazy: true })
     }
   })().catch(error => {
-    console.warn('Sync context menus on storage change failed:', error)
+    console.warn('Sync background settings on storage change failed:', error)
   })
 })
 

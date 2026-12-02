@@ -283,6 +283,10 @@
     "message": "Slaat downloads automatisch op in submappen van je standaard downloadmap op basis van extensie of brondomein (standaard uit). Domeinregels hebben standaard voorrang.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Vanwege browserbeperkingen kan deze optie conflicteren met andere downloadextensies die bestanden hernoemen. Laat deze uitgeschakeld als je zulke extensies gebruikt.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Extensieregels",
     "description": "Plugin settings description"

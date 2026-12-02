@@ -283,6 +283,10 @@
     "message": "Salva downloads automaticamente em subpastas dentro de Downloads conforme a extensão ou o domínio de origem (desativado por padrão). Regras de domínio têm prioridade padrão.",
     "description": "Plugin setting detail description"
   },
+  "fileRoutingCompatNote": {
+    "message": "Devido a limitações do navegador, ativar esta opção pode causar conflitos com outras extensões de download que renomeiam arquivos. Mantenha-a desativada se você usa esse tipo de extensão.",
+    "description": "Compatibility note for auto folder routing"
+  },
   "fileRoutingRulesSetting": {
     "message": "Regras por extensão",
     "description": "Plugin settings description"
