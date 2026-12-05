@@ -583,7 +583,8 @@ async function getDownloadsProjection() {
     seq: typeof projection.seq === 'number' ? projection.seq : 0,
     updatedAt: typeof projection.updatedAt === 'number' ? projection.updatedAt : 0,
     itemsById: pruneProjectionItems(projection.itemsById && typeof projection.itemsById === 'object' ? projection.itemsById : {}),
-    removedIds: Array.isArray(projection.removedIds) ? projection.removedIds : [],
+    // removedIds 是单次写入的增量，沿用旧值会在每次写入时重复广播并不断累积
+    removedIds: [],
     summary: projection.summary && typeof projection.summary === 'object' ? projection.summary : {
       anyInProgress: false,
       anyInDangerous: false,
