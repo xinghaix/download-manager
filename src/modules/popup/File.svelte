@@ -634,7 +634,7 @@
         </div>
         <div class="cell right common">
           <span class="endTime small-size">
-            {item.formattedTime || formatEndTime(item.endTime || item.startTime)}
+            {formatEndTime(item.endTime || item.startTime)}
           </span>
         </div>
       {/if}
