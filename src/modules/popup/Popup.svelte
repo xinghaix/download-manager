@@ -24,6 +24,7 @@
   const DOWNLOAD_CONFIRM_TTL_MS = 24 * 60 * 60 * 1000
   const TOOLTIP_SHOW_AFTER = 700
   const ACTIVE_DOWNLOAD_POLL_INTERVAL_MS = 500
+  const INITIAL_DOWNLOADS_LIMIT = 30
   const CHROME_DOWNLOAD_PAGE_URL = 'chrome://downloads'
   const POPUP_SETTINGS_KEYS = [
     'download_panel_page_size',
@@ -159,6 +160,15 @@
   let visibleActiveDownloadIdsSignature = ''
   let visibleDownloadRange = { start: 0, end: -1 }
   let actionTooltipTimer = null
+  let latestDownloadsProjection = null
+  let resolveHistoryReady
+  // 首次拿到完整历史时完成，无论来自启动加载还是 render()
+  const historyReadyPromise = new Promise(resolve => {
+    resolveHistoryReady = resolve
+  })
+  let bootstrapHistoryPending = true
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- 仅用于启动时过滤已删除记录，不参与响应式渲染。
+  const bootstrapRemovedDownloadIds = new Set()
 
   // 派生状态
   const filteredDownloadItems = $derived.by(() => {
@@ -194,16 +204,13 @@
   const hasResumableDownloads = $derived(resumableDownloadItems.length > 0)
   const hasCancelableDownloads = $derived(inProgressDownloadItems.length > 0)
 
-  // 组件初始化即并发预取，消除串行 IPC 瀑布
-  const bootstrapPromise = Promise.all([
-    loadThemeData().catch(error => {
-      console.warn('Load theme.json failed:', error)
-      return null
-    }),
-    storage.getMany(POPUP_SETTINGS_KEYS),
-    storage.getManySession([DOWNLOADS_PROJECTION_KEY, PENDING_POPUP_DOWNLOAD_CONFIRM_KEY])
-  ])
-  const bootstrapDownloadsPromise = queryDownloadsSnapshot()
+  const bootstrapThemePromise = loadThemeData().catch(error => {
+    console.warn('Load theme.json failed:', error)
+    return null
+  })
+  const bootstrapSettingsPromise = storage.getMany(POPUP_SETTINGS_KEYS)
+  const bootstrapSessionPromise = storage.getManySession([DOWNLOADS_PROJECTION_KEY, PENDING_POPUP_DOWNLOAD_CONFIRM_KEY])
+  const bootstrapDownloadsPromise = queryDownloadsSnapshot({ limit: INITIAL_DOWNLOADS_LIMIT })
   const bootstrapRenderId = renderRequestId
 
   // 自动调整下拉菜单位置
@@ -381,18 +388,18 @@
     }
     window.addEventListener('mousedown', pointerDownListener)
 
-    ;(async () => {
-      const [loadedThemeData, settings, sessionData] = await bootstrapPromise
+    const bootstrapUiPromise = (async () => {
+      const [settings, loadedThemeData] = await Promise.all([bootstrapSettingsPromise, bootstrapThemePromise])
       if (disposed) {
         return
       }
 
-      checkPageSize(settings.download_panel_page_size)
       themeData = loadedThemeData
       if (themeData) {
         setTheme(resolveThemeNameFromSettings(settings))
       }
 
+      checkPageSize(settings.download_panel_page_size)
       closeTooltip = typeof settings.close_tooltip === 'boolean' ? settings.close_tooltip : true
       leftClickFile = typeof settings.left_click_file === 'boolean' ? settings.left_click_file : true
       rightClickFile = typeof settings.right_click_file === 'boolean' ? settings.right_click_file : true
@@ -406,44 +413,69 @@
       popupHeaderButtonsVisible = typeof settings.popup_header_buttons_visible === 'boolean' ? settings.popup_header_buttons_visible : true
       popupHeaderButtonsOrder = normalizePopupHeaderButtonsOrder(settings.popup_header_buttons_order)
       popupHeaderButtons = normalizePopupHeaderButtons(settings.popup_header_buttons, popupHeaderButtonsOrder)
-
-      applyDownloadsProjection(sessionData && sessionData[DOWNLOADS_PROJECTION_KEY], {
-        allowInsertStates: ['in_progress']
-      })
       syncActiveDownloadsPolling()
-      const historyStartVersion = downloadUpdateVersion
+    })().catch(error => {
+      console.warn('Apply popup settings failed:', error)
+    })
 
-      void bootstrapDownloadsPromise.then(async snapshotItems => {
-        // render() 已经拿到更新的完整列表时，不能再用启动时的旧快照覆盖
-        if (disposed || renderRequestId !== bootstrapRenderId) {
-          return
-        }
+    function applyBootstrapSnapshot(snapshotItems, complete) {
+      // render() 已经拿到更新的完整列表时，不能再用启动时的旧快照覆盖
+      if (disposed || renderRequestId !== bootstrapRenderId) {
+        return false
+      }
 
-        const preparedItems = []
-        if (Array.isArray(snapshotItems)) {
-          snapshotItems.forEach(item => {
-            if (!item) {
-              return
-            }
-            prepareDownloadItem(item)
-            preparedItems.push(item)
-          })
+      const preparedItems = []
+      snapshotItems.forEach(item => {
+        if (item && !bootstrapRemovedDownloadIds.has(item.id)) {
+          prepareDownloadItem(item)
+          preparedItems.push(item)
         }
-        downloadItems = preparedItems
-        rebuildDownloadItemIndexMap(preparedItems)
-        historyLoaded = true
-
-        const projection = downloadUpdateVersion !== historyStartVersion
-          ? await storage.getSession(DOWNLOADS_PROJECTION_KEY)
-          : (sessionData && sessionData[DOWNLOADS_PROJECTION_KEY])
-        if (disposed) {
-          return
-        }
-        applyDownloadsProjection(projection, { allowInsertStates: ['in_progress'] })
-        syncActiveDownloadsPolling()
-      }).catch(error => {
-        console.warn('Apply download history failed:', error)
       })
+      downloadItems = preparedItems
+      rebuildDownloadItemIndexMap(preparedItems)
+      historyLoaded = complete
+      if (complete) {
+        resolveHistoryReady()
+      }
+      applyDownloadsProjection(latestDownloadsProjection)
+      syncActiveDownloadsPolling()
+      return true
+    }
+
+    ;(async () => {
+      // 设置与主题先生效，避免列表以默认主题绘制后再闪烁切换
+      const [snapshotItems] = await Promise.all([bootstrapDownloadsPromise, bootstrapUiPromise])
+      const complete = snapshotItems.length < INITIAL_DOWNLOADS_LIMIT
+      if (!applyBootstrapSnapshot(snapshotItems, complete) || complete) {
+        return
+      }
+
+      // 让最近记录先完成一次绘制，再查询和处理完整历史。
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
+      if (!disposed && renderRequestId === bootstrapRenderId) {
+        applyBootstrapSnapshot(await queryDownloadsSnapshot(), true)
+      }
+    })().catch(error => {
+      console.warn('Apply download history failed:', error)
+      // 启动加载失败时退回完整渲染，否则 historyReadyPromise 永远不会完成
+      if (!disposed) {
+        render().catch(renderError => console.warn('Render download history failed:', renderError))
+      }
+    }).finally(() => {
+      bootstrapHistoryPending = false
+      bootstrapRemovedDownloadIds.clear()
+    })
+
+    ;(async () => {
+      const [sessionData] = await Promise.all([bootstrapSessionPromise, bootstrapUiPromise])
+      if (disposed) {
+        return
+      }
+      if (!latestDownloadsProjection) {
+        applyDownloadsProjection(sessionData && sessionData[DOWNLOADS_PROJECTION_KEY], {
+          allowInsertStates: ['in_progress']
+        })
+      }
 
       try {
         const pendingConfirm = sessionData && sessionData[PENDING_POPUP_DOWNLOAD_CONFIRM_KEY]
@@ -469,7 +501,9 @@
       } catch (error) {
         console.warn('Consume pending popup download confirm failed:', error)
       }
-    })()
+    })().catch(error => {
+      console.warn('Apply popup session failed:', error)
+    })
 
     return () => {
       disposed = true
@@ -491,6 +525,7 @@
       return
     }
 
+    latestDownloadsProjection = projection
     downloadUpdateVersion++
 
     const removedIds = Array.isArray(projection.removedIds) ? projection.removedIds : []
@@ -502,7 +537,7 @@
       : {}
 
     Object.values(itemsById).forEach(item => {
-      if (item && !removedIdSet.has(item.id)) {
+      if (item && !removedIdSet.has(item.id) && !bootstrapRemovedDownloadIds.has(item.id)) {
         upsertDownloadItem(item, options)
       }
     })
@@ -628,6 +663,9 @@
 
   // 批量清除时 removedIds 可能包含数千个 ID，必须一次性过滤，逐个删除会导致 O(删除数 × 列表长度)
   function removeItemsByIds(ids) {
+    if (bootstrapHistoryPending) {
+      ids.forEach(id => bootstrapRemovedDownloadIds.add(id))
+    }
     ids.forEach(id => deleteCachedFileIcon(id))
     if (!ids.some(id => downloadItemIndexMap.has(id))) {
       return
@@ -861,6 +899,7 @@
     downloadItems = prepared
     rebuildDownloadItemIndexMap(prepared)
     historyLoaded = true
+    resolveHistoryReady()
     applyDownloadsProjection(projection)
     syncActiveDownloadsPolling()
   }
@@ -1398,13 +1437,16 @@
     }
   }
 
-  function batchDownloadCommand(command) {
+  async function batchDownloadCommand(command) {
     openDropdown = null
+    // 进行中的下载已由启动投影插入，暂停/取消无需等待完整历史
     if (command === 'pauseAll') {
       pauseAllDownloads()
       return
     }
     if (command === 'resumeAll') {
+      // 可续传的 interrupted 项只存在于完整历史中
+      await historyReadyPromise
       resumeAllDownloads()
       return
     }
@@ -1492,8 +1534,9 @@
     })
   }
 
-  function clearDropdownCommand(command) {
+  async function clearDropdownCommand(command) {
     openDropdown = null
+    await historyReadyPromise
     if (command === 'deleteAll') {
       requestRemoveAllFiles()
       return
