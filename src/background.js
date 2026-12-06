@@ -46,6 +46,7 @@ let contextMenuQueue = Promise.resolve()
 let fileRoutingListenerQueue = Promise.resolve()
 let notifiedEventsQueue = Promise.resolve()
 let notificationStackQueue = Promise.resolve()
+let offscreenDocumentPromise = null
 
 // Service Worker 安装
 self.addEventListener('install', () => {
@@ -55,6 +56,12 @@ self.addEventListener('install', () => {
 // Service Worker 激活
 self.addEventListener('activate', (event) => {
   event.waitUntil(initialize())
+})
+
+// 常驻 offscreen 文档让扩展渲染进程不随 Service Worker 空闲回收而退出，
+// 否则之后每次打开面板都要先启动新进程（实测约 200ms）
+ensureOffscreenDocument().catch(error => {
+  console.warn('Create offscreen document failed:', error)
 })
 
 chrome.runtime.onStartup.addListener(() => {
@@ -1093,16 +1100,23 @@ async function hasOffscreenDocument() {
   return clientsList.some((client) => client.url === offscreenUrl)
 }
 
-async function ensureOffscreenDocument() {
-  if (await hasOffscreenDocument()) {
-    return
+// 启动时与播放音频可能并发调用，共享同一次创建，避免重复 createDocument 报错
+function ensureOffscreenDocument() {
+  if (!offscreenDocumentPromise) {
+    offscreenDocumentPromise = (async () => {
+      if (await hasOffscreenDocument()) {
+        return
+      }
+      await chrome.offscreen.createDocument({
+        url: 'offscreen.html',
+        reasons: ['AUDIO_PLAYBACK', 'MATCH_MEDIA'],
+        justification: 'Play notification audio and observe system theme changes'
+      })
+    })().finally(() => {
+      offscreenDocumentPromise = null
+    })
   }
-
-  await chrome.offscreen.createDocument({
-    url: 'offscreen.html',
-    reasons: ['AUDIO_PLAYBACK', 'MATCH_MEDIA'],
-    justification: 'Play notification audio and observe system theme changes'
-  })
+  return offscreenDocumentPromise
 }
 
 function sleep(ms) {

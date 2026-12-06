@@ -16,13 +16,13 @@ if (mediaQuery.addEventListener) {
   mediaQuery.addListener(reportSystemTheme)
 }
 
+// 文档常驻后会收到面板等页面的所有消息，只响应自己的类型，其余不保留通道
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'play-audio') {
+  if (message && message.type === 'play-audio') {
     const audio = new Audio(message.file)
     audio.play().catch(error => {
       console.error('Audio playback error:', error)
     })
     sendResponse({ success: true })
   }
-  return true
 })

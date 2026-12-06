@@ -1638,6 +1638,7 @@
       <div class="search-wrapper">
         <input
           class="search-input"
+          name="search"
           type="text"
           autocomplete="off"
           aria-label="Search downloads"
@@ -1734,6 +1735,7 @@
           <div class="popover-textarea-wrap">
             <textarea
               class="popover-textarea"
+              name="download-url"
               rows="1"
               placeholder={i18data.newDownloadPlaceholder}
               bind:this={textareaRef}
