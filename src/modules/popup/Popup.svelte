@@ -536,11 +536,22 @@
       ? projection.itemsById
       : {}
 
+    const now = Date.now()
+    const newItems = []
     Object.values(itemsById).forEach(item => {
-      if (item && !removedIdSet.has(item.id) && !bootstrapRemovedDownloadIds.has(item.id)) {
-        upsertDownloadItem(item, options)
+      if (!item || removedIdSet.has(item.id) || bootstrapRemovedDownloadIds.has(item.id)) {
+        return
+      }
+      // 后台只在下次写入投影时才清理过期的已结束记录，会话存储中可能残留上千条旧项
+      if (item.state !== 'in_progress' && item.retainedUntil && item.retainedUntil <= now) {
+        return
+      }
+      const newItem = upsertDownloadItem(item, options)
+      if (newItem) {
+        newItems.push(newItem)
       }
     })
+    insertDownloadItems(newItems)
 
     syncActiveDownloadsPolling()
   }
@@ -774,31 +785,42 @@
     }
   }
 
-  function insertDownloadItem(item) {
-    let insertIndex = downloadItems.length
-    for (let i = 0; i < downloadItems.length; i++) {
-      if (item.startTime >= downloadItems[i].startTime) {
-        insertIndex = i
-        break
-      }
+  // 一次性合并两个按 startTime 降序的列表；逐项 splice 进代理数组再重建索引是 O(新增数 × 列表长度)
+  function insertDownloadItems(items) {
+    if (!items.length) {
+      return
     }
-    downloadItems.splice(insertIndex, 0, item)
-    rebuildDownloadItemIndexMap()
+    items.sort((a, b) => (a.startTime < b.startTime ? 1 : (a.startTime > b.startTime ? -1 : 0)))
+    const current = downloadItems
+    const merged = []
+    let i = 0
+    items.forEach(item => {
+      while (i < current.length && item.startTime < current[i].startTime) {
+        merged.push(current[i++])
+      }
+      merged.push(item)
+    })
+    while (i < current.length) {
+      merged.push(current[i++])
+    }
+    downloadItems = merged
+    rebuildDownloadItemIndexMap(merged)
   }
 
+  // 已存在则合并并返回 null；否则返回需要由调用方批量插入的新项
   function upsertDownloadItem(item, options = {}) {
     prepareDownloadItem(item)
     const target = getItem(item.id)
     if (target) {
       mergeDownloadItem(target, item)
-      return
+      return null
     }
 
     if (Array.isArray(options.allowInsertStates) && !options.allowInsertStates.includes(item.state)) {
-      return
+      return null
     }
 
-    insertDownloadItem(item)
+    return item
   }
 
   async function queryDownloadsSnapshot(query = null) {
@@ -983,9 +1005,7 @@
       const items = await queryDownloadsSnapshot({ ids: currentActiveIds })
       const validItems = items.filter(Boolean)
       const activeIds = new Set(validItems.map(item => item.id))
-      validItems.forEach(item => {
-        upsertDownloadItem(item)
-      })
+      insertDownloadItems(validItems.map(item => upsertDownloadItem(item)).filter(Boolean))
       const hasMissingActiveItem = currentActiveIds.some(id => !activeIds.has(id))
       if (hasMissingActiveItem) {
         await render()
