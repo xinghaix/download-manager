@@ -80,6 +80,7 @@
   let searchContent = $state('')
   let downloadUrl = $state('')
   let downloadItems = $state([])
+  let historyLoaded = $state(false)
   let showPopover = $state(false)
   let openDropdown = $state(null) // 'clear' | 'batch' | null
   let listScrollTop = $state(0)
@@ -194,16 +195,16 @@
   const hasCancelableDownloads = $derived(inProgressDownloadItems.length > 0)
 
   // 组件初始化即并发预取，消除串行 IPC 瀑布
-  const bootstrapStartVersion = downloadUpdateVersion
   const bootstrapPromise = Promise.all([
     loadThemeData().catch(error => {
       console.warn('Load theme.json failed:', error)
       return null
     }),
     storage.getMany(POPUP_SETTINGS_KEYS),
-    storage.getManySession([DOWNLOADS_PROJECTION_KEY, PENDING_POPUP_DOWNLOAD_CONFIRM_KEY]),
-    queryDownloadsSnapshot()
+    storage.getManySession([DOWNLOADS_PROJECTION_KEY, PENDING_POPUP_DOWNLOAD_CONFIRM_KEY])
   ])
+  const bootstrapDownloadsPromise = queryDownloadsSnapshot()
+  const bootstrapRenderId = renderRequestId
 
   // 自动调整下拉菜单位置
   $effect(() => {
@@ -381,7 +382,7 @@
     window.addEventListener('mousedown', pointerDownListener)
 
     ;(async () => {
-      const [loadedThemeData, settings, sessionData, snapshotItems] = await bootstrapPromise
+      const [loadedThemeData, settings, sessionData] = await bootstrapPromise
       if (disposed) {
         return
       }
@@ -406,27 +407,43 @@
       popupHeaderButtonsOrder = normalizePopupHeaderButtonsOrder(settings.popup_header_buttons_order)
       popupHeaderButtons = normalizePopupHeaderButtons(settings.popup_header_buttons, popupHeaderButtonsOrder)
 
-      const preparedItems = []
-      if (Array.isArray(snapshotItems)) {
-        snapshotItems.forEach(item => {
-          if (!item) {
-            return
-          }
-          prepareDownloadItem(item)
-          preparedItems.push(item)
-        })
-      }
-      downloadItems = preparedItems
-      rebuildDownloadItemIndexMap(preparedItems)
-
-      const projection = downloadUpdateVersion !== bootstrapStartVersion
-        ? await storage.getSession(DOWNLOADS_PROJECTION_KEY)
-        : (sessionData && sessionData[DOWNLOADS_PROJECTION_KEY])
-      if (disposed) {
-        return
-      }
-      applyDownloadsProjection(projection, { allowInsertStates: ['in_progress'] })
+      applyDownloadsProjection(sessionData && sessionData[DOWNLOADS_PROJECTION_KEY], {
+        allowInsertStates: ['in_progress']
+      })
       syncActiveDownloadsPolling()
+      const historyStartVersion = downloadUpdateVersion
+
+      void bootstrapDownloadsPromise.then(async snapshotItems => {
+        // render() 已经拿到更新的完整列表时，不能再用启动时的旧快照覆盖
+        if (disposed || renderRequestId !== bootstrapRenderId) {
+          return
+        }
+
+        const preparedItems = []
+        if (Array.isArray(snapshotItems)) {
+          snapshotItems.forEach(item => {
+            if (!item) {
+              return
+            }
+            prepareDownloadItem(item)
+            preparedItems.push(item)
+          })
+        }
+        downloadItems = preparedItems
+        rebuildDownloadItemIndexMap(preparedItems)
+        historyLoaded = true
+
+        const projection = downloadUpdateVersion !== historyStartVersion
+          ? await storage.getSession(DOWNLOADS_PROJECTION_KEY)
+          : (sessionData && sessionData[DOWNLOADS_PROJECTION_KEY])
+        if (disposed) {
+          return
+        }
+        applyDownloadsProjection(projection, { allowInsertStates: ['in_progress'] })
+        syncActiveDownloadsPolling()
+      }).catch(error => {
+        console.warn('Apply download history failed:', error)
+      })
 
       try {
         const pendingConfirm = sessionData && sessionData[PENDING_POPUP_DOWNLOAD_CONFIRM_KEY]
@@ -843,6 +860,7 @@
     })
     downloadItems = prepared
     rebuildDownloadItemIndexMap(prepared)
+    historyLoaded = true
     applyDownloadsProjection(projection)
     syncActiveDownloadsPolling()
   }
@@ -1789,7 +1807,7 @@
       {/snippet}
     </VirtualList>
 
-    {#if filteredDownloadItems.length === 0}
+    {#if historyLoaded && filteredDownloadItems.length === 0}
       <div class="empty-state" aria-hidden="true">
         <img class="empty-state-illustration" src={emptyStateUrl} alt="" />
       </div>
