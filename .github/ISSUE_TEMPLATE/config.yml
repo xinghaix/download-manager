@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GitHub Discussions / 社区讨论
+    url: https://github.com/xinghaix/download-manager/discussions
+    about: Ask questions, share themes, or vote on new downloader presets / 交流使用体验、分享配置或讨论新需求
+  - name: Security Policy / 安全漏洞私密报告
+    url: https://github.com/xinghaix/download-manager/security/advisories/new
+    about: Report security vulnerabilities privately / 私密报告安全相关问题
+  - name: Privacy Policy / 隐私政策说明
+    url: https://github.com/xinghaix/download-manager/blob/master/docs/Privacy.md
+    about: Review browser permissions and local-only privacy commitments / 查看扩展权限用途与隐私说明

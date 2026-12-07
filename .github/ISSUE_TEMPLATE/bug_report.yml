@@ -1,0 +1,58 @@
+name: Bug Report / 问题反馈
+description: Report a bug or unexpected behavior / 反馈功能异常、兼容冲突或界面显示问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量补充以下环境信息与复现步骤，方便快速定位问题。
+        Thanks for reporting! Please share your environment details and reproduction steps below.
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser / 浏览器
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - Brave / Vivaldi / Arc / Other Chromium
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Browser & Extension Version / 浏览器与扩展版本
+      placeholder: "e.g. Chrome 131 · download-manager 1.4.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: external_downloader
+    attributes:
+      label: Related to External Downloaders? / 是否涉及外部下载器？
+      options:
+        - No / 否
+        - Yes — Panel Sync (Aria2 / Motrix / Gopeed / Synology / qBittorrent / Transmission)
+        - Yes — Send-Only (AB DM / JDownloader 2 / Webhook / Thunder / Downie / Folx / Custom Scheme)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述与复现步骤
+      placeholder: |
+        1. ...
+        2. ...
+        Expected / 预期结果:
+        Actual / 实际表现:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or Console Logs / 截图或控制台报错（可选）
+      description: Please redact any personal URLs, tokens, or credentials before pasting. 请注意脱敏个人链接与 Token。

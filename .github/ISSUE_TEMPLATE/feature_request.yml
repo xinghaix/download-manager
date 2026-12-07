@@ -1,0 +1,33 @@
+name: Feature Request / 功能或下载器预设建议
+description: Suggest a new feature or external downloader protocol / 提交新功能或新增外部下载器协议建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 建议分类
+      options:
+        - Download Panel / 下载面板交互
+        - New External Downloader Preset / 新增外部下载器协议预设
+        - Themes & Appearance / 外观与主题
+        - File Routing & Notifications / 文件分类与通知
+        - Other / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case & Motivation / 使用场景与痛点
+      placeholder: Describe what problem this feature would solve. 请描述您希望解决的场景或问题。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望的实现方案
+      placeholder: For external downloaders, please attach the client name and official RPC / REST API / URL Scheme docs if available. 若为外部下载器预设建议，欢迎附带客户端名称与官方 API/协议文档链接。
+    validations:
+      required: true

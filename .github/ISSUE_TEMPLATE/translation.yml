@@ -1,0 +1,24 @@
+name: Translation Improvement / 多语言翻译改进
+description: Report a localization typo or propose a new language / 修正多语言文案或提议新增语言
+title: "[i18n]: "
+labels: ["i18n"]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Locale / 目标语言代码
+      description: "Existing locales live in public/_locales/*/messages.json (e.g. en, zh_CN, ja, de, fr...)."
+      placeholder: "e.g. ja / de / fr"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested Changes / 建议修改内容
+      placeholder: |
+        Key (if known):
+        Current text:
+        Suggested text:
+    validations:
+      required: true
