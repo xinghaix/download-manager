@@ -58,12 +58,6 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(initialize())
 })
 
-// 常驻 offscreen 文档让扩展渲染进程不随 Service Worker 空闲回收而退出，
-// 否则之后每次打开面板都要先启动新进程（实测约 200ms）
-ensureOffscreenDocument().catch(error => {
-  console.warn('Create offscreen document failed:', error)
-})
-
 chrome.runtime.onStartup.addListener(() => {
   ensureBrowserDownloadUiDisabled(true).catch(error => {
     console.warn('Disable download UI on startup failed:', error)
@@ -1100,7 +1094,7 @@ async function hasOffscreenDocument() {
   return clientsList.some((client) => client.url === offscreenUrl)
 }
 
-// 启动时与播放音频可能并发调用，共享同一次创建，避免重复 createDocument 报错
+// 连续播放提示音时可能并发调用，共享同一次创建，避免重复 createDocument 报错
 function ensureOffscreenDocument() {
   if (!offscreenDocumentPromise) {
     offscreenDocumentPromise = (async () => {
