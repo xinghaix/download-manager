@@ -7,7 +7,7 @@ An open-source download manager extension (Manifest V3) for Chromium-based brows
 **[简体中文](Privacy.md) | [English](Privacy_EN.md)**
 
 **Last Updated**: December 2026  
-**Applicable Version**: 1.3.2 and later
+**Applicable Version**: 1.4.0 and later
 
 ---
 
@@ -24,14 +24,14 @@ An open-source download manager extension (Manifest V3) for Chromium-based brows
 
 ## 2. Browser Permissions Used by the Extension
 
-In `manifest.json` (Manifest V3), this extension declares and uses only the following **9 permissions**:
+In `manifest.json` (Manifest V3), this extension declares and uses only the following **9 core permissions** and **1 optional host permission** (not granted by default):
 
 ### 2.1. `downloads`
 Used to provide core download management features:
 - Querying and displaying your browser download history and real-time download progress;
 - Initiating manual downloads, pausing, resuming, canceling, retrying, removing entries, deleting downloaded files, or locating files in their local folder (`chrome.downloads.show`);
 - Displaying confirmation prompts for browser-flagged dangerous downloads and applying your choice (`chrome.downloads.acceptDanger`);
-- Evaluating your locally configured file extension and domain routing rules via `chrome.downloads.onDeterminingFilename` to organize downloads into subfolders under your default download directory (100% locally, with no external requests).
+- Evaluating your locally configured file extension and domain routing rules via `chrome.downloads.onDeterminingFilename` to organize downloads into subfolders under your default download directory (disabled by default; listener is registered on demand only when enabled, 100% locally with no external requests).
 
 ### 2.2. `downloads.open`
 Used when you left-click a completed download's filename in the popup or click a download completion notification, invoking `chrome.downloads.open` to open the downloaded local file with the system's default application.

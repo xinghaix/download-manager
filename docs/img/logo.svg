@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="256" height="256" role="img" aria-label="download-manager">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1668dc" />
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)" />
+  <rect x="38" y="38" width="948" height="948" rx="214" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="12" />
+  <path
+    transform="translate(512 512) scale(0.62) translate(-512 -512)"
+    fill="#ffffff"
+    d="M 900.59 509.44 L 524.46 882.02 C 517.36 889.12 506.72 889.12 499.62 882.02 L 123.49 509.44 C 112.84 497.02 119.60 479.28 135.91 479.28 L 325.75 479.28 L 325.75 156.17 C 325.75 145.53 334.62 136.66 345.26 136.66 L 678.81 136.66 C 689.46 136.66 698.33 145.53 698.33 157.95 L 698.33 479.28 L 888.17 479.28 C 904.13 479.28 911.23 498.80 900.59 509.44 Z"
+  />
+</svg>
