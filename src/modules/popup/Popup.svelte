@@ -73,21 +73,6 @@
     return themeDataPromise
   }
 
-  function formatMonthDayHourMinute(time) {
-    if (!time) {
-      return ''
-    }
-    const date = new Date(time)
-    if (isNaN(date.getTime())) {
-      return ''
-    }
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const day = String(date.getDate()).padStart(2, '0')
-    const hours = String(date.getHours()).padStart(2, '0')
-    const minutes = String(date.getMinutes()).padStart(2, '0')
-    return `${month}/${day} ${hours}:${minutes}`
-  }
-
   const i18data = common.i18data
 
   // 界面与设置状态
@@ -95,6 +80,7 @@
   let searchContent = $state('')
   let downloadUrl = $state('')
   let downloadItems = $state([])
+  let historyLoaded = $state(false)
   let showPopover = $state(false)
   let openDropdown = $state(null) // 'clear' | 'batch' | null
   let listScrollTop = $state(0)
@@ -432,7 +418,8 @@
         })
       }
       downloadItems = preparedItems
-      rebuildDownloadItemIndexMap()
+      rebuildDownloadItemIndexMap(preparedItems)
+      historyLoaded = true
 
       const projection = downloadUpdateVersion !== bootstrapStartVersion
         ? await storage.getSession(DOWNLOADS_PROJECTION_KEY)
@@ -493,17 +480,28 @@
 
     const removedIds = Array.isArray(projection.removedIds) ? projection.removedIds : []
     const removedIdSet = new Set(removedIds)
-    removedIds.forEach(id => removeItemById(id))
+    removeItemsByIds(removedIds)
 
     const itemsById = projection.itemsById && typeof projection.itemsById === 'object'
       ? projection.itemsById
       : {}
 
+    const now = Date.now()
+    const newItems = []
     Object.values(itemsById).forEach(item => {
-      if (item && !removedIdSet.has(item.id)) {
-        upsertDownloadItem(item, options)
+      if (!item || removedIdSet.has(item.id)) {
+        return
+      }
+      // 后台只在下次写入投影时才清理过期的已结束记录，会话存储中可能残留上千条旧项
+      if (item.state !== 'in_progress' && item.retainedUntil && item.retainedUntil <= now) {
+        return
+      }
+      const newItem = upsertDownloadItem(item, options)
+      if (newItem) {
+        newItems.push(newItem)
       }
     })
+    insertDownloadItems(newItems)
 
     syncActiveDownloadsPolling()
   }
@@ -615,31 +613,35 @@
     return null
   }
 
-  function rebuildDownloadItemIndexMap() {
-    downloadItemIndexMap = new Map(downloadItems.map((item, i) => [item.id, i]))
+  // 传入赋值前的原始数组可避免经 $state 代理遍历，否则会为每一项创建响应式代理
+  function rebuildDownloadItemIndexMap(items = downloadItems) {
+    downloadItemIndexMap = new Map(items.map((item, i) => [item.id, i]))
   }
 
   function removeItemById(id) {
-    deleteCachedFileIcon(id)
-    downloadItems = downloadItems.filter(item => item.id !== id)
-    rebuildDownloadItemIndexMap()
+    removeItemsByIds([id])
+  }
+
+  // 批量清除时 removedIds 可能包含数千个 ID，必须一次性过滤，逐个删除会导致 O(删除数 × 列表长度)
+  function removeItemsByIds(ids) {
+    ids.forEach(id => deleteCachedFileIcon(id))
+    if (!ids.some(id => downloadItemIndexMap.has(id))) {
+      return
+    }
+    const idSet = new Set(ids)
+    const nextItems = downloadItems.filter(item => !idSet.has(item.id))
+    downloadItems = nextItems
+    rebuildDownloadItemIndexMap(nextItems)
   }
 
   function prepareDownloadItem(item, options = {}) {
     const recomputeBasename = options.recomputeBasename !== false
-    const recomputeTime = options.recomputeTime !== false
 
     if (recomputeBasename || !item.basename) {
       common.beforeHandler(item)
       const nextSearchKey = (item.basename || '').toLowerCase()
       if (item.searchKey !== nextSearchKey) {
         item.searchKey = nextSearchKey
-      }
-    }
-    if (recomputeTime || typeof item.formattedTime !== 'string') {
-      const nextFormattedTime = formatMonthDayHourMinute(item.endTime || item.startTime)
-      if (item.formattedTime !== nextFormattedTime) {
-        item.formattedTime = nextFormattedTime
       }
     }
 
@@ -700,8 +702,6 @@
     const pathChanged = target.filename !== source.filename ||
       target.url !== source.url ||
       target.finalUrl !== source.finalUrl
-    const timeChanged = target.endTime !== source.endTime ||
-      target.startTime !== source.startTime
 
     Object.keys(source).forEach(key => {
       const nextValue = source[key]
@@ -711,8 +711,7 @@
     })
 
     prepareDownloadItem(target, {
-      recomputeBasename: pathChanged,
-      recomputeTime: timeChanged
+      recomputeBasename: pathChanged
     })
 
     if (target.previousBytesReceived !== previousBytesReceived) {
@@ -734,31 +733,42 @@
     }
   }
 
-  function insertDownloadItem(item) {
-    let insertIndex = downloadItems.length
-    for (let i = 0; i < downloadItems.length; i++) {
-      if (item.startTime >= downloadItems[i].startTime) {
-        insertIndex = i
-        break
-      }
+  // 一次性合并两个按 startTime 降序的列表；逐项 splice 进代理数组再重建索引是 O(新增数 × 列表长度)
+  function insertDownloadItems(items) {
+    if (!items.length) {
+      return
     }
-    downloadItems.splice(insertIndex, 0, item)
-    rebuildDownloadItemIndexMap()
+    items.sort((a, b) => (a.startTime < b.startTime ? 1 : (a.startTime > b.startTime ? -1 : 0)))
+    const current = downloadItems
+    const merged = []
+    let i = 0
+    items.forEach(item => {
+      while (i < current.length && item.startTime < current[i].startTime) {
+        merged.push(current[i++])
+      }
+      merged.push(item)
+    })
+    while (i < current.length) {
+      merged.push(current[i++])
+    }
+    downloadItems = merged
+    rebuildDownloadItemIndexMap(merged)
   }
 
+  // 已存在则合并并返回 null；否则返回需要由调用方批量插入的新项
   function upsertDownloadItem(item, options = {}) {
     prepareDownloadItem(item)
     const target = getItem(item.id)
     if (target) {
       mergeDownloadItem(target, item)
-      return
+      return null
     }
 
     if (Array.isArray(options.allowInsertStates) && !options.allowInsertStates.includes(item.state)) {
-      return
+      return null
     }
 
-    insertDownloadItem(item)
+    return item
   }
 
   async function queryDownloadsSnapshot(query = null) {
@@ -857,7 +867,8 @@
       prepared.push(item)
     })
     downloadItems = prepared
-    rebuildDownloadItemIndexMap()
+    rebuildDownloadItemIndexMap(prepared)
+    historyLoaded = true
     applyDownloadsProjection(projection)
     syncActiveDownloadsPolling()
   }
@@ -941,9 +952,7 @@
       const items = await queryDownloadsSnapshot({ ids: currentActiveIds })
       const validItems = items.filter(Boolean)
       const activeIds = new Set(validItems.map(item => item.id))
-      validItems.forEach(item => {
-        upsertDownloadItem(item)
-      })
+      insertDownloadItems(validItems.map(item => upsertDownloadItem(item)).filter(Boolean))
       const hasMissingActiveItem = currentActiveIds.some(id => !activeIds.has(id))
       if (hasMissingActiveItem) {
         await render()
@@ -1167,10 +1176,7 @@
     }
 
     if (erasedIds.length > 0) {
-      const erasedIdSet = new Set(erasedIds)
-      erasedIds.forEach(id => deleteCachedFileIcon(id))
-      downloadItems = downloadItems.filter(item => !erasedIdSet.has(item.id))
-      rebuildDownloadItemIndexMap()
+      removeItemsByIds(erasedIds)
       try {
         await removeProjectionItemsByIds(erasedIds)
       } catch (error) {
@@ -1198,7 +1204,6 @@
       return
     }
 
-    const idSet = new Set(ids)
     const itemsById = projection.itemsById && typeof projection.itemsById === 'object'
       ? { ...projection.itemsById }
       : {}
@@ -1206,19 +1211,13 @@
       delete itemsById[id]
     })
 
-    const removedIds = Array.isArray(projection.removedIds)
-      ? projection.removedIds.filter(removedId => !idSet.has(removedId))
-      : []
-    ids.forEach(id => {
-      removedIds.push(id)
-    })
-
+    // 只广播本次删除的增量，不累积历史 ID
     await storage.setSession(DOWNLOADS_PROJECTION_KEY, {
       ...projection,
       seq: (typeof projection.seq === 'number' ? projection.seq : 0) + 1,
       updatedAt: Date.now(),
       itemsById,
-      removedIds
+      removedIds: [...ids]
     })
   }
 
@@ -1582,6 +1581,7 @@
       <div class="search-wrapper">
         <input
           class="search-input"
+          name="search"
           type="text"
           autocomplete="off"
           aria-label="Search downloads"
@@ -1678,6 +1678,7 @@
           <div class="popover-textarea-wrap">
             <textarea
               class="popover-textarea"
+              name="download-url"
               rows="1"
               placeholder={i18data.newDownloadPlaceholder}
               bind:this={textareaRef}
@@ -1814,7 +1815,7 @@
       {/snippet}
     </VirtualList>
 
-    {#if filteredDownloadItems.length === 0}
+    {#if historyLoaded && filteredDownloadItems.length === 0}
       <div class="empty-state" aria-hidden="true">
         <img class="empty-state-illustration" src={emptyStateUrl} alt="" />
       </div>

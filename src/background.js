@@ -15,6 +15,7 @@ let state = {
   itemRefreshTimer: null,
   eraseRefreshTimer: null,
   activeRefreshTimer: null,
+  projectionPruneTimer: null,
   activeProgressTimer: null,
   activeProgressRefreshInFlight: false,
   systemTheme: null,
@@ -46,6 +47,7 @@ let contextMenuQueue = Promise.resolve()
 let fileRoutingListenerQueue = Promise.resolve()
 let notifiedEventsQueue = Promise.resolve()
 let notificationStackQueue = Promise.resolve()
+let offscreenDocumentPromise = null
 
 // Service Worker 安装
 self.addEventListener('install', () => {
@@ -583,7 +585,8 @@ async function getDownloadsProjection() {
     seq: typeof projection.seq === 'number' ? projection.seq : 0,
     updatedAt: typeof projection.updatedAt === 'number' ? projection.updatedAt : 0,
     itemsById: pruneProjectionItems(projection.itemsById && typeof projection.itemsById === 'object' ? projection.itemsById : {}),
-    removedIds: Array.isArray(projection.removedIds) ? projection.removedIds : [],
+    // removedIds 是单次写入的增量，沿用旧值会在每次写入时重复广播并不断累积
+    removedIds: [],
     summary: projection.summary && typeof projection.summary === 'object' ? projection.summary : {
       anyInProgress: false,
       anyInDangerous: false,
@@ -600,7 +603,27 @@ async function setDownloadsProjection(projection) {
     updatedAt: Date.now()
   }
   await storage.setSession(DOWNLOADS_PROJECTION_KEY, nextProjection)
+  scheduleProjectionPrune(nextProjection.itemsById)
   return nextProjection
+}
+
+// 过期记录原本只在下次写入时清理，下载批量结束后会一直滞留在 session 存储中（Chrome 109–111 配额仅 1MB）。
+// 最后一次写入后再等一个保留期，届时本次写入的已结束记录必然全部过期，重写一次即可清掉
+function scheduleProjectionPrune(itemsById) {
+  clearTimeout(state.projectionPruneTimer)
+  state.projectionPruneTimer = null
+  const hasRetainedItems = Object.values(itemsById || {}).some(item => item && item.state !== 'in_progress' && item.retainedUntil)
+  if (!hasRetainedItems) {
+    return
+  }
+  state.projectionPruneTimer = setTimeout(async () => {
+    state.projectionPruneTimer = null
+    try {
+      await setDownloadsProjection(await getDownloadsProjection())
+    } catch (error) {
+      console.warn('Prune downloads projection failed:', error)
+    }
+  }, RECENT_DOWNLOAD_KEEP_MS + 100)
 }
 
 function getDownloadsSummary() {
@@ -1092,16 +1115,23 @@ async function hasOffscreenDocument() {
   return clientsList.some((client) => client.url === offscreenUrl)
 }
 
-async function ensureOffscreenDocument() {
-  if (await hasOffscreenDocument()) {
-    return
+// 连续播放提示音时可能并发调用，共享同一次创建，避免重复 createDocument 报错
+function ensureOffscreenDocument() {
+  if (!offscreenDocumentPromise) {
+    offscreenDocumentPromise = (async () => {
+      if (await hasOffscreenDocument()) {
+        return
+      }
+      await chrome.offscreen.createDocument({
+        url: 'offscreen.html',
+        reasons: ['AUDIO_PLAYBACK', 'MATCH_MEDIA'],
+        justification: 'Play notification audio and observe system theme changes'
+      })
+    })().finally(() => {
+      offscreenDocumentPromise = null
+    })
   }
-
-  await chrome.offscreen.createDocument({
-    url: 'offscreen.html',
-    reasons: ['AUDIO_PLAYBACK', 'MATCH_MEDIA'],
-    justification: 'Play notification audio and observe system theme changes'
-  })
+  return offscreenDocumentPromise
 }
 
 function sleep(ms) {
