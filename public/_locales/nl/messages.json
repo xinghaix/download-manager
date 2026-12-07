@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "Voegt bij aanwijzen een snelkoppeling toe om de link te kopiëren (altijd actief als links verborgen zijn)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "Externe downloaders",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "Downloads doorsturen en externe voortgang synchroniseren",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "Externe downloaders inschakelen",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "Stuur browserdownloads, handmatige URL’s of contextmenu-items door naar externe downloaders. Indien uitgeschakeld blijft de interface standaard.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "Synchroniseren met downloadpaneel (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "Live voortgang en pauzeren/hervatten",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent en Transmission. Toon voortgang in de pop-uplijst met knoppen voor pauzeren, hervatten en verwijderen.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "Alleen verzenden (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "Alleen doorsturen, niet getoond in paneel",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, aangepaste Webhook, plus Thunder, Downie, Folx en aangepast URL Scheme. Stuur alleen taken door zonder voortgangssynchronisatie.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "Geconfigureerde downloaders",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "{} totaal · {} geverifieerd voor contextmenu",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "Alles",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "Browser",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "Paneelsynchronisatie",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "Alleen verzenden",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "Alles verifiëren",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "Verifiëren...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "Verifiëren",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "Teststart",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "Opnieuw verifiëren",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "Downloader toevoegen",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "Downloader bewerken",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "Bewerken",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "Verwijderen",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "\"{}\" en de bijbehorende lokale inloggegevens verwijderen?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "Opslaan",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "Verzoek voorvertonen",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "Standaard",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "Als standaard instellen",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "Verborgen in paneel",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "Geverifieerd",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "Bevestigd",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "Niet geverifieerd",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "Verbinding mislukt",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "Machtiging ingetrokken",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "In contextmenu",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "Niet in contextmenu",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "Nog geen externe downloaders in deze categorie. Klik op \"Downloader toevoegen\" om te beginnen.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "Doorstuur- en lijstgedrag",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "Externe taken samenvoegen in downloadpaneel",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "Toont alleen een bronfilterbalk wanneer er externe taken of verbindingsproblemen zijn; anders standaard verborgen. Pollt alleen zolang de pop-up open is.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Contextmenu op webpagina’s (alleen geverifieerde doelen)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "Alleen ingeschakelde en geverifieerde doelen verschijnen in contextmenu’s. Wijzigen van URL, poort, protocol of inloggegevens reset de verificatie tot een nieuwe test.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "Mislukte doelen automatisch verbergen uit contextmenu",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "Verberg het doel uit contextmenu’s en bied browserdownload als terugvaloptie wanneer doorsturen mislukt door verwijderde software, een gewijzigde poort of een authenticatiefout.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "Actieve contextmenu-doelen",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{} geverifieerd",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "Nog geen geverifieerde doelen. Verifieer een doel om de contextmenu-optie op webpagina’s in te schakelen.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "Uitgesloten (niet geverifieerd of mislukt): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "Doorstuurknop tonen op downloadkaarten",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "Toont een snel doorstuurpictogram voor http/https/ftp/magnet-items; lokale blob/data-links worden automatisch uitgeschakeld.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "Klikgedrag op kaart bij meerdere doelen",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "Kies of klikken op de doorstuurknop een doelkiezer opent of direct naar het standaarddoel verzendt.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "Doel kiezen",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "Naar standaard sturen",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "Na het doorsturen van een actieve download",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "Kies wat er gebeurt met de oorspronkelijke browserdownload zodra deze is overgedragen aan een externe downloader.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "Behouden",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "Pauzeren",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "Annuleren",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "Meervoudige selectie voor batch-doorsturen inschakelen",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "Voegt een selectieknop toe in de pop-upkop om meerdere browserdownloads tegelijk door te sturen.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "Extern doel toestaan bij Nieuwe download",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "Voegt een doelkiezer toe onder het handmatige URL-invoerveld in de pop-up.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "Melding tonen bij verzenden via contextmenu",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Toont een korte bevestigingsmelding wanneer links rechtstreeks vanuit het contextmenu van een webpagina worden doorgestuurd.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "Lokale inloggegevens en hostmachtigingen",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "{} lokaal opgeslagen inloggegevens",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "Inloggegevens en verificatiestatus blijven op dit apparaat",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Tokens, wachtwoorden en de verificatiestatus van het apparaat worden strikt opgeslagen in chrome.storage.local en nooit gesynchroniseerd tussen apparaten.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "Nog geen externe hostmachtigingen verleend.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "Intrekken",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "Machtiging voor {} ingetrokken",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "Weergavenaam",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "Endpoint-URL",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "Machtiging voor één origin",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "Machtigingsbereik: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "Geheime token (optioneel)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "Alleen lokaal",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "Gebruikersnaam",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "Wachtwoord",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "Opslagmap (optioneel)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "Laat leeg om de standaardmap van de downloader te gebruiken",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI-URL (optioneel)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "Voortgang tonen in downloadpaneel",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "Schakel uit om deze downloader alleen voor doorsturen te gebruiken zonder taken te pollen.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager-modus",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "Dialoogvenster voor download toevoegen openen (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "Direct starten (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP-methode",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "Aangepaste headers (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "Sjabloon voor verzoekbody",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme-sjabloon",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "Geen hostmachtiging vereist",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "Voorbeeld-URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "Verbindings-URL, poort, protocol of inloggegevens zijn gewijzigd. Opslaan reset de verificatie en verwijdert dit doel uit contextmenu’s tot het opnieuw is geverifieerd.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "Voer een geldige http:// of https:// endpoint-URL in.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "Aangepaste headers moeten een geldig JSON-object zijn.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "\"{}\" opgeslagen. Opnieuw verifiëren vereist na wijzigingen in de verbinding.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "\"{}\" opgeslagen",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "\"{}\" succesvol geverifieerd",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "Verificatie voltooid: {} geslaagd, {} mislukt",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "Testlink voor \"{}\" gestart. Bevestig hieronder of de app is geopend.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "Bevestig dat \"{}\" op dit apparaat is geopend om de contextmenu-optie in te schakelen:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "Bevestigen en inschakelen",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "De lokale API richt zich op het toevoegen van taken en mist een standaardprotocol voor voortgangslijsten.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "Het lokale /flashgot-endpoint stuurt alleen door naar LinkGrabber zonder live voortgangsquery’s.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "Aangepaste HTTP-endpoints hebben geen uniform status- of besturingsschema.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "Het systeemprotocol thunder:// start eenrichtingsverkeer zonder voortgangsfeedback.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "Aangepaste URL Scheme-protocollen van het OS starten eenrichtingsverkeer en kunnen geen downloadvoortgang synchroniseren.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "Verbinding geweigerd. De downloader is mogelijk gesloten, verwijderd of gebruikt een andere poort.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "Time-out van verbinding. Controleer de downloader en netwerkverbinding.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "Authenticatie mislukt. Token of inloggegevens zijn mogelijk gewijzigd.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "Endpoint-pad of protocol komt niet overeen. Controleer URL, poort en type downloader.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "Hosttoegangsmachtiging ontbreekt of is ingetrokken. Geef opnieuw toestemming.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "Verzoek mislukt. Controleer de configuratie van de downloader.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "Verzenden naar {}",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "Verzenden naar externe downloader",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "Verzenden naar {} mislukt",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "Verzonden naar {}",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "Downloaden in browser",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "Instellingen herstellen",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "Verzenden naar externe downloader",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "Lokale blob/data-links kunnen niet worden doorgestuurd",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "Verzenden naar:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "Browserstandaard",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "Verzenden",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "Batchgewijs selecteren en doorsturen",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "{} geselecteerd",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "Alles selecteren",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "Externe taken kunnen niet batchgewijs worden doorgestuurd",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "{} item(s) verzonden naar {}",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "Verzonden naar {}",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "Verzonden naar {} (alleen verzenden, niet getoond in paneel)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "Externe voortgang vernieuwen",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "Externe voortgang bijgewerkt",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "Sommige externe downloaders zijn onbereikbaar",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "In paneel",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "Alleen verzenden",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} externe downloader(s) onbereikbaar ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} externe downloader(s) niet geverifieerd ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "Niet geverifieerd of configuratie gewijzigd; voortgangssynchronisatie is gepauzeerd tot verificatie.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "Bekijken",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "Verbergen",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "Info",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "Klik op het label onder een extern pictogram om te filteren",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "Klik op externe pictogramlabels om te filteren · {} doel(en) voor alleen verzenden",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "De browsersandbox voorkomt het direct openen van externe bestanden; kopieer in plaats daarvan het opslagpad. De lijst wissen heeft alleen invloed op browserrecords.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "Doelen voor alleen verzenden ({}) ondersteunen geen voortgangssynchronisatie en worden hier niet weergegeven.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "Van {} (klik om te filteren)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · Externe bestanden kunnen niet direct worden geopend; kopieer het opslagpad",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "Opslagpad kopiëren",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "WebUI openen",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "Gepauzeerd",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "Voltooid",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "Fout",
+    "description": "External downloader UI: extTaskError"
   }
 }

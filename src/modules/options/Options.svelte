@@ -5,6 +5,7 @@
   import common from '../../utils/common'
   import storage from '../../utils/storage'
   import Settings from './Settings.svelte'
+  import ExternalDownloaders from './ExternalDownloaders.svelte'
   import Theme from './Theme.svelte'
   import About from './About.svelte'
 
@@ -13,8 +14,10 @@
 
   let isCollapse = $state(false)
   let selectedIndex = $state('#settings')
+  let focusProfileId = $state('')
   let visitedTabs = $state({
     '#settings': true,
+    '#external': false,
     '#theme': false,
     '#about': false
   })
@@ -35,8 +38,37 @@
     document.documentElement.dataset.theme = effective
   }
 
+  function applyLocationHash() {
+    if (typeof window === 'undefined' || !window.location) {
+      return
+    }
+    const rawHash = window.location.hash || ''
+    if (!rawHash) {
+      return
+    }
+    const [tabPart, ...paramParts] = rawHash.split('&')
+    if (tabPart === '#settings' || tabPart === '#external' || tabPart === '#theme' || tabPart === '#about') {
+      visitedTabs[tabPart] = true
+      selectedIndex = tabPart
+    }
+    if (tabPart === '#external') {
+      const focusParam = paramParts.find(part => part.startsWith('focus='))
+      if (focusParam) {
+        try {
+          focusProfileId = decodeURIComponent(focusParam.slice('focus='.length))
+        } catch (error) {
+          focusProfileId = focusParam.slice('focus='.length)
+        }
+      }
+    }
+  }
+
   onMount(() => {
     document.title = i18data.settingsTitle + ' - ' + i18data.extensionName
+    applyLocationHash()
+
+    const hashChangeListener = () => applyLocationHash()
+    window.addEventListener('hashchange', hashChangeListener)
 
     let disposed = false
     storage.get('theme').then(savedTheme => {
@@ -69,6 +101,7 @@
 
     return () => {
       disposed = true
+      window.removeEventListener('hashchange', hashChangeListener)
       if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
         chrome.storage.onChanged.removeListener(storageChangeListener)
       }
@@ -162,6 +195,22 @@
         <button
           type="button"
           class="side-menu-item"
+          class:is-active={selectedIndex === '#external'}
+          class:is-collapsed={isCollapse}
+          aria-label={i18data.extTitle}
+          onmouseenter={(e) => showSideTooltip(e, i18data.extTitle)}
+          onmouseleave={hideSideTooltip}
+          onclick={() => handleSideSelect('#external')}
+        >
+          <span class="menu-icon"><Icon name="RouteForward" size="18px" /></span>
+          {#if !isCollapse}
+            <span class="menu-title">{i18data.extTitle}</span>
+          {/if}
+        </button>
+
+        <button
+          type="button"
+          class="side-menu-item"
           class:is-active={selectedIndex === '#theme'}
           class:is-collapsed={isCollapse}
           aria-label={i18data.themeTitle}
@@ -213,6 +262,11 @@
     {#if visitedTabs['#settings']}
       <div class="content-item content-item-wide" class:is-hidden={selectedIndex !== '#settings'}>
         <Settings {i18data} />
+      </div>
+    {/if}
+    {#if visitedTabs['#external']}
+      <div class="content-item content-item-wide" class:is-hidden={selectedIndex !== '#external'}>
+        <ExternalDownloaders {i18data} {focusProfileId} />
       </div>
     {/if}
     {#if visitedTabs['#theme']}

@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "カードにホバーした際、ワンクリックでリンクをコピーできます（リンク非表示時は常に有効）",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "外部ダウンローダー",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "ダウンロードを転送し、外部の進捗を同期",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "外部ダウンローダーを有効にする",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "ブラウザのダウンロード、手動 URL、右クリックメニュー項目をサードパーティ製ダウンローダーへ転送します。オフの場合、UI はネイティブのままです。",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "ダウンロードパネルへ同期（6種）",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "リアルタイム進捗と一時停止・再開操作",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2、Motrix、Gopeed、Synology Download Station、qBittorrent、Transmission。ポップアップ一覧で進捗を表示し、一時停止・再開・削除を行えます。",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "送信のみ（7種）",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "転送のみ、パネルには非表示",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM、JDownloader 2、カスタム Webhook、および Thunder、Downie、Folx、カスタム URL Scheme。進捗同期なしでタスクを転送します。",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "設定済みダウンローダー",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "合計 {} 件 · 右クリックメニュー用に {} 件検証済み",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "すべて",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "ブラウザ",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "パネル同期",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "送信のみ",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "すべて検証",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "検証中...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "検証",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "起動テスト",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "再検証",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "ダウンローダーを追加",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "ダウンローダーを編集",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "編集",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "削除",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "「{}」とローカルの認証情報を削除しますか？",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "保存",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "リクエストをプレビュー",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "既定",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "既定に設定",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "パネル非表示",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "検証済み",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "確認済み",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "未検証",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "接続失敗",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "権限が取り消されました",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "右クリックメニューに表示中",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "右クリックメニューに非表示",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "このカテゴリに外部ダウンローダーはまだありません。「ダウンローダーを追加」をクリックして開始してください。",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "転送とリストの動作",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "外部タスクをダウンロードパネルに統合",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "外部タスクまたは接続エラーがある場合のみソース絞り込みバーを表示し、それ以外は既定で非表示にします。ポップアップ表示中のみポーリングします。",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Web ページの右クリックメニュー（検証済みのみ）",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "有効かつ検証済みのターゲットのみ右クリックメニューに表示されます。URL、ポート、プロトコル、認証情報を変更すると再テストまで検証がリセットされます。",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "失敗したターゲットを右クリックメニューから自動非表示",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "ソフト未インストール、ポート変更、認証エラーで転送に失敗した場合、右クリックメニューから隠し、ブラウザダウンロードへのフォールバックを提案します。",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "有効な右クリックメニューのターゲット",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{} 件検証済み",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "検証済みターゲットがまだありません。ターゲットを検証すると Web 右クリックメニュー項目が有効になります。",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "除外（未検証または失敗）：{}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "ダウンロードカードに転送ボタンを表示",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "http / https / ftp / magnet 項目にクイック転送アイコンを表示します。ローカルの blob / data リンクは自動的に無効化されます。",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "複数ターゲット時のカードクリック動作",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "転送ボタンをクリックした際、ターゲット選択メニューを開くか、既定ターゲットへ直接送信するかを選択します。",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "ターゲットを選択",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "既定に送信",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "進行中ダウンロード転送後の元のタスク処理",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "外部ダウンローダーへ引き継いだ後の、元のブラウザダウンロードに対する動作を選択します。",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "維持",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "一時停止",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "キャンセル",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "複数選択の一括転送を有効にする",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "ポップアップ上部に複数選択トグルを追加し、複数のブラウザダウンロードをまとめて転送できます。",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "新規ダウンロードで外部ターゲットの選択を許可",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "ポップアップの手動 URL 入力欄の下に送信先セレクターを追加します。",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "右クリックメニュー送信時に通知を表示",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Web ページの右クリックメニューからリンクを直接転送した際、簡単な確認通知を表示します。",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "ローカル認証情報とホスト権限",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "{} 件の認証情報をローカルに保存",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "認証情報と検証状態はこのデバイスのみに保存されます",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "トークン、パスワード、デバイスの検証状態は chrome.storage.local に厳密保存され、デバイス間では同期されません。",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "外部ホスト権限はまだ付与されていません。",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "取り消し",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "{} の権限を取り消しました",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "表示名",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "エンドポイント URL",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "単一オリジン権限",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "権限スコープ：",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "シークレットトークン（任意）",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "ローカルのみ",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "ユーザー名",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "パスワード",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "保存先ディレクトリ（任意）",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "空欄の場合はダウンローダーの既定を使用",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI URL（任意）",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "ダウンロードパネルに進捗を表示",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "オフにすると、タスクのポーリングを行わず転送専用として使用します。",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager モード",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "追加ダイアログを開く (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "即座に開始 (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP メソッド",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "カスタムヘッダー（JSON）",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "リクエストボディテンプレート",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme テンプレート",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "ホスト権限は不要です",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "プレビュー URI：",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "接続 URL、ポート、プロトコル、または認証情報が変更されました。保存すると検証状態がリセットされ、再検証するまで右クリックメニューから除外されます。",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "有効な http:// または https:// のエンドポイント URL を入力してください。",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "カスタムヘッダーは有効な JSON オブジェクトである必要があります。",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "「{}」を保存しました。接続設定の変更により再検証が必要です。",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "「{}」を保存しました",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "「{}」の検証に成功しました",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "検証完了：{} 件成功、{} 件失敗",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "「{}」のテストリンクを起動しました。アプリが開いた場合は下で確定してください。",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "右クリックメニューを有効にするため、このデバイスで「{}」が開いたことを確認してください：",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "確認して有効化",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "ローカル API はタスク追加に特化しており、標準的な進捗一覧取得プロトコルを備えていません。",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "ローカルの /flashgot エンドポイントは LinkGrabber への片方向プッシュ専用で、リアルタイム進捗照会はできません。",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "カスタム HTTP エンドポイントには統一されたステータス照会・制御スキーマがありません。",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "システムの thunder:// プロトコルは片方向起動のみで、進捗フィードバックを取得できません。",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "カスタム OS URL Scheme は片方向起動のみであり、ダウンロード進捗を同期できません。",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "接続が拒否されました。ダウンローダーが終了・未インストール、または別のポートを使用している可能性があります。",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "接続がタイムアウトしました。ダウンローダーとネットワーク接続を確認してください。",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "認証に失敗しました。トークンまたは認証情報が変更された可能性があります。",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "エンドポイントパスまたはプロトコルが一致しません。URL、ポート、ダウンローダーの種類を確認してください。",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "ホストアクセス権限が不足しているか取り消されています。再承認してください。",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "リクエストに失敗しました。ダウンローダーの設定を確認してください。",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "{} に送信",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "外部ダウンローダーに送信",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "{} への送信に失敗しました",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "{} に送信しました",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "ブラウザでダウンロード",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "設定を修正",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "外部ダウンローダーに送信",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "ローカルの blob / data リンクは転送できません",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "送信先：",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "ブラウザの既定",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "送信",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "一括選択して転送",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "{} 件選択中",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "すべて選択",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "外部タスクは一括転送できません",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "{} 件を {} に送信しました",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "{} に送信しました",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "{} に送信しました（送信専用のためパネルには非表示）",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "外部進捗を更新",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "外部進捗を更新しました",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "一部の外部ダウンローダーに接続できません",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "パネル表示",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "送信のみ",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} 件の外部ダウンローダーに接続できません（{}）",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} 件の外部ダウンローダーが未検証です（{}）",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "未検証または設定が変更されたため、検証まで進捗同期を一時停止しています。",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "確認",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "隠す",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "詳細",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "外部アイコン下のラベルをクリックして絞り込み",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "外部アイコンラベルをクリックして絞り込み · 送信専用 {} 件",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "ブラウザのサンドボックス制限により外部ファイルを直接開けないため、保存パスをコピーしてください。一覧のクリアはブラウザ履歴にのみ影響します。",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "送信専用ターゲット（{}）は進捗同期に対応していないため、ここには表示されません。",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "{} から（クリックで絞り込み）",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · 外部ファイルは直接開けないため、保存パスをコピーしてください",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "保存パスをコピー",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "WebUI を開く",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "一時停止中",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "完了",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "エラー",
+    "description": "External downloader UI: extTaskError"
   }
 }

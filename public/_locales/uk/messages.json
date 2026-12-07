@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "Додає швидке копіювання посилання при наведенні на картку (завжди увімкнено, коли посилання приховані)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "Зовнішні завантажувачі",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "Пересилайте завантаження та синхронізуйте зовнішній прогрес",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "Увімкнути зовнішні завантажувачі",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "Пересилайте завантаження браузера, ручні URL або пункти контекстного меню до сторонніх завантажувачів. Коли вимкнено, інтерфейс лишається стандартним.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "Синхронізація з панеллю завантажень (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "Прогрес наживо та пауза/відновлення",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent і Transmission. Показують прогрес у спливному списку з керуванням паузою, відновленням і видаленням.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "Лише надсилання (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "Лише пересилання, без показу на панелі",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, власний Webhook, а також Thunder, Downie, Folx і власний URL Scheme. Лише передають завдання без синхронізації прогресу.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "Налаштовані завантажувачі",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "Усього: {} · для контекстного меню перевірено: {}",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "Усі",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "Браузер",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "Синхр. з панеллю",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "Лише надсилання",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "Перевірити всі",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "Перевірка...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "Перевірити",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "Тест запуску",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "Повторити перевірку",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "Додати завантажувач",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "Редагувати завантажувач",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "Редагувати",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "Видалити",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "Видалити «{}» та його локальні облікові дані?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "Зберегти",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "Перегляд запиту",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "Типовий",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "Зробити типовим",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "Приховано на панелі",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "Перевірено",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "Підтверджено",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "Не перевірено",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "Помилка з’єднання",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "Дозвіл відкликано",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "У контекстному меню",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "Немає в контекстному меню",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "У цій категорії ще немає зовнішніх завантажувачів. Натисніть «Додати завантажувач», щоб почати.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "Поведінка пересилання та списку",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "Об’єднувати зовнішні завдання на панелі завантажень",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "Показує панель фільтрації джерел лише за наявності зовнішніх завдань або проблем зі з’єднанням; інакше приховано типово. Опитування триває лише поки відкрито вікно.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Контекстне меню вебсторінок (лише перевірені цілі)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "У контекстному меню з’являються лише ввімкнені й перевірені цілі. Зміна URL, порту, протоколу чи облікових даних скидає перевірку до повторного тесту.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "Автоприховування неробочих цілей із контекстного меню",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "Якщо пересилання не вдалося через видалення програми, зміну порту або помилку автентифікації, приховати пункт із контекстного меню й запропонувати завантаження в браузері.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "Активні цілі контекстного меню",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "Перевірено: {}",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "Ще немає перевірених цілей. Перевірте ціль, щоб увімкнути її пункт у контекстному меню.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "Виключено (не перевірено або збій): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "Показувати кнопку пересилання на картках завантажень",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "Показує значок швидкого пересилання для елементів http/https/ftp/magnet; локальні посилання blob/data вимикаються автоматично.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "Дія кліку на картці за кількох цілей",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "Виберіть, чи клік по кнопці пересилання відкриває вибір цілі, чи одразу надсилає до типової цілі.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "Обрати ціль",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "Надіслати до типової",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "Після пересилання активного завантаження",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "Виберіть, що робити з початковим завантаженням у браузері після передачі до зовнішнього завантажувача.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "Залишити",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "Пауза",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "Скасувати",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "Увімкнути масовий вибір для пакетного пересилання",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "Додає перемикач множинного вибору в заголовок спливного вікна для одночасного пересилання кількох завантажень.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "Дозволити зовнішню ціль у «Новому завантаженні»",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "Додає вибір призначення під полем ручного введення URL у спливному вікні.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "Показувати сповіщення після надсилання з контекстного меню",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Показує коротке сповіщення з підтвердженням під час прямого пересилання посилань із контекстного меню вебсторінки.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "Локальні облікові дані та дозволи хостів",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "Локально збережено облікових даних: {}",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "Облікові дані та статус перевірки залишаються на цьому пристрої",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Токени, паролі та статус перевірки пристрою зберігаються виключно в chrome.storage.local і ніколи не синхронізуються між пристроями.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "Дозволи для зовнішніх хостів ще не надано.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "Відкликати",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "Дозвіл для {} відкликано",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "Відображуване ім’я",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "URL кінцевої точки",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "Дозвіл для одного джерела",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "Область дозволу: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "Секретний токен (необов’язково)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "Лише локально",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "Ім’я користувача",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "Пароль",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "Тека збереження (необов’язково)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "Залиште порожнім для типової теки завантажувача",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "URL WebUI (необов’язково)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "Показувати прогрес на панелі завантажень",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "Вимкніть, щоб використовувати цей завантажувач лише для пересилання без опитування завдань.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "Режим AB Download Manager",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "Відкривати діалог додавання завантаження (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "Починати негайно (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP-метод",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "Користувацькі заголовки (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "Шаблон тіла запиту",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "Шаблон URL Scheme",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "Дозвіл хоста не потрібен",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "Зразок URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "URL підключення, порт, протокол або облікові дані змінилися. Збереження скине перевірку й прибере цю ціль із контекстного меню до повторної перевірки.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "Введіть дійсний URL кінцевої точки http:// або https://.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "Користувацькі заголовки мають бути дійсним об’єктом JSON.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "Збережено «{}». Після зміни параметрів підключення потрібна повторна перевірка.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "Збережено «{}»",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "«{}» успішно перевірено",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "Перевірку завершено: {} успішно, {} з помилкою",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "Запущено тестове посилання для «{}». Підтвердіть нижче, якщо застосунок відкрився.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "Підтвердіть, що «{}» відкрився на цьому пристрої, щоб увімкнути пункт контекстного меню:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "Підтвердити й увімкнути",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "Локальний API зосереджений на додаванні завдань і не має стандартного протоколу списку прогресу.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "Локальна точка /flashgot надсилає дані односторонньо до LinkGrabber без запитів прогресу наживо.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "Власні HTTP-точки не мають єдиної схеми запиту стану чи керування.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "Системний протокол thunder:// запускається односторонньо без зворотного зв’язку про прогрес.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "Користувацькі URL Scheme ОС запускаються односторонньо й не можуть синхронізувати прогрес завантаження.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "У з’єднанні відмовлено. Завантажувач може бути закритий, видалений або працювати на іншому порту.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "Час очікування з’єднання вичерпано. Перевірте завантажувач і мережеве підключення.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "Помилка автентифікації. Можливо, токен або облікові дані змінилися.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "Невідповідність шляху або протоколу кінцевої точки. Перевірте URL, порт і тип завантажувача.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "Дозвіл доступу до хоста відсутній або відкликаний. Надайте дозвіл повторно.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "Запит не вдався. Перевірте налаштування зовнішнього завантажувача.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "Надіслати до {}",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "Надіслати до зовнішнього завантажувача",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "Не вдалося надіслати до {}",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "Надіслано до {}",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "Завантажити в браузері",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "Виправити налаштування",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "Надіслати до зовнішнього завантажувача",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "Локальні посилання blob/data не можна пересилати",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "Надіслати до:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "Типово для браузера",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "Надіслати",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "Пакетний вибір і пересилання",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "Вибрано: {}",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "Вибрати всі",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "Зовнішні завдання не можна пересилати пакетно",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "Надіслано {} ел. до {}",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "Надіслано до {}",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "Надіслано до {} (лише надсилання, без показу на панелі)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "Оновити зовнішній прогрес",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "Зовнішній прогрес оновлено",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "Деякі зовнішні завантажувачі недоступні",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "На панелі",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "Лише надсилання",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "Недоступно зовнішніх завантажувачів: {} ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "Не перевірено зовнішніх завантажувачів: {} ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "Не перевірено або змінено конфігурацію; синхронізацію прогресу призупинено до перевірки.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "Переглянути",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "Приховати",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "Інфо",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "Натисніть підпис під зовнішньою піктограмою для фільтрації",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "Натисніть підпис зовнішньої піктограми для фільтрації · цілей лише для надсилання: {}",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "Пісочниця браузера забороняє відкривати зовнішні файли напряму; скопіюйте шлях збереження. Очищення списку впливає лише на записи браузера.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "Цілі лише для надсилання ({}) не підтримують синхронізацію прогресу й не показуються тут.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "Від {} (натисніть для фільтрації)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · Зовнішні файли не можна відкрити напряму; скопіюйте шлях збереження",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "Копіювати шлях збереження",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "Відкрити WebUI",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "Призупинено",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "Завершено",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "Помилка",
+    "description": "External downloader UI: extTaskError"
   }
 }

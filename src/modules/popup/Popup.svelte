@@ -17,13 +17,39 @@
   import VirtualList from '../../components/VirtualList.svelte'
   import FloatingTooltip from '../../components/FloatingTooltip.svelte'
   import File from './File.svelte'
+  import ExternalTaskItem from './ExternalTaskItem.svelte'
   import emptyStateUrl from '../../assets/empty-state.svg'
+  import {
+    DEFAULT_EXTERNAL_DOWNLOADER_BEHAVIOR,
+    getExternalPreset,
+    isForwardableUrl,
+    normalizeExternalBehavior,
+    normalizeExternalProfiles
+  } from '../../utils/externalDownloaders/presets'
+  import { getExternalSecretsMap } from '../../utils/externalDownloaders/secrets'
+  import {
+    ERROR_CODES,
+    getRuntimeStatusMap,
+    isEffectiveStatusVerified,
+    resolveEffectiveRuntimeStatus,
+    VERIFICATION_STATUS
+  } from '../../utils/externalDownloaders/health'
+  import { ensureProfileOriginPermission } from '../../utils/externalDownloaders/permissions'
+  import {
+    controlExternalTaskBg,
+    launchSchemeUri,
+    openExternalOptionsTarget,
+    pollExternalTasksBg,
+    sendToExternalProfileBg,
+    verifyExternalProfileBg
+  } from '../../utils/externalDownloaders/client'
 
   const DOWNLOADS_PROJECTION_KEY = 'downloads_projection'
   const PENDING_POPUP_DOWNLOAD_CONFIRM_KEY = 'pending_popup_download_confirm'
   const DOWNLOAD_CONFIRM_TTL_MS = 24 * 60 * 60 * 1000
   const TOOLTIP_SHOW_AFTER = 700
   const ACTIVE_DOWNLOAD_POLL_INTERVAL_MS = 500
+  const EXTERNAL_POLL_INTERVAL_MS = 1500
   const CHROME_DOWNLOAD_PAGE_URL = 'chrome://downloads'
   const POPUP_SETTINGS_KEYS = [
     'download_panel_page_size',
@@ -43,7 +69,10 @@
     'delete_file_confirm',
     'popup_header_buttons_visible',
     'popup_header_buttons',
-    'popup_header_buttons_order'
+    'popup_header_buttons_order',
+    'external_downloader_enabled',
+    'external_downloader_profiles',
+    'external_downloader_behavior'
   ]
 
   let cachedThemeData = null
@@ -104,6 +133,28 @@
   let popupHeaderButtons = $state([...POPUP_HEADER_BUTTON_KEYS])
   let popupHeaderButtonsOrder = $state([...POPUP_HEADER_BUTTON_KEYS])
 
+  // 外部下载器状态
+  let externalEnabled = $state(false)
+  let externalProfiles = $state([])
+  let externalBehavior = $state({ ...DEFAULT_EXTERNAL_DOWNLOADER_BEHAVIOR })
+  let externalSecretsMap = $state({})
+  let externalRawStatusMap = $state({})
+  let externalTasks = $state([])
+  let sourceFilter = $state('all') // 'all' | 'browser' | profileId
+  let externalAlertExpanded = $state(false)
+  let externalFootExpanded = $state(false)
+  let batchSelectMode = $state(false)
+  let batchSelectedIds = $state([])
+  let batchTargetProfileId = $state('')
+  let newDownloadTargetId = $state('browser')
+  let sentFlashIds = $state({})
+  let sendMenu = $state({ visible: false, item: null, top: 0, left: 0 })
+  let sendMenuRef = $state(null)
+  let popupToast = $state({ visible: false, text: '', actionProfileId: '' })
+  let popupToastTimer = null
+  let externalPollTimer = null
+  let externalPollInFlight = false
+
   const showCopyUrlButton = $derived(!showDownloadUrl || showCopyUrlButtonSetting)
   const listItemSize = $derived(showDownloadUrl ? 84 : 68)
   const visibleHeaderButtons = $derived(
@@ -112,6 +163,84 @@
   const showNewDownloadBtn = $derived(isPopupHeaderButtonVisible(popupHeaderButtonsVisible, popupHeaderButtons, 'newDownload'))
   const showClearBtn = $derived(isPopupHeaderButtonVisible(popupHeaderButtonsVisible, popupHeaderButtons, 'clear'))
   const showBatchActionsBtn = $derived(isPopupHeaderButtonVisible(popupHeaderButtonsVisible, popupHeaderButtons, 'batchActions'))
+
+  const enabledExternalProfiles = $derived(
+    externalEnabled ? externalProfiles.filter(p => p && p.enabled) : []
+  )
+  const defaultExternalProfile = $derived(
+    enabledExternalProfiles.find(p => p.isDefault) || enabledExternalProfiles[0] || null
+  )
+  const panelExternalProfiles = $derived(
+    externalEnabled && externalBehavior.showExternalInList
+      ? enabledExternalProfiles.filter(p => p.panelSyncCapable && p.showInPanel)
+      : []
+  )
+  const sendOnlyExternalProfiles = $derived(
+    externalEnabled ? enabledExternalProfiles.filter(p => !p.panelSyncCapable) : []
+  )
+  const externalProfileById = $derived.by(() => {
+    const map = {}
+    for (const p of externalProfiles) {
+      map[p.id] = p
+    }
+    return map
+  })
+  const externalEffectiveStatusMap = $derived.by(() => {
+    const map = {}
+    for (const p of externalProfiles) {
+      map[p.id] = resolveEffectiveRuntimeStatus(
+        p,
+        externalRawStatusMap[p.id],
+        externalSecretsMap[p.id] || null
+      )
+    }
+    return map
+  })
+  const duplicatePanelPresetMap = $derived.by(() => {
+    const counts = {}
+    for (const p of panelExternalProfiles) {
+      counts[p.preset] = (counts[p.preset] || 0) + 1
+    }
+    const dupes = {}
+    Object.entries(counts).forEach(([presetId, count]) => {
+      if (count > 1) {
+        dupes[presetId] = true
+      }
+    })
+    return dupes
+  })
+  const verifiedPanelProfileIds = $derived(
+    new Set(
+      panelExternalProfiles
+        .filter(p => externalEffectiveStatusMap[p.id]?.status === VERIFICATION_STATUS.VERIFIED)
+        .map(p => p.id)
+    )
+  )
+  const visibleExternalTasksPool = $derived(
+    externalTasks.filter(t => t && verifiedPanelProfileIds.has(t.profileId))
+  )
+  const abnormalPanelProfiles = $derived(
+    panelExternalProfiles.filter(p => externalEffectiveStatusMap[p.id]?.status !== VERIFICATION_STATUS.VERIFIED)
+  )
+  const canForwardExternal = $derived(enabledExternalProfiles.length > 0)
+  const showCardExternalSend = $derived(canForwardExternal && externalBehavior.showCardButton)
+  const showExternalBatchToggle = $derived(
+    canForwardExternal && externalBehavior.enableBatchSelect && (sourceFilter === 'all' || sourceFilter === 'browser')
+  )
+  // 无第三方（未启用、无可用可进面板目标、或当前无外部任务且无异常）时默认彻底不展示分类栏
+  const showSourceFilterBar = $derived(
+    panelExternalProfiles.length > 0 && (visibleExternalTasksPool.length > 0 || abnormalPanelProfiles.length > 0)
+  )
+  const scopedAbnormalProfiles = $derived.by(() => {
+    if (!showSourceFilterBar || sourceFilter === 'browser') {
+      return []
+    }
+    if (sourceFilter === 'all') {
+      return abnormalPanelProfiles
+    }
+    return abnormalPanelProfiles.filter(p => p.id === sourceFilter)
+  })
+  const batchSelectedIdSet = $derived(new Set(batchSelectedIds))
 
   // 确认弹窗状态
   let deleteConfirm = $state({
@@ -169,6 +298,66 @@
     return downloadItems.filter(item => (item.searchKey || '').includes(keyword))
   })
 
+  const filteredExternalTasks = $derived.by(() => {
+    if (!showSourceFilterBar || sourceFilter === 'browser') {
+      return []
+    }
+    const keyword = searchContent.trim().toLowerCase()
+    return visibleExternalTasksPool.filter((task) => {
+      if (sourceFilter !== 'all' && task.profileId !== sourceFilter) {
+        return false
+      }
+      if (keyword && !(task.searchKey || '').includes(keyword)) {
+        return false
+      }
+      return true
+    })
+  })
+
+  const unifiedDisplayItems = $derived.by(() => {
+    const includeBrowser = !showSourceFilterBar || sourceFilter === 'all' || sourceFilter === 'browser'
+    const browserList = includeBrowser ? filteredDownloadItems : []
+    const externalList = filteredExternalTasks
+
+    if (!externalList.length) {
+      return browserList
+    }
+    if (!browserList.length) {
+      return externalList
+    }
+
+    const rankOf = (item) => {
+      if (item.__kind === 'external') {
+        if (item.state === 'active') return 3
+        if (item.state === 'paused') return 2
+        return 1
+      }
+      if (item.state === 'in_progress') {
+        return item.paused ? 2 : 3
+      }
+      return 1
+    }
+
+    const timeOf = (item) => {
+      if (typeof item.startTime === 'number') {
+        return item.startTime
+      }
+      if (typeof item.startTime === 'string') {
+        const parsed = Date.parse(item.startTime)
+        return Number.isNaN(parsed) ? 0 : parsed
+      }
+      return 0
+    }
+
+    return [...browserList, ...externalList].sort((a, b) => {
+      const rankDiff = rankOf(b) - rankOf(a)
+      if (rankDiff !== 0) {
+        return rankDiff
+      }
+      return timeOf(b) - timeOf(a)
+    })
+  })
+
   const openDownloadPopoverWidth = $derived(
     Math.max(Number(downloadPanelPageSize.width) - 8, 280)
   )
@@ -203,7 +392,9 @@
     }),
     storage.getMany(POPUP_SETTINGS_KEYS),
     storage.getManySession([DOWNLOADS_PROJECTION_KEY, PENDING_POPUP_DOWNLOAD_CONFIRM_KEY]),
-    queryDownloadsSnapshot()
+    queryDownloadsSnapshot(),
+    getExternalSecretsMap().catch(() => ({})),
+    getRuntimeStatusMap().catch(() => ({}))
   ])
 
   // 自动调整下拉菜单位置
@@ -319,6 +510,31 @@
           openDropdown = null
         }
       }
+
+      if (changes.external_downloader_enabled) {
+        externalEnabled = Boolean(changes.external_downloader_enabled.newValue)
+        syncExternalPolling()
+      }
+      if (changes.external_downloader_profiles) {
+        externalProfiles = normalizeExternalProfiles(changes.external_downloader_profiles.newValue)
+        syncExternalTargetSelections()
+        syncExternalPolling()
+      }
+      if (changes.external_downloader_behavior) {
+        externalBehavior = normalizeExternalBehavior(changes.external_downloader_behavior.newValue)
+        syncExternalPolling()
+      }
+      if (areaName === 'local' && changes.external_downloader_runtime_status) {
+        getRuntimeStatusMap().then(map => {
+          externalRawStatusMap = map
+          syncExternalPolling()
+        }).catch(() => {})
+      }
+      if (areaName === 'local' && changes.external_downloader_secrets) {
+        getExternalSecretsMap().then(map => {
+          externalSecretsMap = map
+        }).catch(() => {})
+      }
     }
     chrome.storage.onChanged.addListener(storageChangeListener)
 
@@ -343,8 +559,10 @@
     const visibilityChangeListener = () => {
       if (document.hidden) {
         stopActiveDownloadsPolling()
+        stopExternalPolling()
       } else {
         syncActiveDownloadsPolling()
+        syncExternalPolling()
       }
     }
     document.addEventListener('visibilitychange', visibilityChangeListener)
@@ -357,6 +575,8 @@
         cancelDownloadConfirm()
       } else if (deleteConfirm.visible) {
         cancelDeleteConfirm()
+      } else if (sendMenu.visible) {
+        closeSendMenu()
       } else if (showPopover) {
         closeOpenDownloadPopover()
       } else if (openDropdown) {
@@ -366,10 +586,13 @@
     window.addEventListener('keydown', keydownListener)
 
     const pointerDownListener = (event) => {
+      const target = event.target
+      if (sendMenu.visible && sendMenuRef && !sendMenuRef.contains(target)) {
+        closeSendMenu()
+      }
       if (!openDropdown) {
         return
       }
-      const target = event.target
       if (
         (dropdownMenuRef && dropdownMenuRef.contains(target)) ||
         (clearBtnRef && clearBtnRef.contains(target)) ||
@@ -382,7 +605,7 @@
     window.addEventListener('mousedown', pointerDownListener)
 
     ;(async () => {
-      const [loadedThemeData, settings, sessionData, snapshotItems] = await bootstrapPromise
+      const [loadedThemeData, settings, sessionData, snapshotItems, loadedSecrets, loadedStatuses] = await bootstrapPromise
       if (disposed) {
         return
       }
@@ -407,6 +630,13 @@
       popupHeaderButtonsOrder = normalizePopupHeaderButtonsOrder(settings.popup_header_buttons_order)
       popupHeaderButtons = normalizePopupHeaderButtons(settings.popup_header_buttons, popupHeaderButtonsOrder)
 
+      externalEnabled = Boolean(settings.external_downloader_enabled)
+      externalProfiles = normalizeExternalProfiles(settings.external_downloader_profiles)
+      externalBehavior = normalizeExternalBehavior(settings.external_downloader_behavior)
+      externalSecretsMap = loadedSecrets || {}
+      externalRawStatusMap = loadedStatuses || {}
+      syncExternalTargetSelections()
+
       const preparedItems = []
       if (Array.isArray(snapshotItems)) {
         snapshotItems.forEach(item => {
@@ -429,6 +659,7 @@
       }
       applyDownloadsProjection(projection, { allowInsertStates: ['in_progress'] })
       syncActiveDownloadsPolling()
+      syncExternalPolling(true)
 
       try {
         const pendingConfirm = sessionData && sessionData[PENDING_POPUP_DOWNLOAD_CONFIRM_KEY]
@@ -468,6 +699,10 @@
       document.removeEventListener('visibilitychange', visibilityChangeListener)
       hideActionTooltip()
       stopActiveDownloadsPolling()
+      stopExternalPolling()
+      if (popupToastTimer) {
+        clearTimeout(popupToastTimer)
+      }
     }
   })
 
@@ -890,13 +1125,13 @@
       return []
     }
 
-    const visibleItems = filteredDownloadItems.slice(
+    const visibleItems = unifiedDisplayItems.slice(
       visibleDownloadRange.start,
       visibleDownloadRange.end + 1
     )
 
     return visibleItems
-      .filter(item => item && item.state === 'in_progress' && !isDangerousDownload(item))
+      .filter(item => item && item.__kind !== 'external' && typeof item.id === 'number' && item.state === 'in_progress' && !isDangerousDownload(item))
       .map(item => item.id)
   }
 
@@ -934,6 +1169,315 @@
     clearInterval(activeDownloadsPollTimer)
     activeDownloadsPollTimer = null
     activeDownloadsPollInFlight = false
+  }
+
+  function syncExternalTargetSelections() {
+    if (!enabledExternalProfiles.some(p => p.id === batchTargetProfileId)) {
+      batchTargetProfileId = defaultExternalProfile ? defaultExternalProfile.id : ''
+    }
+    if (newDownloadTargetId !== 'browser' && !enabledExternalProfiles.some(p => p.id === newDownloadTargetId)) {
+      newDownloadTargetId = 'browser'
+    }
+    if (
+      sourceFilter !== 'all' &&
+      sourceFilter !== 'browser' &&
+      !panelExternalProfiles.some(p => p.id === sourceFilter)
+    ) {
+      sourceFilter = 'all'
+    }
+    if (!showExternalBatchToggle && batchSelectMode) {
+      batchSelectMode = false
+      batchSelectedIds = []
+    }
+  }
+
+  function showPopupToastMessage(text, actionProfileId = '') {
+    popupToast = { visible: true, text, actionProfileId }
+    if (popupToastTimer) {
+      clearTimeout(popupToastTimer)
+    }
+    popupToastTimer = setTimeout(() => {
+      popupToast = { visible: false, text: '', actionProfileId: '' }
+      popupToastTimer = null
+    }, 2800)
+  }
+
+  function formatExternalError(code, detail = '') {
+    switch (code) {
+      case ERROR_CODES.CONNECTION_REFUSED:
+        return i18data.extErrConnectionRefused
+      case ERROR_CODES.TIMEOUT:
+        return i18data.extErrTimeout
+      case ERROR_CODES.AUTH_FAILED:
+        return i18data.extErrAuthFailed
+      case ERROR_CODES.PROTOCOL_MISMATCH:
+        return i18data.extErrProtocolMismatch
+      case ERROR_CODES.PERMISSION_REVOKED:
+        return i18data.extErrPermissionRevoked
+      default:
+        return detail || i18data.extErrRequestFailed
+    }
+  }
+
+  function stopExternalPolling() {
+    if (externalPollTimer) {
+      clearInterval(externalPollTimer)
+      externalPollTimer = null
+    }
+    externalPollInFlight = false
+  }
+
+  function syncExternalPolling(immediate = false) {
+    const hasVerifiedPanel = verifiedPanelProfileIds.size > 0
+    const shouldPoll = !document.hidden && panelExternalProfiles.length > 0 && hasVerifiedPanel
+    if (!shouldPoll) {
+      stopExternalPolling()
+      if (!hasVerifiedPanel) {
+        externalTasks = []
+      }
+      return
+    }
+    if (immediate) {
+      pollExternalTasksNow()
+    }
+    if (!externalPollTimer) {
+      externalPollTimer = setInterval(() => {
+        pollExternalTasksNow()
+      }, EXTERNAL_POLL_INTERVAL_MS)
+    }
+  }
+
+  async function pollExternalTasksNow(showFeedbackToast = false) {
+    if (document.hidden || externalPollInFlight || verifiedPanelProfileIds.size === 0) {
+      return
+    }
+    externalPollInFlight = true
+    try {
+      const res = await pollExternalTasksBg()
+      if (res && res.success) {
+        externalTasks = Array.isArray(res.tasks) ? res.tasks : []
+        if (res.statusMap && typeof res.statusMap === 'object') {
+          externalRawStatusMap = { ...externalRawStatusMap, ...res.statusMap }
+        }
+        if (showFeedbackToast) {
+          showPopupToastMessage(
+            res.statusChanged ? i18data.extPollPartialFault : i18data.extPollSynced
+          )
+        }
+      }
+    } catch (error) {
+      console.warn('Poll external tasks failed:', error)
+    } finally {
+      externalPollInFlight = false
+    }
+  }
+
+  function closeSendMenu() {
+    sendMenu = { visible: false, item: null, top: 0, left: 0 }
+  }
+
+  function handleCardSendExternal(item, triggerEl) {
+    if (!item || !canForwardExternal) {
+      return
+    }
+    const url = item.finalUrl || item.url || ''
+    if (!isForwardableUrl(url)) {
+      showPopupToastMessage(i18data.extLocalLinkUnsupported)
+      return
+    }
+
+    if (enabledExternalProfiles.length > 1 && externalBehavior.multiTargetMode === 'menu' && triggerEl) {
+      const rect = triggerEl.getBoundingClientRect()
+      const menuWidth = 208
+      const approxHeight = Math.min(240, 34 + enabledExternalProfiles.length * 32)
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const left = Math.max(8, Math.min(rect.right - menuWidth, vw - menuWidth - 8))
+      const top = rect.bottom + approxHeight + 8 > vh
+        ? Math.max(8, rect.top - approxHeight - 6)
+        : Math.round(rect.bottom + 6)
+      sendMenu = { visible: true, item, top, left }
+      return
+    }
+
+    if (defaultExternalProfile) {
+      executeSendToExternal(defaultExternalProfile, [item])
+    }
+  }
+
+  async function executeSendToExternal(profile, items) {
+    closeSendMenu()
+    if (!profile) {
+      return
+    }
+
+    if (profile.tier === 'tier1') {
+      const perm = await ensureProfileOriginPermission(profile, { interactive: true })
+      if (!perm.ok) {
+        showPopupToastMessage(i18data.extErrPermissionRevoked, profile.id)
+        return
+      }
+    }
+
+    const tasks = items.map(item => ({
+      url: item.finalUrl || item.url || '',
+      filename: item.basename || '',
+      referrer: item.referrer || '',
+      downloadId: typeof item.id === 'number' ? item.id : null
+    }))
+
+    const res = await sendToExternalProfileBg(profile.id, tasks)
+    if (res && res.runtimeStatus) {
+      externalRawStatusMap = { ...externalRawStatusMap, [profile.id]: res.runtimeStatus }
+    }
+
+    if (!res || !res.success) {
+      const errText = formatExternalError(res && res.errorCode, res && res.errorMessage)
+      showPopupToastMessage(`${profile.name}: ${errText}`, profile.id)
+      return
+    }
+
+    if (Array.isArray(res.schemeUris)) {
+      res.schemeUris.forEach(uri => launchSchemeUri(uri))
+    }
+
+    const flashed = { ...sentFlashIds }
+    items.forEach((item) => {
+      if (typeof item.id === 'number') {
+        flashed[item.id] = true
+      }
+    })
+    sentFlashIds = flashed
+    setTimeout(() => {
+      const cleared = { ...sentFlashIds }
+      items.forEach((item) => {
+        if (typeof item.id === 'number') {
+          delete cleared[item.id]
+        }
+      })
+      sentFlashIds = cleared
+    }, 1200)
+
+    if (batchSelectMode) {
+      batchSelectedIds = []
+    }
+
+    if (res.panelSyncCapable) {
+      if (sourceFilter === 'browser') {
+        sourceFilter = 'all'
+      }
+      showPopupToastMessage(
+        tasks.length > 1
+          ? i18data.extBatchSentSuccess.replace('{}', String(res.succeeded)).replace('{}', profile.name)
+          : i18data.extSentToTarget.replace('{}', profile.name)
+      )
+      syncExternalPolling(true)
+    } else {
+      showPopupToastMessage(
+        tasks.length > 1
+          ? i18data.extBatchSentSuccess.replace('{}', String(res.succeeded)).replace('{}', profile.name)
+          : i18data.extSentSendOnlyToast.replace('{}', profile.name)
+      )
+    }
+
+    if (externalBehavior.afterSendActiveAction !== 'keep') {
+      await render()
+    }
+  }
+
+  async function handleExternalTaskControl(task, action) {
+    if (!task || !task.profileId || !task.rawId) {
+      return
+    }
+    const res = await controlExternalTaskBg(task.profileId, task.rawId, action)
+    if (res && res.runtimeStatus) {
+      externalRawStatusMap = { ...externalRawStatusMap, [task.profileId]: res.runtimeStatus }
+    }
+    if (!res || !res.success) {
+      showPopupToastMessage(formatExternalError(res && res.errorCode, res && res.errorMessage), task.profileId)
+      return
+    }
+    if (action === 'remove') {
+      externalTasks = externalTasks.filter(t => t.id !== task.id)
+    }
+    await pollExternalTasksNow(false)
+  }
+
+  async function handleRetryExternalProfile(profile) {
+    if (!profile) {
+      return
+    }
+    if (profile.tier === 'tier1') {
+      const perm = await ensureProfileOriginPermission(profile, { interactive: true })
+      if (!perm.ok) {
+        showPopupToastMessage(i18data.extErrPermissionRevoked, profile.id)
+        return
+      }
+    }
+    const res = await verifyExternalProfileBg(profile.id)
+    if (res && res.runtimeStatus) {
+      externalRawStatusMap = { ...externalRawStatusMap, [profile.id]: res.runtimeStatus }
+    }
+    if (res && res.success) {
+      showPopupToastMessage(i18data.extVerifySuccess.replace('{}', profile.name))
+      syncExternalPolling(true)
+    } else {
+      showPopupToastMessage(formatExternalError(res && res.errorCode, res && res.errorMessage), profile.id)
+    }
+  }
+
+  function handleFilterByExternalProfile(profileId) {
+    if (!showSourceFilterBar) {
+      return
+    }
+    sourceFilter = sourceFilter === profileId ? 'all' : profileId
+  }
+
+  function handleOpenWebUi(url) {
+    if (url && typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
+      chrome.tabs.create({ url })
+    }
+  }
+
+  function toggleBatchSelectMode() {
+    hideActionTooltip()
+    closeSendMenu()
+    batchSelectMode = !batchSelectMode
+    if (!batchSelectMode) {
+      batchSelectedIds = []
+    } else {
+      syncExternalTargetSelections()
+    }
+  }
+
+  function toggleBatchSelectItem(item) {
+    if (!item || typeof item.id !== 'number') {
+      return
+    }
+    if (batchSelectedIdSet.has(item.id)) {
+      batchSelectedIds = batchSelectedIds.filter(id => id !== item.id)
+    } else {
+      batchSelectedIds = [...batchSelectedIds, item.id]
+    }
+  }
+
+  function selectAllForwardableBrowserItems() {
+    const forwardableIds = filteredDownloadItems
+      .filter(item => item && typeof item.id === 'number' && isForwardableUrl(item.finalUrl || item.url || ''))
+      .map(item => item.id)
+    const allSelected = forwardableIds.length > 0 && forwardableIds.every(id => batchSelectedIdSet.has(id))
+    batchSelectedIds = allSelected ? [] : forwardableIds
+  }
+
+  async function handleBatchSend() {
+    const target = enabledExternalProfiles.find(p => p.id === batchTargetProfileId) || defaultExternalProfile
+    if (!target || batchSelectedIds.length === 0) {
+      return
+    }
+    const items = downloadItems.filter(item => item && batchSelectedIdSet.has(item.id))
+    if (items.length > 0) {
+      await executeSendToExternal(target, items)
+    }
   }
 
   async function pollActiveDownloads() {
@@ -1029,8 +1573,22 @@
   }
 
   function enterToDownload(url) {
+    const trimUrl = typeof url === 'string' ? url.trim() : ''
+    const targetId = newDownloadTargetId
     closeOpenDownloadPopover()
-    requestDownload(url, async (downloadId) => {
+    if (!trimUrl) {
+      return
+    }
+
+    if (targetId && targetId !== 'browser' && externalEnabled && externalBehavior.enableNewDownloadTarget) {
+      const targetProfile = enabledExternalProfiles.find(p => p.id === targetId)
+      if (targetProfile) {
+        executeSendToExternal(targetProfile, [{ url: trimUrl, basename: '', referrer: '' }])
+        return
+      }
+    }
+
+    requestDownload(trimUrl, async (downloadId) => {
       if (downloadId !== null) {
         await render()
       }
@@ -1697,7 +2255,60 @@
               </button>
             {/if}
           </div>
+          {#if canForwardExternal && externalBehavior.enableNewDownloadTarget}
+            <div class="new-download-target-row">
+              <span class="new-download-target-label">{i18data.extNewDownloadTargetLabel}</span>
+              <select
+                class="new-download-target-select"
+                aria-label={i18data.extNewDownloadTargetLabel}
+                bind:value={newDownloadTargetId}
+              >
+                <option value="browser">{i18data.extTargetBrowserDefault}</option>
+                {#each enabledExternalProfiles as profile (profile.id)}
+                  <option value={profile.id}>
+                    {profile.name}{profile.panelSyncCapable ? '' : ` (${i18data.extSendOnlyShort})`}
+                  </option>
+                {/each}
+              </select>
+              <button
+                type="button"
+                class="new-download-submit-btn"
+                disabled={!downloadUrl.trim()}
+                onclick={() => enterToDownload(downloadUrl)}
+              >
+                {i18data.extSendAction}
+              </button>
+            </div>
+          {/if}
         </div>
+      {/if}
+
+      {#if showExternalBatchToggle}
+        <button
+          type="button"
+          class="header-button"
+          class:is-active-toggle={batchSelectMode}
+          aria-label={i18data.extBatchSelectMode}
+          aria-pressed={batchSelectMode}
+          onmouseenter={(e) => onHeaderBtnEnter(e, i18data.extBatchSelectMode)}
+          onmouseleave={hideActionTooltip}
+          onclick={toggleBatchSelectMode}
+        >
+          <Icon name="MultiSelect" class="icon-button" />
+        </button>
+      {/if}
+
+      {#if panelExternalProfiles.length > 0 && showSourceFilterBar}
+        <button
+          type="button"
+          class="header-button"
+          aria-label={i18data.extRefreshProgress}
+          onmouseenter={(e) => onHeaderBtnEnter(e, i18data.extRefreshProgress)}
+          onmouseleave={hideActionTooltip}
+          onclick={() => pollExternalTasksNow(true)}
+        >
+          <Icon name="RefreshRight" class="icon-button" />
+        </button>
       {/if}
 
       <button
@@ -1712,6 +2323,107 @@
       </button>
     </div>
   </div>
+
+  {#if showSourceFilterBar}
+    {@const browserActiveCount = inProgressDownloadItems.length}
+    {@const extActiveCount = visibleExternalTasksPool.filter(t => t.state === 'active').length}
+    <div class="popup-source-strip" role="tablist" aria-label={i18data.extTitle}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={sourceFilter === 'all'}
+        class="source-tab"
+        class:is-active={sourceFilter === 'all'}
+        onclick={() => { sourceFilter = 'all'; closeSendMenu() }}
+      >
+        <span>{i18data.extFilterAll}</span>
+        {#if browserActiveCount + extActiveCount > 0}
+          <span class="source-tab-count">{browserActiveCount + extActiveCount}</span>
+        {/if}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={sourceFilter === 'browser'}
+        class="source-tab"
+        class:is-active={sourceFilter === 'browser'}
+        onclick={() => { sourceFilter = 'browser'; closeSendMenu() }}
+      >
+        <span>{i18data.extFilterBrowser}</span>
+        {#if browserActiveCount > 0}
+          <span class="source-tab-count">{browserActiveCount}</span>
+        {/if}
+      </button>
+      {#each panelExternalProfiles as profile (profile.id)}
+        {@const preset = getExternalPreset(profile.preset)}
+        {@const st = externalEffectiveStatusMap[profile.id]}
+        {@const dotClass = st?.status === VERIFICATION_STATUS.VERIFIED ? 'ok' : (st?.status === VERIFICATION_STATUS.UNVERIFIED ? 'warn' : 'err')}
+        {@const activeCnt = st?.status === VERIFICATION_STATUS.VERIFIED ? visibleExternalTasksPool.filter(t => t.profileId === profile.id && t.state === 'active').length : 0}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={sourceFilter === profile.id}
+          class="source-tab"
+          class:is-active={sourceFilter === profile.id}
+          style:--tab-accent={preset.color}
+          onclick={() => { sourceFilter = profile.id; closeSendMenu() }}
+        >
+          <span class="source-dot {dotClass}"></span>
+          <span>{profile.name}</span>
+          {#if activeCnt > 0}
+            <span class="source-tab-count">{activeCnt}</span>
+          {/if}
+        </button>
+      {/each}
+    </div>
+  {/if}
+
+  {#if scopedAbnormalProfiles.length > 0}
+    {@const hasHardErr = scopedAbnormalProfiles.some(p => externalEffectiveStatusMap[p.id]?.status !== VERIFICATION_STATUS.UNVERIFIED)}
+    {@const forceExpanded = sourceFilter !== 'all'}
+    {@const isAlertOpen = forceExpanded || externalAlertExpanded}
+    <div class="popup-alert-strip">
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <div
+        class="popup-alert-row"
+        onclick={() => { if (!forceExpanded) externalAlertExpanded = !externalAlertExpanded }}
+      >
+        <span class="popup-alert-text">
+          <span class="source-dot {hasHardErr ? 'err' : 'warn'}"></span>
+          <span>
+            {(hasHardErr ? i18data.extAlertOfflineSummary : i18data.extAlertUnverifiedSummary)
+              .replace('{}', String(scopedAbnormalProfiles.length))
+              .replace('{}', scopedAbnormalProfiles.map(p => p.name).join('、'))}
+          </span>
+        </span>
+        {#if !forceExpanded}
+          <span class="popup-inline-link">{isAlertOpen ? i18data.extCollapse : i18data.extInspect}</span>
+        {/if}
+      </div>
+      {#if isAlertOpen}
+        <div class="popup-alert-expand">
+          {#each scopedAbnormalProfiles as profile (profile.id)}
+            {@const st = externalEffectiveStatusMap[profile.id]}
+            <div class="popup-alert-item">
+              <div class="popup-alert-desc">
+                <strong>{profile.name}</strong>：{st?.status === VERIFICATION_STATUS.UNVERIFIED
+                  ? i18data.extAlertUnverifiedDetail
+                  : formatExternalError(st?.lastErrorCode, st?.lastErrorMessage)}
+              </div>
+              <div class="popup-alert-actions">
+                <button type="button" class="popup-inline-link" onclick={() => handleRetryExternalProfile(profile)}>
+                  {i18data.extRetryVerify}
+                </button>
+                <button type="button" class="popup-inline-link" onclick={() => openExternalOptionsTarget(profile.id)}>
+                  {i18data.extFixConfiguration}
+                </button>
+              </div>
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  {/if}
 
   {#if openDropdown === 'clear' && showClearBtn}
     <div
@@ -1786,36 +2498,62 @@
   <div class="content">
     <VirtualList
       bind:this={virtualListRef}
-      items={filteredDownloadItems}
+      items={unifiedDisplayItems}
       itemSize={listItemSize}
       onupdate={handleScrollerUpdate}
       onscroll={handleListScroll}
     >
       {#snippet children(item)}
-        <File
-          {item}
-          {render}
-          {erase}
-          requestRemove={requestRemoveFile}
-          {requestDownload}
-          {copyToClipboard}
-          {showActionTooltip}
-          {hideActionTooltip}
-          {i18data}
-          {closeTooltip}
-          {leftClickFile}
-          {showDownloadProgress}
-          {showDownloadUrl}
-          {showCopyUrlButton}
-          {leftClickUrl}
-          {rightClickFile}
-          {rightClickUrl}
-          {enableAnimation}
-        />
+        {#if item.__kind === 'external'}
+          {@const extProfile = externalProfileById[item.profileId] || null}
+          <ExternalTaskItem
+            task={item}
+            profile={extProfile}
+            disambiguateName={Boolean(extProfile && duplicatePanelPresetMap[extProfile.preset])}
+            {i18data}
+            {closeTooltip}
+            {showActionTooltip}
+            {hideActionTooltip}
+            {showDownloadProgress}
+            {showDownloadUrl}
+            {batchSelectMode}
+            onFilterProfile={handleFilterByExternalProfile}
+            onControlTask={handleExternalTaskControl}
+            onCopyPath={copyToClipboard}
+            onOpenWebUi={handleOpenWebUi}
+          />
+        {:else}
+          <File
+            {item}
+            {render}
+            {erase}
+            requestRemove={requestRemoveFile}
+            {requestDownload}
+            {copyToClipboard}
+            {showActionTooltip}
+            {hideActionTooltip}
+            {i18data}
+            {closeTooltip}
+            {leftClickFile}
+            {showDownloadProgress}
+            {showDownloadUrl}
+            {showCopyUrlButton}
+            {leftClickUrl}
+            {rightClickFile}
+            {rightClickUrl}
+            {enableAnimation}
+            showExternalSend={showCardExternalSend}
+            externalSent={Boolean(sentFlashIds[item.id])}
+            onSendExternal={handleCardSendExternal}
+            {batchSelectMode}
+            batchSelected={batchSelectedIdSet.has(item.id)}
+            onToggleBatchSelect={toggleBatchSelectItem}
+          />
+        {/if}
       {/snippet}
     </VirtualList>
 
-    {#if historyLoaded && filteredDownloadItems.length === 0}
+    {#if historyLoaded && unifiedDisplayItems.length === 0}
       <div class="empty-state" aria-hidden="true">
         <img class="empty-state-illustration" src={emptyStateUrl} alt="" />
       </div>
@@ -1843,6 +2581,112 @@
 
     <Tip text={i18data.copied} position={tipPosition} bind:showTip={showCopiedTip} />
   </div>
+
+  {#if batchSelectMode && canForwardExternal}
+    <div class="popup-batch-bar">
+      <div class="popup-batch-left">
+        <strong>{i18data.extBatchSelectedCount.replace('{}', String(batchSelectedIds.length))}</strong>
+        <button type="button" class="popup-inline-link" onclick={selectAllForwardableBrowserItems}>
+          {i18data.extBatchSelectAll}
+        </button>
+      </div>
+      <div class="popup-batch-right">
+        <select
+          class="new-download-target-select"
+          aria-label={i18data.extSendToDownloader}
+          bind:value={batchTargetProfileId}
+        >
+          {#each enabledExternalProfiles as profile (profile.id)}
+            <option value={profile.id}>
+              {profile.name}{profile.panelSyncCapable ? '' : ` (${i18data.extSendOnlyShort})`}
+            </option>
+          {/each}
+        </select>
+        <button
+          type="button"
+          class="new-download-submit-btn"
+          disabled={batchSelectedIds.length === 0}
+          onclick={handleBatchSend}
+        >
+          {i18data.extSendAction}
+        </button>
+      </div>
+    </div>
+  {/if}
+
+  {#if showSourceFilterBar}
+    <div class="popup-slim-foot">
+      <div class="popup-slim-foot-row">
+        <span class="popup-slim-foot-summary">
+          {sendOnlyExternalProfiles.length > 0
+            ? i18data.extFooterSummaryWithSendOnly.replace('{}', String(sendOnlyExternalProfiles.length))
+            : i18data.extFooterSummary}
+        </span>
+        <button
+          type="button"
+          class="popup-inline-link"
+          onclick={() => { externalFootExpanded = !externalFootExpanded }}
+        >
+          {externalFootExpanded ? i18data.extCollapse : i18data.extDetails}
+        </button>
+      </div>
+      {#if externalFootExpanded}
+        <div class="popup-slim-foot-detail">
+          <div>{i18data.extFooterSandboxDetail}</div>
+          {#if sendOnlyExternalProfiles.length > 0}
+            <div>
+              {i18data.extFooterSendOnlyDetail.replace('{}', sendOnlyExternalProfiles.map(p => p.name).join('、'))}
+            </div>
+          {/if}
+        </div>
+      {/if}
+    </div>
+  {/if}
+
+  {#if sendMenu.visible && sendMenu.item}
+    <div
+      class="ext-send-menu"
+      role="menu"
+      bind:this={sendMenuRef}
+      style:top="{sendMenu.top}px"
+      style:left="{sendMenu.left}px"
+    >
+      <div class="ext-send-menu-head">{i18data.extSendToDownloader}</div>
+      {#each enabledExternalProfiles as profile (profile.id)}
+        {@const st = externalEffectiveStatusMap[profile.id]}
+        {@const dotClass = isEffectiveStatusVerified(st) ? 'ok' : (st?.status === VERIFICATION_STATUS.UNVERIFIED ? 'warn' : 'err')}
+        <button
+          type="button"
+          class="ext-send-menu-item"
+          role="menuitem"
+          onclick={() => executeSendToExternal(profile, [sendMenu.item])}
+        >
+          <span class="ext-send-menu-name">
+            <span class="source-dot {dotClass}"></span>
+            <span>{profile.name}</span>
+          </span>
+          <span class="ext-send-menu-cap">
+            {profile.panelSyncCapable ? i18data.extInListShort : i18data.extSendOnlyShort}
+          </span>
+        </button>
+      {/each}
+    </div>
+  {/if}
+
+  {#if popupToast.visible}
+    <div class="popup-ext-toast" role="status">
+      <span>{popupToast.text}</span>
+      {#if popupToast.actionProfileId}
+        <button
+          type="button"
+          class="popup-ext-toast-btn"
+          onclick={() => openExternalOptionsTarget(popupToast.actionProfileId)}
+        >
+          {i18data.extFixConfiguration}
+        </button>
+      {/if}
+    </div>
+  {/if}
 
   {#if deleteConfirm.visible}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -1912,6 +2756,9 @@
     background-color: var(--background-color);
     box-sizing: border-box;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
   }
 
   .header {
@@ -1922,6 +2769,7 @@
     padding: 10px 7px 8px 8px;
     border-bottom: 1px solid var(--header-divider-color, var(--content-file-border-color));
     box-sizing: border-box;
+    flex-shrink: 0;
   }
 
   /* header 栏搜索框 */
@@ -2235,8 +3083,344 @@
   /* 下载内容区域 */
   .content {
     position: relative;
-    height: calc(100% - 62px);
-    margin: 12px 0 0 7px;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 8px 0 0 7px;
+  }
+
+  .header .header-button.is-active-toggle {
+    color: var(--content-file-filename-color, #409eff);
+    background-color: rgba(64, 158, 255, 0.12);
+  }
+
+  .new-download-target-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .new-download-target-label {
+    font-size: 11.5px;
+    color: var(--content-file-muted-color);
+    white-space: nowrap;
+  }
+
+  .new-download-target-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 25px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid var(--header-search-border-color);
+    background-color: var(--popover-textarea-background-color, var(--background-color));
+    color: var(--popover-color, var(--header-search-color));
+    font-size: 11.5px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .new-download-submit-btn {
+    height: 25px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--content-file-filename-color, #1668dc);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .new-download-submit-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* 无框下划线式来源筛选栏（无第三方时自动隐藏） */
+  .popup-source-strip {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    padding: 0 8px;
+    height: 30px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--header-divider-color, var(--content-file-border-color));
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  }
+
+  .popup-source-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .source-tab {
+    position: relative;
+    height: 30px;
+    padding: 0 7px;
+    border: none;
+    background: transparent;
+    color: var(--content-file-muted-color);
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    transition: color 140ms ease;
+  }
+
+  .source-tab:hover {
+    color: var(--content-file-color);
+  }
+
+  .source-tab.is-active {
+    color: var(--content-file-filename-color);
+    font-weight: 600;
+  }
+
+  .source-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background-color: var(--tab-accent, var(--content-file-filename-color));
+  }
+
+  .source-tab-count {
+    font-size: 10px;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .source-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .source-dot.ok { background-color: #16a34a; }
+  .source-dot.warn { background-color: #f59e0b; }
+  .source-dot.err { background-color: #ef4444; }
+
+  .popup-alert-strip {
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--header-divider-color, var(--content-file-border-color));
+    background-color: var(--content-file-muted-background-color, var(--background-color));
+    font-size: 11.5px;
+    color: var(--content-file-color);
+  }
+
+  .popup-alert-row {
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .popup-alert-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .popup-alert-expand {
+    padding: 5px 10px 8px;
+    border-top: 1px dashed var(--header-divider-color, var(--content-file-border-color));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .popup-alert-desc {
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  .popup-alert-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .popup-inline-link {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: inherit;
+    color: var(--content-file-filename-color);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .popup-inline-link:hover {
+    text-decoration: underline;
+  }
+
+  .popup-batch-bar {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border-top: 1px solid var(--header-divider-color, var(--content-file-border-color));
+    background-color: var(--content-file-background-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .popup-batch-left,
+  .popup-batch-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--content-file-color);
+  }
+
+  .popup-batch-right {
+    max-width: 58%;
+  }
+
+  .popup-slim-foot {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-top: 1px solid var(--header-divider-color, var(--content-file-border-color));
+    background-color: var(--content-file-muted-background-color, var(--background-color));
+    font-size: 10.5px;
+    color: var(--content-file-muted-color);
+  }
+
+  .popup-slim-foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .popup-slim-foot-summary {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .popup-slim-foot-detail {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--header-divider-color, var(--content-file-border-color));
+    line-height: 1.45;
+  }
+
+  .ext-send-menu {
+    position: fixed;
+    z-index: 160;
+    width: 208px;
+    padding: 4px;
+    border-radius: 8px;
+    background-color: var(--header-dropdown-menu-background-color);
+    border: 1px solid var(--header-dropdown-menu-border-color);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .2);
+    box-sizing: border-box;
+  }
+
+  .ext-send-menu-head {
+    padding: 4px 8px 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--content-file-muted-color);
+    border-bottom: 1px solid var(--header-divider-color, var(--header-dropdown-menu-border-color));
+    margin-bottom: 3px;
+  }
+
+  .ext-send-menu-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--header-dropdown-menu-item-color);
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color .14s ease, color .14s ease;
+  }
+
+  .ext-send-menu-item:hover {
+    background-color: var(--header-dropdown-menu-item-hover-background-color);
+    color: var(--header-dropdown-menu-item-hover-color);
+  }
+
+  .ext-send-menu-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ext-send-menu-cap {
+    font-size: 10.5px;
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  .popup-ext-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 180;
+    max-width: 92%;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--tip-background-color, #303133);
+    color: var(--tip-color, #ffffff);
+    font-size: 11.5px;
+    font-weight: 500;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .popup-ext-toast-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
   }
 
   .empty-state {

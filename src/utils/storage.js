@@ -5,6 +5,7 @@ import {
   cloneDefaultDownloadFileRoutingRules,
   DEFAULT_DOWNLOAD_ROUTING_PRECEDENCE
 } from './downloadFileRouting.js'
+import { DEFAULT_EXTERNAL_DOWNLOADER_BEHAVIOR } from './externalDownloaders/presets.js'
 import { POPUP_HEADER_BUTTON_KEYS } from './popupHeaderButtons.js'
 
 const LOCAL_STORAGE_PREFIX = '__download_manager__'
@@ -41,6 +42,9 @@ const CONFIG_KEYS = [
   'download_file_routing_rules',
   'download_domain_routing_rules',
   'download_routing_precedence',
+  'external_downloader_enabled',
+  'external_downloader_profiles',
+  'external_downloader_behavior',
   'ui_theme',
   'ui_theme_series',
   'system_theme',
@@ -367,6 +371,14 @@ const storage = {
     return sessionRemoveKeys(normalizedKeys)
   },
 
+  getLocalOnly(key) {
+    return this.getFromArea(key, false)
+  },
+
+  setLocalOnly(key, value) {
+    return this.setManyToArea({ [key]: value }, false)
+  },
+
   async defaultSettings() {
     await this.setDefaultIfNull('sync', true)
 
@@ -402,6 +414,9 @@ const storage = {
       download_file_routing_rules: cloneDefaultDownloadFileRoutingRules(),
       download_domain_routing_rules: cloneDefaultDownloadDomainRoutingRules(),
       download_routing_precedence: DEFAULT_DOWNLOAD_ROUTING_PRECEDENCE,
+      external_downloader_enabled: false,
+      external_downloader_profiles: [],
+      external_downloader_behavior: { ...DEFAULT_EXTERNAL_DOWNLOADER_BEHAVIOR },
       popup_header_buttons_visible: true,
       popup_header_buttons: [...POPUP_HEADER_BUTTON_KEYS],
       popup_header_buttons_order: [...POPUP_HEADER_BUTTON_KEYS]

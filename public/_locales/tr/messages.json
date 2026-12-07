@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "Kartın üzerine gelindiğinde hızlı bağlantı kopyalama düğmesi sunar (bağlantılar gizliyken her zaman etkindir)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "Harici İndirme Yöneticileri",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "İndirmeleri yönlendirin ve harici ilerlemeyi eşitleyin",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "Harici indirme yöneticilerini etkinleştir",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "Tarayıcı indirmelerini, manuel URL’leri veya sağ tık menüsü öğelerini üçüncü taraf indirme yöneticilerine yönlendirin. Kapalıyken arayüz varsayılan kalır.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "İndirme paneline eşitle (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "Canlı ilerleme ve duraklat/devam ettir kontrolü",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent ve Transmission. Açılır listede ilerlemeyi duraklat/devam ettir/kaldır denetimleriyle gösterir.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "Yalnızca gönder (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "Yalnızca yönlendirme, panelde gösterilmez",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, Özel Webhook ile Thunder, Downie, Folx ve Özel URL Scheme. Yalnızca görevleri iletir, ilerleme eşitlemez.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "Yapılandırılan indirme yöneticileri",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "Toplam {} · sağ tık menüsü için {} doğrulandı",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "Tümü",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "Tarayıcı",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "Panel eşitleme",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "Yalnızca gönder",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "Tümünü doğrula",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "Doğrulanıyor...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "Doğrula",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "Başlatmayı dene",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "Tekrar doğrula",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "İndirici ekle",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "İndiriciyi düzenle",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "Düzenle",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "Sil",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "\"{}\" ve yerel kimlik bilgileri silinsin mi?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "Kaydet",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "İsteği önizle",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "Varsayılan",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "Varsayılan yap",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "Panelde gizli",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "Doğrulandı",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "Onaylandı",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "Doğrulanmadı",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "Bağlantı başarısız",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "İzin iptal edildi",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "Sağ tık menüsünde",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "Sağ tık menüsünde değil",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "Bu kategoride henüz harici indirme yöneticisi yok. Başlamak için \"İndirici ekle\"ye tıklayın.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "Yönlendirme ve liste davranışı",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "Harici görevleri indirme panelinde birleştir",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "Yalnızca harici görevler veya bağlantı sorunları olduğunda kaynak filtre çubuğunu gösterir; aksi halde varsayılan olarak gizlidir. Yalnızca açılır pencere açıkken sorgular.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Web sayfası sağ tık menüsü (yalnızca doğrulanan hedefler)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "Sağ tık menüsünde yalnızca etkin ve doğrulanmış hedefler görünür. URL, bağlantı noktası, protokol veya kimlik bilgilerini değiştirmek yeniden test edilene kadar doğrulamayı sıfırlar.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "Başarısız hedefleri sağ tık menüsünden otomatik gizle",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "Kaldırılmış yazılım, bağlantı noktası değişikliği veya kimlik doğrulama hatası nedeniyle yönlendirme başarısız olduğunda sağ tık menüsünden gizle ve tarayıcı indirmesi sun.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "Etkin sağ tık menüsü hedefleri",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{} doğrulandı",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "Henüz doğrulanmış hedef yok. Web sağ tık menüsü girişini etkinleştirmek için bir hedefi doğrulayın.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "Hariç tutulan (doğrulanmamış veya başarısız): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "İndirme kartlarında yönlendirme düğmesini göster",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "http/https/ftp/magnet öğeleri için hızlı yönlendirme simgesi gösterir; yerel blob/data bağlantıları otomatik olarak devre dışı bırakılır.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "Birden çok hedefte kart tıklama davranışı",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "Yönlendirme düğmesine tıklamanın hedef seçici mi açacağını yoksa doğrudan varsayılan hedefe mi göndereceğini seçin.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "Hedef seç",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "Varsayılana gönder",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "Devam eden indirmeyi yönlendirdikten sonra",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "Harici bir indirme yöneticisine devredildikten sonra orijinal tarayıcı indirmesine ne olacağını seçin.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "Koru",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "Duraklat",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "İptal et",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "Çoklu seçimle toplu yönlendirmeyi etkinleştir",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "Birden fazla tarayıcı indirmesini tek seferde yönlendirmek için açılır pencere başlığına çoklu seçim düğmesi ekler.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "Yeni İndirmede harici hedefe izin ver",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "Açılır penceredeki manuel URL girişinin altına hedef seçici ekler.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "Sağ tık menüsünden gönderildiğinde bildirim göster",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Web sayfası sağ tık menüsünden bağlantılar doğrudan yönlendirildiğinde kısa bir onay bildirimi gösterir.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "Yerel kimlik bilgileri ve ana bilgisayar izinleri",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "Yerel olarak saklanan {} kimlik bilgisi",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "Kimlik bilgileri ve doğrulama durumu bu cihazda kalır",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Belirteçler, parolalar ve cihaz doğrulama durumu kesinlikle chrome.storage.local içinde saklanır ve cihazlar arasında asla eşitlenmez.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "Henüz harici ana bilgisayar izni verilmedi.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "İptal et",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "{} için izin iptal edildi",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "Görünen ad",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "Uç nokta URL’si",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "Tek kaynak izni",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "İzin kapsamı: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "Gizli belirteç (isteğe bağlı)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "Yalnızca yerel",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "Kullanıcı adı",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "Parola",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "Kayıt dizini (isteğe bağlı)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "İndiricinin varsayılanını kullanmak için boş bırakın",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI URL’si (isteğe bağlı)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "İndirme panelinde ilerlemeyi göster",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "Görevleri sorgulamadan bu indiriciyi yalnızca yönlendirme için kullanmak üzere kapatın.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager modu",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "İndirme ekleme iletişim kutusunu aç (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "Hemen başlat (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP yöntemi",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "Özel üstbilgiler (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "İstek gövdesi şablonu",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme şablonu",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "Ana bilgisayar izni gerekmez",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "Önizleme URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "Bağlantı URL’si, bağlantı noktası, protokol veya kimlik bilgileri değişti. Kaydetmek doğrulamayı sıfırlar ve tekrar doğrulanana kadar bu hedefi sağ tık menülerinden kaldırır.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "Lütfen geçerli bir http:// veya https:// uç nokta URL’si girin.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "Özel üstbilgiler geçerli bir JSON nesnesi olmalıdır.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "\"{}\" kaydedildi. Bağlantı değişikliklerinden sonra yeniden doğrulama gerekiyor.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "\"{}\" kaydedildi",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "\"{}\" başarıyla doğrulandı",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "Doğrulama tamamlandı: {} başarılı, {} başarısız",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "\"{}\" için test bağlantısı başlatıldı. Uygulama açıldıysa aşağıdan onaylayın.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "Sağ tık menüsü girişini etkinleştirmek için \"{}\" uygulamasının bu cihazda açıldığını onaylayın:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "Onayla ve etkinleştir",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "Yerel API görev eklemeye odaklanır ve standart bir ilerleme listeleme protokolüne sahip değildir.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "Yerel /flashgot uç noktası canlı ilerleme sorguları olmadan yalnızca LinkGrabber’a tek yönlü gönderim yapar.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "Özel HTTP uç noktalarının birleşik bir durum sorgulama veya kontrol şeması yoktur.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "Sistem thunder:// protokolü ilerleme geri bildirimi olmadan tek yönlü başlatır.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "Özel işletim sistemi URL Scheme protokolleri tek yönlü çalışır ve indirme ilerlemesini eşitleyemez.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "Bağlantı reddedildi. İndirici kapalı, kaldırılmış veya farklı bir bağlantı noktası kullanıyor olabilir.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "Bağlantı zaman aşımına uğradı. Lütfen indiriciyi ve ağ bağlantısını kontrol edin.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "Kimlik doğrulama başarısız. Belirteç veya kimlik bilgileri değişmiş olabilir.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "Uç nokta yolu veya protokol uyuşmazlığı. URL, bağlantı noktası ve indirici türünü kontrol edin.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "Ana bilgisayar erişim izni eksik veya iptal edilmiş. Lütfen yeniden yetkilendirin.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "İstek başarısız. Lütfen indirici yapılandırmasını doğrulayın.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "{} ile gönder",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "Harici indirme yöneticisine gönder",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "{} hedefine gönderilemedi",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "{} hedefine gönderildi",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "Tarayıcıda indir",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "Ayarları düzelt",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "Harici indirme yöneticisine gönder",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "Yerel blob/data bağlantıları yönlendirilemez",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "Gönderilecek hedef:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "Tarayıcı varsayılanı",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "Gönder",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "Toplu seç ve yönlendir",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "{} seçildi",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "Tümünü seç",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "Harici görevler toplu olarak yönlendirilemez",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "{} öğe {} hedefine gönderildi",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "{} hedefine gönderildi",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "{} hedefine gönderildi (yalnızca gönder, panelde gösterilmez)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "Harici ilerlemeyi yenile",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "Harici ilerleme güncellendi",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "Bazı harici indirme yöneticilerine ulaşılamıyor",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "Panelde",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "Yalnızca gönder",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} harici indiriciye ulaşılamıyor ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} harici indirici doğrulanmadı ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "Doğrulanmadı veya yapılandırma değişti; doğrulanana kadar ilerleme eşitlemesi duraklatıldı.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "İncele",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "Gizle",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "Bilgi",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "Filtrelemek için harici simgenin altındaki etikete tıklayın",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "Filtrelemek için harici simge etiketlerine tıklayın · {} yalnızca gönder hedefi",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "Tarayıcı korumalı alanı harici dosyaları doğrudan açmayı engeller; bunun yerine kayıt yolunu kopyalayın. Listeyi temizlemek yalnızca tarayıcı kayıtlarını etkiler.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "Yalnızca gönder hedefleri ({}) ilerleme eşitlemesini desteklemez ve burada listelenmez.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "{} kaynağından (filtrelemek için tıklayın)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · Harici dosyalar doğrudan açılamaz; bunun yerine kayıt yolunu kopyalayın",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "Kayıt yolunu kopyala",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "WebUI’yi aç",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "Duraklatıldı",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "Tamamlandı",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "Hata",
+    "description": "External downloader UI: extTaskError"
   }
 }

@@ -15,6 +15,7 @@
     resetFileIcon,
     shouldRefreshCompletedFileIcon
   } from '../../utils/downloadFileIcon'
+  import { isForwardableUrl } from '../../utils/externalDownloaders/presets'
 
   let {
     item,
@@ -34,7 +35,13 @@
     showDownloadProgress = true,
     showDownloadUrl = true,
     showCopyUrlButton = false,
-    enableAnimation = false
+    enableAnimation = false,
+    showExternalSend = false,
+    externalSent = false,
+    onSendExternal = null,
+    batchSelectMode = false,
+    batchSelected = false,
+    onToggleBatchSelect = null
   } = $props()
 
   let resolvedIconUrl = $state(null)
@@ -48,6 +55,7 @@
   let lastTrackedState
 
   const copyUrlTarget = $derived(item.finalUrl || item.url || '')
+  const canForwardExternal = $derived(isForwardableUrl(copyUrlTarget))
   const canCopyUrl = $derived(Boolean(showCopyUrlButton && copyUrlTarget))
   const isGray = $derived(!item.exists || Boolean(item.error))
   const isDanger = $derived(isDangerousDownload(item))
@@ -470,8 +478,23 @@
   class:compact={!showDownloadUrl}
   class:gray={isGray}
   class:normal={!isGray}
+  class:is-batch-selected={batchSelectMode && batchSelected}
   class:transition-enter={enableAnimation}
 >
+  {#if batchSelectMode}
+    <div
+      class="batch-check-col"
+      title={canForwardExternal ? '' : i18data.extLocalLinkUnsupported}
+    >
+      <input
+        type="checkbox"
+        checked={batchSelected}
+        disabled={!canForwardExternal}
+        aria-label={item.basename}
+        onchange={() => onToggleBatchSelect && onToggleBatchSelect(item)}
+      />
+    </div>
+  {/if}
   <div class="icon">
     {#if showDownloadProgress && item.state === 'in_progress'}
       <div class="progress">
@@ -497,6 +520,21 @@
       </span>
       <div class="content-operator-wrapper">
         <div class="content-operator">
+          {#if showExternalSend}
+            <button
+              type="button"
+              class="icon-button"
+              class:is-copied={externalSent}
+              class:is-disabled-btn={!canForwardExternal}
+              disabled={!canForwardExternal}
+              aria-label={canForwardExternal ? i18data.extSendToDownloader : i18data.extLocalLinkUnsupported}
+              onmouseenter={(e) => onActionEnter(e, canForwardExternal ? i18data.extSendToDownloader : i18data.extLocalLinkUnsupported)}
+              onmouseleave={onActionLeave}
+              onclick={(e) => onActionClick(e, () => onSendExternal && onSendExternal(item, e.currentTarget))}
+            >
+              <Icon name={externalSent ? 'Check' : 'ExternalSend'} />
+            </button>
+          {/if}
           {#if canCopyUrl}
             <button
               type="button"
@@ -655,6 +693,8 @@
     contain: layout paint;
     color: var(--content-file-color);
     position: relative;
+    display: flex;
+    align-items: stretch;
     box-shadow: 0 1px 2px 0 var(--content-file-shadow-color, rgba(0, 0, 0, .05));
     user-select: none;
     transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
@@ -662,6 +702,31 @@
 
   .file.compact {
     height: 58px;
+  }
+
+  .file.is-batch-selected {
+    border-color: var(--header-search-hover-border-color, #409eff);
+  }
+
+  .batch-check-col {
+    width: 26px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--content-file-icon-border-right-color);
+  }
+
+  .batch-check-col input {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    accent-color: var(--header-search-hover-border-color, #409eff);
+  }
+
+  .batch-check-col input:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
   }
 
   .file:hover {
@@ -680,10 +745,10 @@
   .file .icon {
     position: relative;
     text-align: center;
-    width: 52px;
+    width: 56px;
+    flex-shrink: 0;
     height: 100%;
     border-right: 1px solid var(--content-file-icon-border-right-color);
-    float: left;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -716,9 +781,10 @@
 
   /* 文件内容 */
   .file .file-content {
-    width: calc(100% - 68px);
-    float: right;
-    padding: 7px 10px 0 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 10px 0 10px;
+    box-sizing: border-box;
   }
 
   .file.compact .file-content {
@@ -727,7 +793,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 6px 10px 6px 0;
+    padding: 6px 10px;
   }
 
   /* 文件名称行 */
@@ -936,6 +1002,11 @@
 
   .file .content-operator .icon-button.is-copied {
     color: #16a34a;
+  }
+
+  .file .content-operator .icon-button.is-disabled-btn {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 
   .file .content-operator .icon-button:hover,

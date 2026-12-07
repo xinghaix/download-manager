@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "滑鼠懸停卡片時提供一鍵複製下載連結功能（隱藏下載連結時會自動啟用）",
     "description": "顯示複製連結按鈕開關的詳細說明"
+  },
+  "extAddTarget": {
+    "message": "新增下載器",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "將下載中的任務轉交外部下載器後，決定原瀏覽器下載的後續動作。",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "轉發進行中任務後的原下載處理",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendCancel": {
+    "message": "取消",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extAfterSendKeep": {
+    "message": "保持",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "暫停",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} 個外部下載器連線異常（{}）",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "尚未驗證或設定已變更，暫不同步進度。",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} 個外部下載器待驗證（{}）",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "當軟體遭解除安裝、變更連接埠或驗證失敗時，自動暫隱右鍵項目並彈出「改用瀏覽器下載 / 修復設定」通知。",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "右鍵轉發失敗時自動暫隱失效目標",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extBatchSelectAll": {
+    "message": "全選",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSelectDesc": {
+    "message": "在彈窗頂部顯示多選按鈕，支援批次勾選瀏覽器下載項目一次推送。",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extBatchSelectMode": {
+    "message": "多選批次轉發",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectSetting": {
+    "message": "啟用多選批次轉發",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectedCount": {
+    "message": "已選 {} 項",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSentSuccess": {
+    "message": "已傳送 {} 項至 {}",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extBatchSkipExternal": {
+    "message": "外部任務不參與批次轉發",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "轉發與清單互動",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extCollapse": {
+    "message": "收合",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extConfigDriftWarning": {
+    "message": "偵測到介面位址、連接埠、協定或憑證已變更。儲存後將重置為待驗證狀態並暫移出網頁右鍵選單，需重新驗證通過。",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extConfigDriftedSaved": {
+    "message": "已儲存「{}」，連線參數已變更，請重新驗證。",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extContextMenuDesc": {
+    "message": "僅已啟用且通過連線驗證的目標會出現在網頁右鍵選單；修改位址、連接埠、協定或憑證將自動重置驗證狀態。",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extContextMenuExcluded": {
+    "message": "未顯示（待驗證或已失效）：{}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "已入右鍵 {} 項",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "目前尚無已驗證通過的目標，網頁右鍵選單暫不顯示外部下載器入口。",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "目前已進入右鍵選單的目標",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuSendParent": {
+    "message": "傳送至外部下載器",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extContextMenuSendSingle": {
+    "message": "傳送至 {}",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSetting": {
+    "message": "網頁右鍵選單轉發（僅限已驗證目標）",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extCopySavePath": {
+    "message": "複製儲存路徑",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extDefaultLabel": {
+    "message": "預設",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extDeleteAction": {
+    "message": "刪除",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "確定刪除「{}」及其本機憑證嗎？",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extDetails": {
+    "message": "說明",
+    "description": "External downloader UI: extDetails"
+  },
+  "extEditAction": {
+    "message": "編輯",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extEditTargetTitle": {
+    "message": "編輯下載器",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEnableDesc": {
+    "message": "開啟後可將瀏覽器下載任務、手動連結或網頁右鍵內容轉發至第三方軟體，未啟用時介面維持原生形態。",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extEnableSetting": {
+    "message": "啟用外部下載器",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extErrAuthFailed": {
+    "message": "驗證失敗，Token 或帳號密碼可能已在用戶端修改。",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrConnectionRefused": {
+    "message": "連線遭拒，軟體可能未啟動、已解除安裝或連接埠已變更。",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrPermissionRevoked": {
+    "message": "缺少該位址的網路存取權限或權限已撤銷，請重新授權。",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrProtocolMismatch": {
+    "message": "介面路徑或協定不符，請核對位址、連接埠與下載器類型。",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrRequestFailed": {
+    "message": "請求失敗，請檢查外部下載器設定。",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extErrTimeout": {
+    "message": "連線逾時，請檢查下載器狀態或網路連線。",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "改用瀏覽器下載",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager 接收模式",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "開啟新增任務視窗 (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "靜默立即開始 (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldBodyTemplate": {
+    "message": "請求主體範本",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldCustomHeaders": {
+    "message": "自訂 Headers（JSON）",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldEndpoint": {
+    "message": "介面位址",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP 請求方法",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldName": {
+    "message": "目標名稱",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldPassword": {
+    "message": "密碼",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "儲存目錄（選填）",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "留空則沿用下載器預設路徑",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme 協定範本",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extFieldShowInPanel": {
+    "message": "合併顯示至下載面板",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "關閉後僅作為轉發目標，不拉取任務進度。",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldToken": {
+    "message": "授權金鑰 / Token（選填）",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extFieldUsername": {
+    "message": "使用者名稱",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI 位址（選填）",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFilterAll": {
+    "message": "全部",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "瀏覽器",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "來自 {}（點擊篩選）",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extFilterPanel": {
+    "message": "可進面板",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "僅單向轉發",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extFixConfiguration": {
+    "message": "修復設定",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extFooterSandboxDetail": {
+    "message": "受瀏覽器沙箱限制，外部下載檔案無法直接開啟，可點複製圖示複製儲存路徑；清空清單僅影響瀏覽器記錄。",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "僅單向轉發目標（{}）不支援進度查詢，不顯示於清單中。",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFooterSummary": {
+    "message": "點擊圖示下方下載器名稱可快速篩選",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "點擊圖示下方名稱可篩選 · 另有 {} 個僅轉發目標",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "目前尚未授予任何外部主機網路存取權限。",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extHiddenInPanelTag": {
+    "message": "暫不進面板",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extInListShort": {
+    "message": "進清單",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extInspect": {
+    "message": "查看",
+    "description": "External downloader UI: extInspect"
+  },
+  "extInvalidHeadersJson": {
+    "message": "自訂 Headers 必須是合法的 JSON 物件。",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extInvalidUrl": {
+    "message": "請輸入有效的 http:// 或 https:// 介面位址。",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Token、帳號密碼及本機驗證結果強制儲存於 chrome.storage.local，跨裝置同步不會帶入失效的右鍵選單。",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extLocalIsolationTitle": {
+    "message": "敏感憑證與驗證狀態僅存於本機（不參與雲端同步）",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "本機暫存連結不支援轉發",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extLocalOnlyTag": {
+    "message": "僅存本機",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extLocalSecretsCount": {
+    "message": "{} 項憑證僅存於本機",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extMultiTargetDefault": {
+    "message": "直發預設",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extMultiTargetMenu": {
+    "message": "選擇目標",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "設定多個已啟用目標時，決定點擊卡片轉發圖示的預設互動方式。",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "多目標時的卡片點擊行為",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "在手動貼上連結彈窗下方顯示投遞目標選擇器。",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "投遞至：",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "新建下載支援選擇外部下載器",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNoNetworkPermNote": {
+    "message": "無需網路權限",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extOpenWebUi": {
+    "message": "開啟 WebUI",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extOriginRevokedToast": {
+    "message": "已撤銷 {} 的存取權限",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extOriginScopeLabel": {
+    "message": "授權範圍：",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2、Motrix、Gopeed、群暉 Download Station、qBittorrent、Transmission。支援在下載面板合併查看進度並暫停、繼續或移除。",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "合併顯示即時進度與暫停控制",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "同步至下載面板（6 種）",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPollPartialFault": {
+    "message": "部分外部下載器連線異常",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extPollSynced": {
+    "message": "已同步外部下載進度",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPreviewRequest": {
+    "message": "預覽封包",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extProfileSaved": {
+    "message": "已儲存「{}」",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extReasonAbdm": {
+    "message": "本機 HTTP 介面以新建任務為主，暫不提供任務進度查詢協定。",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "本機 /flashgot 介面僅支援單向推送至 LinkGrabber，無法查詢進度。",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonScheme": {
+    "message": "系統自訂協定僅單向喚起本機應用，無法同步下載進度。",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extReasonThunder": {
+    "message": "系統 thunder:// 協定僅單向喚起用戶端，瀏覽器無法取得進度。",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonWebhook": {
+    "message": "自訂 HTTP 介面無統一狀態查詢契約，僅支援單向觸發。",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extRefreshProgress": {
+    "message": "重新整理外部下載進度",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extRetryVerify": {
+    "message": "重新驗證",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extRevokeOrigin": {
+    "message": "撤銷",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · 外部檔案受沙箱限制無法直接開啟，可複製儲存路徑",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extSaveAction": {
+    "message": "儲存",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extSchemeConfirmAction": {
+    "message": "確認可用並啟用",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "請確認本機「{}」已正常彈出，以啟用右鍵選單：",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "已觸發「{}」測試喚起，若軟體正常彈出請在下方確認。",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeSampleLabel": {
+    "message": "喚起範例：",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extSecuritySectionTitle": {
+    "message": "本機憑證與主機權限",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extSendAction": {
+    "message": "傳送",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extSendFailedTitle": {
+    "message": "傳送至 {} 失敗",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM、JDownloader 2、自訂 Webhook，以及迅雷、Downie、Folx、自訂 URL Scheme。僅推送任務，不進入進度清單。",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "不支援進度查詢，不進入下載面板",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "僅單向轉發（7 種）",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyShort": {
+    "message": "僅傳送",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extSendSuccessTitle": {
+    "message": "已傳送至 {}",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extSendToDownloader": {
+    "message": "傳送至外部下載器",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extSentSendOnlyToast": {
+    "message": "已傳送至 {}（僅單向轉發，不進入清單）",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extSentToTarget": {
+    "message": "已傳送至 {}",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSetDefault": {
+    "message": "設為預設",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extShowCardButtonDesc": {
+    "message": "對 http、https、ftp 與 magnet 連結顯示轉發按鈕，本機 blob/data 暫存連結自動停用。",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extShowCardButtonSetting": {
+    "message": "在下載卡片顯示轉發按鈕",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowInListDesc": {
+    "message": "有外部任務或待處理異常時在搜尋列下方自動顯示來源篩選列，無第三方任務時預設隱藏。僅彈窗展開時輪詢。",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extShowInListSetting": {
+    "message": "合併外部下載任務至下載面板",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "從網頁右鍵直接發送連結成功時彈出輕量確認通知。",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "右鍵轉發成功後顯示桌面通知",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extSingleOriginNote": {
+    "message": "單源按需授權",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extStatusInContextMenu": {
+    "message": "已入右鍵",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "未入右鍵",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extStatusOffline": {
+    "message": "連線失效",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "權限已撤銷",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusUnverified": {
+    "message": "待驗證",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusVerified": {
+    "message": "已驗證",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "已確認可喚起",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extSubtitle": {
+    "message": "轉發下載任務並同步外部進度",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extTargetBrowserDefault": {
+    "message": "瀏覽器預設下載",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extTargetsEmpty": {
+    "message": "目前分類尚無外部下載器，點擊「新增下載器」即可建立。",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extTargetsSectionTitle": {
+    "message": "下載器清單",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "共 {} 項 · 已驗證可入右鍵 {} 項",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extTaskComplete": {
+    "message": "已完成",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "發生錯誤",
+    "description": "External downloader UI: extTaskError"
+  },
+  "extTaskPaused": {
+    "message": "已暫停",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTestLaunchAction": {
+    "message": "測試喚起",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extTitle": {
+    "message": "外部下載器",
+    "description": "External downloader UI: extTitle"
+  },
+  "extVerifyAction": {
+    "message": "驗證",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extVerifyAll": {
+    "message": "全部檢測",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifyAllSummary": {
+    "message": "檢測完成：{} 個通過，{} 個失敗",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extVerifySuccess": {
+    "message": "「{}」驗證通過",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifying": {
+    "message": "檢測中...",
+    "description": "External downloader UI: extVerifying"
   }
 }

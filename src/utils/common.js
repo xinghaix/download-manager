@@ -402,6 +402,54 @@ const common = {
     this.i18data.pluginShopAbout = this.loadI18nMessage('pluginShopAbout')
     this.i18data.starAbout2 = this.loadI18nMessage('starAbout2')
     this.i18data.versionAbout = this.loadI18nMessage('versionAbout')
+
+    // 外部下载器
+    const extKeys = [
+      'extAddTarget', 'extAfterSendActiveDesc', 'extAfterSendActiveSetting', 'extAfterSendCancel',
+      'extAfterSendKeep', 'extAfterSendPause', 'extAlertOfflineSummary', 'extAlertUnverifiedDetail',
+      'extAlertUnverifiedSummary', 'extAutoHideFailedMenuDesc', 'extAutoHideFailedMenuSetting',
+      'extBatchSelectAll', 'extBatchSelectDesc', 'extBatchSelectMode', 'extBatchSelectSetting',
+      'extBatchSelectedCount', 'extBatchSentSuccess', 'extBatchSkipExternal', 'extBehaviorSectionTitle',
+      'extCollapse', 'extConfigDriftWarning', 'extConfigDriftedSaved', 'extContextMenuDesc',
+      'extContextMenuExcluded', 'extContextMenuPreviewCount', 'extContextMenuPreviewEmpty',
+      'extContextMenuPreviewTitle', 'extContextMenuSendParent', 'extContextMenuSendSingle',
+      'extContextMenuSetting', 'extCopySavePath', 'extDefaultLabel', 'extDeleteAction',
+      'extDeleteConfirm', 'extDetails', 'extEditAction', 'extEditTargetTitle', 'extEnableDesc',
+      'extEnableSetting', 'extErrAuthFailed', 'extErrConnectionRefused', 'extErrPermissionRevoked',
+      'extErrProtocolMismatch', 'extErrRequestFailed', 'extErrTimeout', 'extFallbackBrowserDownload',
+      'extFieldAbdmMode', 'extFieldAbdmModeDialog', 'extFieldAbdmModeHeadless', 'extFieldBodyTemplate',
+      'extFieldCustomHeaders', 'extFieldEndpoint', 'extFieldHttpMethod', 'extFieldName',
+      'extFieldPassword', 'extFieldSaveDir', 'extFieldSaveDirPlaceholder', 'extFieldSchemeTemplate',
+      'extFieldShowInPanel', 'extFieldShowInPanelDesc', 'extFieldToken', 'extFieldUsername',
+      'extFieldWebUiUrl', 'extFilterAll', 'extFilterBrowser', 'extFilterByTargetTooltip',
+      'extFilterPanel', 'extFilterSendOnly', 'extFixConfiguration', 'extFooterSandboxDetail',
+      'extFooterSendOnlyDetail', 'extFooterSummary', 'extFooterSummaryWithSendOnly',
+      'extGrantedOriginsEmpty', 'extHiddenInPanelTag', 'extInListShort', 'extInspect',
+      'extInvalidHeadersJson', 'extInvalidUrl', 'extLocalIsolationDesc', 'extLocalIsolationTitle',
+      'extLocalLinkUnsupported', 'extLocalOnlyTag', 'extLocalSecretsCount', 'extMultiTargetDefault',
+      'extMultiTargetMenu', 'extMultiTargetModeDesc', 'extMultiTargetModeSetting',
+      'extNewDownloadTargetDesc', 'extNewDownloadTargetLabel', 'extNewDownloadTargetSetting',
+      'extNoNetworkPermNote', 'extOpenWebUi', 'extOriginRevokedToast', 'extOriginScopeLabel',
+      'extPanelCapableGroupNote', 'extPanelCapableGroupShort', 'extPanelCapableGroupTitle',
+      'extPollPartialFault', 'extPollSynced', 'extPreviewRequest', 'extProfileSaved',
+      'extReasonAbdm', 'extReasonJdownloader', 'extReasonScheme', 'extReasonThunder',
+      'extReasonWebhook', 'extRefreshProgress', 'extRetryVerify', 'extRevokeOrigin',
+      'extSandboxOpenHint', 'extSaveAction', 'extSchemeConfirmAction', 'extSchemeConfirmPrompt',
+      'extSchemeLaunchPrompt', 'extSchemeSampleLabel', 'extSecuritySectionTitle', 'extSendAction',
+      'extSendFailedTitle', 'extSendOnlyGroupNote', 'extSendOnlyGroupShort', 'extSendOnlyGroupTitle',
+      'extSendOnlyShort', 'extSendSuccessTitle', 'extSendToDownloader', 'extSentSendOnlyToast',
+      'extSentToTarget', 'extSetDefault', 'extShowCardButtonDesc', 'extShowCardButtonSetting',
+      'extShowInListDesc', 'extShowInListSetting', 'extShowNotificationDesc',
+      'extShowNotificationSetting', 'extSingleOriginNote', 'extStatusInContextMenu',
+      'extStatusNotInContextMenu', 'extStatusOffline', 'extStatusPermissionRevoked',
+      'extStatusUnverified', 'extStatusVerified', 'extStatusVerifiedManual', 'extSubtitle',
+      'extTargetBrowserDefault', 'extTargetsEmpty', 'extTargetsSectionTitle', 'extTargetsSummary',
+      'extTaskComplete', 'extTaskError', 'extTaskPaused', 'extTestLaunchAction', 'extTitle',
+      'extVerifyAction', 'extVerifyAll', 'extVerifyAllSummary', 'extVerifySuccess', 'extVerifying'
+    ]
+    extKeys.forEach(key => {
+      this.i18data[key] = this.loadI18nMessage(key)
+    })
   }
 
 }

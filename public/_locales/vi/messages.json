@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "Thêm nút sao chép nhanh liên kết khi di chuột vào thẻ (luôn bật khi ẩn liên kết tải xuống)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "Trình tải xuống ngoài",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "Chuyển tiếp lượt tải và đồng bộ tiến trình ngoài",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "Bật trình tải xuống ngoài",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "Chuyển tiếp lượt tải từ trình duyệt, URL thủ công hoặc mục menu ngữ cảnh sang trình tải xuống bên thứ ba. Khi tắt, giao diện giữ nguyên bản.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "Đồng bộ với bảng tải xuống (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "Tiến trình trực tiếp & điều khiển tạm dừng/tiếp tục",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent và Transmission. Hiển thị tiến trình trong danh sách bật lên với nút tạm dừng, tiếp tục và xóa.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "Chỉ gửi (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "Chỉ chuyển tiếp, không hiện trong bảng",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, Webhook tùy chỉnh, cùng Thunder, Downie, Folx và URL Scheme tùy chỉnh. Chỉ chuyển tiếp tác vụ mà không đồng bộ tiến trình.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "Trình tải xuống đã cấu hình",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "Tổng {} · {} đã xác minh cho menu ngữ cảnh",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "Tất cả",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "Trình duyệt",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "Đồng bộ bảng",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "Chỉ gửi",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "Xác minh tất cả",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "Đang xác minh...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "Xác minh",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "Thử mở",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "Xác minh lại",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "Thêm trình tải xuống",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "Chỉnh sửa trình tải xuống",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "Chỉnh sửa",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "Xóa",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "Xóa \"{}\" và thông tin xác thực cục bộ của nó?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "Lưu",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "Xem trước yêu cầu",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "Mặc định",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "Đặt làm mặc định",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "Ẩn khỏi bảng",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "Đã xác minh",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "Đã xác nhận",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "Chưa xác minh",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "Kết nối thất bại",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "Đã thu hồi quyền",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "Trong menu ngữ cảnh",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "Không có trong menu ngữ cảnh",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "Chưa có trình tải xuống ngoài nào trong danh mục này. Nhấn \"Thêm trình tải xuống\" để bắt đầu.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "Hành vi chuyển tiếp & danh sách",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "Gộp tác vụ ngoài vào bảng tải xuống",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "Chỉ hiển thị thanh lọc nguồn khi có tác vụ ngoài hoặc lỗi kết nối; ẩn mặc định khi không có. Chỉ thăm dò khi cửa sổ bật lên đang mở.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Menu ngữ cảnh trang web (chỉ mục tiêu đã xác minh)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "Chỉ các mục tiêu đã bật và đã xác minh mới xuất hiện trong menu ngữ cảnh. Thay đổi URL, cổng, giao thức hoặc thông tin xác thực sẽ đặt lại xác minh cho đến khi kiểm tra lại.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "Tự động ẩn mục tiêu lỗi khỏi menu ngữ cảnh",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "Khi chuyển tiếp thất bại do phần mềm bị gỡ, đổi cổng hoặc lỗi xác thực, ẩn khỏi menu ngữ cảnh và đề xuất tải bằng trình duyệt.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "Mục tiêu menu ngữ cảnh đang hoạt động",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{} đã xác minh",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "Chưa có mục tiêu nào được xác minh. Hãy xác minh một mục tiêu để bật mục menu ngữ cảnh web của nó.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "Đã loại trừ (chưa xác minh hoặc lỗi): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "Hiện nút chuyển tiếp trên thẻ tải xuống",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "Hiển thị biểu tượng chuyển tiếp nhanh cho mục http/https/ftp/magnet; liên kết blob/data cục bộ tự động bị vô hiệu hóa.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "Hành vi nhấp thẻ khi có nhiều mục tiêu",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "Chọn việc nhấp nút chuyển tiếp sẽ mở trình chọn mục tiêu hay gửi thẳng tới mục tiêu mặc định.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "Chọn mục tiêu",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "Gửi tới mặc định",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "Sau khi chuyển tiếp lượt tải đang diễn ra",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "Chọn điều xảy ra với lượt tải gốc của trình duyệt sau khi chuyển giao cho trình tải xuống ngoài.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "Giữ lại",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "Tạm dừng",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "Hủy",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "Bật chọn nhiều để chuyển tiếp hàng loạt",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "Thêm nút chuyển chọn nhiều ở tiêu đề cửa sổ bật lên để chuyển tiếp nhiều lượt tải trình duyệt cùng lúc.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "Cho phép chọn mục tiêu ngoài trong Tải xuống mới",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "Thêm bộ chọn đích đến bên dưới ô nhập URL thủ công trong cửa sổ bật lên.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "Hiện thông báo khi gửi từ menu ngữ cảnh",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Hiển thị thông báo xác nhận ngắn gọn khi chuyển tiếp liên kết trực tiếp từ menu ngữ cảnh trang web.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "Thông tin xác thực cục bộ & quyền máy chủ",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "{} thông tin xác thực được lưu cục bộ",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "Thông tin xác thực và trạng thái xác minh luôn ở trên thiết bị này",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Token, mật khẩu và trạng thái xác minh thiết bị được lưu nghiêm ngặt trong chrome.storage.local và không bao giờ đồng bộ giữa các thiết bị.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "Chưa cấp quyền cho máy chủ ngoài nào.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "Thu hồi",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "Đã thu hồi quyền cho {}",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "Tên hiển thị",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "URL điểm cuối",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "Quyền một nguồn gốc duy nhất",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "Phạm vi quyền: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "Mã bí mật (tùy chọn)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "Chỉ cục bộ",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "Tên người dùng",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "Mật khẩu",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "Thư mục lưu (tùy chọn)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "Để trống để dùng mặc định của trình tải xuống",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "URL WebUI (tùy chọn)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "Hiện tiến trình trong bảng tải xuống",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "Tắt để chỉ dùng trình tải xuống này cho việc chuyển tiếp mà không thăm dò tác vụ.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "Chế độ AB Download Manager",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "Mở hộp thoại thêm tải xuống (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "Bắt đầu ngay lập tức (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "Phương thức HTTP",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "Header tùy chỉnh (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "Mẫu nội dung yêu cầu",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "Mẫu URL Scheme",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "Không cần quyền máy chủ",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "URI xem trước: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "URL kết nối, cổng, giao thức hoặc thông tin xác thực đã thay đổi. Lưu lại sẽ đặt lại xác minh và xóa mục tiêu này khỏi menu ngữ cảnh cho tới khi được xác minh lại.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "Vui lòng nhập URL điểm cuối http:// hoặc https:// hợp lệ.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "Header tùy chỉnh phải là một đối tượng JSON hợp lệ.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "Đã lưu \"{}\". Cần xác minh lại sau khi thay đổi kết nối.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "Đã lưu \"{}\"",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "Đã xác minh \"{}\" thành công",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "Hoàn tất xác minh: {} đạt, {} thất bại",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "Đã mở liên kết thử nghiệm cho \"{}\". Xác nhận bên dưới nếu ứng dụng đã mở.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "Xác nhận \"{}\" đã mở trên thiết bị này để bật mục menu ngữ cảnh của nó:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "Xác nhận & bật",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "API cục bộ tập trung vào việc thêm tác vụ và thiếu giao thức liệt kê tiến trình chuẩn.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "Điểm cuối /flashgot cục bộ chỉ đẩy một chiều tới LinkGrabber mà không truy vấn tiến trình trực tiếp.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "Điểm cuối HTTP tùy chỉnh không có lược đồ truy vấn trạng thái hoặc điều khiển thống nhất.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "Giao thức hệ thống thunder:// khởi chạy một chiều không có phản hồi tiến trình.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "Các URL Scheme tùy chỉnh của hệ điều hành khởi chạy một chiều và không thể đồng bộ tiến trình tải.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "Kết nối bị từ chối. Trình tải xuống có thể đã đóng, bị gỡ cài đặt hoặc đang dùng cổng khác.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "Hết thời gian kết nối. Vui lòng kiểm tra trình tải xuống và kết nối mạng.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "Xác thực thất bại. Token hoặc thông tin đăng nhập có thể đã thay đổi.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "Đường dẫn điểm cuối hoặc giao thức không khớp. Hãy kiểm tra URL, cổng và loại trình tải xuống.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "Thiếu quyền truy cập máy chủ hoặc quyền đã bị thu hồi. Vui lòng cấp quyền lại.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "Yêu cầu thất bại. Vui lòng kiểm tra cấu hình trình tải xuống.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "Gửi tới {}",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "Gửi tới trình tải xuống ngoài",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "Gửi tới {} thất bại",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "Đã gửi tới {}",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "Tải trong trình duyệt",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "Sửa cài đặt",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "Gửi tới trình tải xuống ngoài",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "Không thể chuyển tiếp liên kết blob/data cục bộ",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "Gửi tới:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "Mặc định trình duyệt",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "Gửi",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "Chọn hàng loạt & chuyển tiếp",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "Đã chọn {}",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "Chọn tất cả",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "Không thể chuyển tiếp hàng loạt tác vụ ngoài",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "Đã gửi {} mục tới {}",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "Đã gửi tới {}",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "Đã gửi tới {} (chỉ gửi, không hiện trong bảng)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "Làm mới tiến trình ngoài",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "Đã cập nhật tiến trình ngoài",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "Một số trình tải xuống ngoài không thể truy cập",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "Trong bảng",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "Chỉ gửi",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} trình tải xuống ngoài không truy cập được ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} trình tải xuống ngoài chưa xác minh ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "Chưa xác minh hoặc cấu hình đã đổi; tạm dừng đồng bộ tiến trình cho đến khi xác minh.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "Kiểm tra",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "Ẩn",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "Thông tin",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "Nhấp vào nhãn bên dưới biểu tượng ngoài để lọc",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "Nhấp nhãn biểu tượng ngoài để lọc · {} mục tiêu chỉ gửi",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "Hộp cát trình duyệt ngăn mở trực tiếp tệp ngoài; hãy sao chép đường dẫn lưu thay thế. Xóa danh sách chỉ ảnh hưởng đến bản ghi trình duyệt.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "Các mục tiêu chỉ gửi ({}) không hỗ trợ đồng bộ tiến trình và không được liệt kê tại đây.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "Từ {} (nhấp để lọc)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · Không thể mở trực tiếp tệp ngoài; hãy sao chép đường dẫn lưu",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "Sao chép đường dẫn lưu",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "Mở WebUI",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "Đã tạm dừng",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "Hoàn tất",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "Lỗi",
+    "description": "External downloader UI: extTaskError"
   }
 }

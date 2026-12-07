@@ -5,6 +5,18 @@ import icon from "./utils/icon.js"
 import { getDangerStatus, isDangerousDownload } from "./utils/downloadDanger.js"
 import { resolveRoutingFilename } from "./utils/downloadFileRouting.js"
 import { ensureBrowserDownloadUiDisabled } from "./utils/browserDownloadUi.js"
+import { ERROR_CODES } from "./utils/externalDownloaders/health.js"
+import {
+  buildContextMenuTask,
+  confirmManualExternalProfile,
+  controlExternalDownloaderTask,
+  getExternalDownloaderSnapshot,
+  getVerifiedContextMenuProfiles,
+  markRevokedOriginsOffline,
+  pollExternalDownloaderTasks,
+  sendTasksToExternalProfile,
+  verifyExternalProfile
+} from "./utils/externalDownloaders/service.js"
 
 // 全局状态（Service Worker 重启时会丢失，需要从 storage 恢复）
 let state = {
@@ -29,7 +41,12 @@ const pendingDownloadIds = new Set()
 const pendingErasedIds = new Set()
 const PENDING_DOWNLOAD_CONFIRM_KEY = 'pending_download_confirms'
 const PENDING_POPUP_DOWNLOAD_CONFIRM_KEY = 'pending_popup_download_confirm'
+const PENDING_EXTERNAL_FALLBACK_KEY = 'pending_external_fallbacks'
 const DOWNLOAD_CONFIRM_NOTIFICATION_PREFIX = 'confirm-download-'
+const EXTERNAL_FAIL_NOTIFICATION_PREFIX = 'ext-send-fail-'
+const EXTERNAL_OK_NOTIFICATION_PREFIX = 'ext-send-ok-'
+const EXTERNAL_CONTEXT_MENU_PARENT = 'ext-send-parent'
+const EXTERNAL_CONTEXT_MENU_PREFIX = 'ext-send::'
 const DOWNLOAD_CONFIRM_TTL_MS = 24 * 60 * 60 * 1000
 const DOWNLOADS_PROJECTION_KEY = 'downloads_projection'
 const NOTIFIED_EVENTS_KEY = 'notified_download_events'
@@ -66,6 +83,9 @@ chrome.runtime.onStartup.addListener(() => {
   syncDownloadFileRoutingListener({ forceClearLazy: true }).catch(error => {
     console.warn('Sync download file routing listener on startup failed:', error)
   })
+  syncAllContextMenus().catch(error => {
+    console.warn('Sync context menus on startup failed:', error)
+  })
 })
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -74,6 +94,9 @@ chrome.runtime.onInstalled.addListener(() => {
   })
   syncDownloadFileRoutingListener({ forceClearLazy: true }).catch(error => {
     console.warn('Sync download file routing listener on installed failed:', error)
+  })
+  syncAllContextMenus().catch(error => {
+    console.warn('Sync context menus on installed failed:', error)
   })
 })
 
@@ -102,11 +125,8 @@ async function initialize() {
     await refreshActiveDownloadsSummary()
     await rebuildProjectionFromActiveDownloads()
 
-    // 创建上下文菜单
-    const downloadContextMenus = await storage.get('download_context_menus')
-    if (downloadContextMenus) {
-      await createDownloadContextMenus()
-    }
+    // 创建上下文菜单（含浏览器下载与已验证外部下载器）
+    await syncAllContextMenus()
   } catch (error) {
     console.error('Initialize error:', error)
   }
@@ -270,6 +290,8 @@ chrome.notifications.onClosed.addListener((notificationId) => {
   ;(async () => {
     if (notificationId.startsWith(DOWNLOAD_CONFIRM_NOTIFICATION_PREFIX)) {
       await takePendingDownloadConfirm(notificationId)
+    } else if (notificationId.startsWith(EXTERNAL_FAIL_NOTIFICATION_PREFIX)) {
+      await takePendingExternalFallback(notificationId)
     }
     await removeActiveNotification(notificationId)
   })().catch(error => {
@@ -289,6 +311,22 @@ async function handleNotificationButtonClicked(notificationId, index) {
       }
     } else {
       await takePendingDownloadConfirm(notificationId)
+    }
+    return
+  }
+
+  if (notificationId.startsWith(EXTERNAL_FAIL_NOTIFICATION_PREFIX)) {
+    const fallback = await takePendingExternalFallback(notificationId)
+    if (!fallback) {
+      return
+    }
+    if (index === 0 && fallback.url) {
+      await common.download(fallback.url)
+    } else if (index === 1) {
+      const hash = fallback.profileId
+        ? `#external&focus=${encodeURIComponent(fallback.profileId)}`
+        : '#external'
+      await chrome.tabs.create({ url: `${chrome.runtime.getURL('options.html')}${hash}` })
     }
     return
   }
@@ -323,6 +361,16 @@ async function handleNotificationClicked(notificationId) {
   if (notificationId.startsWith(DOWNLOAD_CONFIRM_NOTIFICATION_PREFIX)) {
     // 点击通知本体不自动开始下载，清理挂起记录并关闭通知；按钮负责确认/取消
     await takePendingDownloadConfirm(notificationId)
+    return
+  }
+
+  if (notificationId.startsWith(EXTERNAL_FAIL_NOTIFICATION_PREFIX)) {
+    const fallback = await takePendingExternalFallback(notificationId)
+    if (fallback && fallback.profileId) {
+      await chrome.tabs.create({
+        url: `${chrome.runtime.getURL('options.html')}#external&focus=${encodeURIComponent(fallback.profileId)}`
+      })
+    }
     return
   }
 
@@ -376,6 +424,16 @@ async function discardDangerDownload(fileId) {
 
 // 上下文菜单点击
 chrome.contextMenus.onClicked.addListener((info) => {
+  if (typeof info.menuItemId === 'string' && info.menuItemId.startsWith(EXTERNAL_CONTEXT_MENU_PREFIX)) {
+    const profileId = info.menuItemId.slice(EXTERNAL_CONTEXT_MENU_PREFIX.length)
+    const url = info.linkUrl || info.srcUrl
+    const referrer = info.pageUrl || ''
+    handleExternalContextMenuSend(profileId, url, referrer).catch(error => {
+      console.error('External context menu send error:', error)
+    })
+    return
+  }
+
   let url
   if (info.menuItemId === 'download-link') {
     url = info.linkUrl
@@ -386,6 +444,23 @@ chrome.contextMenus.onClicked.addListener((info) => {
     console.error('Context menu download error:', error)
   })
 })
+
+if (typeof chrome !== 'undefined' && chrome.permissions && chrome.permissions.onRemoved) {
+  chrome.permissions.onRemoved.addListener((removed) => {
+    ;(async () => {
+      const origins = Array.isArray(removed && removed.origins) ? removed.origins : []
+      if (!origins.length) {
+        return
+      }
+      const affected = await markRevokedOriginsOffline(origins)
+      if (affected) {
+        await syncAllContextMenus()
+      }
+    })().catch(error => {
+      console.warn('Handle revoked permissions failed:', error)
+    })
+  })
+}
 
 // 消息监听
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -403,17 +478,51 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
       switch (received.type) {
         case 'downloadMenus':
-          if (received.data) {
-            await createDownloadContextMenus()
-          } else {
-            await removeDownloadContextMenus()
-          }
-          break
         case 'downloadMenuContexts':
-          if (await storage.get('download_context_menus')) {
-            await createDownloadContextMenus()
-          }
+        case 'external_downloader_sync_menus':
+          await syncAllContextMenus()
           break
+        case 'external_downloader_verify': {
+          const result = await verifyExternalProfile(received.data && received.data.profileId)
+          await syncAllContextMenus()
+          sendResponse(result)
+          return
+        }
+        case 'external_downloader_confirm_manual': {
+          const result = await confirmManualExternalProfile(received.data && received.data.profileId)
+          await syncAllContextMenus()
+          sendResponse(result)
+          return
+        }
+        case 'external_downloader_send': {
+          const payload = received.data || {}
+          const result = await sendTasksToExternalProfile(payload.profileId, payload.tasks, {
+            fromContextMenu: false
+          })
+          if (result.shouldSyncMenus) {
+            await syncAllContextMenus()
+          }
+          sendResponse(result)
+          return
+        }
+        case 'external_downloader_poll': {
+          const payload = received.data || {}
+          const result = await pollExternalDownloaderTasks(payload.profileIds || null)
+          if (result.statusChanged) {
+            await syncAllContextMenus()
+          }
+          sendResponse(result)
+          return
+        }
+        case 'external_downloader_control': {
+          const payload = received.data || {}
+          const result = await controlExternalDownloaderTask(payload.profileId, payload.rawId, payload.action)
+          if (result.shouldSyncMenus) {
+            await syncAllContextMenus()
+          }
+          sendResponse(result)
+          return
+        }
         case 'ui_theme_changed':
           await handleUiThemeChanged(received.data)
           break
@@ -1262,7 +1371,11 @@ function normalizeNotificationMaxCount(value) {
 }
 
 function isProtectedNotificationId(id) {
-  return typeof id === 'string' && (id.endsWith('-warning') || id.startsWith('confirm-download-'))
+  return typeof id === 'string' && (
+    id.endsWith('-warning') ||
+    id.startsWith(DOWNLOAD_CONFIRM_NOTIFICATION_PREFIX) ||
+    id.startsWith(EXTERNAL_FAIL_NOTIFICATION_PREFIX)
+  )
 }
 
 function enqueueNotifiedEventsOp(task) {
@@ -1462,9 +1575,16 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   const syncModeChanged = areaName === 'sync' && Object.prototype.hasOwnProperty.call(changes, 'sync')
   const contextMenusChanged = Object.prototype.hasOwnProperty.call(changes, 'download_context_menus') ||
     Object.prototype.hasOwnProperty.call(changes, 'download_context_menu_contexts')
+  const externalConfigChanged = Object.prototype.hasOwnProperty.call(changes, 'external_downloader_enabled') ||
+    Object.prototype.hasOwnProperty.call(changes, 'external_downloader_profiles') ||
+    Object.prototype.hasOwnProperty.call(changes, 'external_downloader_behavior')
+  const externalLocalChanged = areaName === 'local' && (
+    Object.prototype.hasOwnProperty.call(changes, 'external_downloader_runtime_status') ||
+    Object.prototype.hasOwnProperty.call(changes, 'external_downloader_secrets')
+  )
   const fileRoutingChanged = Object.prototype.hasOwnProperty.call(changes, 'download_file_routing_enabled')
 
-  if (!contextMenusChanged && !fileRoutingChanged && !syncModeChanged) {
+  if (!contextMenusChanged && !externalConfigChanged && !externalLocalChanged && !fileRoutingChanged && !syncModeChanged) {
     return
   }
 
@@ -1473,17 +1593,12 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     await Promise.resolve()
     const useSync = await storage.getSyncPreference()
     const activeArea = useSync ? 'sync' : 'local'
-    if (areaName !== activeArea && !syncModeChanged) {
+    if (areaName !== activeArea && !syncModeChanged && !externalLocalChanged) {
       return
     }
 
-    if (contextMenusChanged || syncModeChanged) {
-      const enabled = await storage.get('download_context_menus')
-      if (enabled) {
-        await createDownloadContextMenus()
-      } else {
-        await removeDownloadContextMenus()
-      }
+    if (contextMenusChanged || externalConfigChanged || externalLocalChanged || syncModeChanged) {
+      await syncAllContextMenus()
     }
 
     if (fileRoutingChanged || syncModeChanged) {
@@ -1620,13 +1735,136 @@ async function takePendingDownloadConfirm(notificationId) {
   return entry.url
 }
 
-// 创建上下文菜单
-async function createDownloadContextMenus() {
+function formatExternalErrorForNotification(errorCode, detail) {
+  switch (errorCode) {
+    case ERROR_CODES.CONNECTION_REFUSED:
+      return common.i18data.extErrConnectionRefused
+    case ERROR_CODES.TIMEOUT:
+      return common.i18data.extErrTimeout
+    case ERROR_CODES.AUTH_FAILED:
+      return common.i18data.extErrAuthFailed
+    case ERROR_CODES.PROTOCOL_MISMATCH:
+      return common.i18data.extErrProtocolMismatch
+    case ERROR_CODES.PERMISSION_REVOKED:
+      return common.i18data.extErrPermissionRevoked
+    default:
+      return detail || common.i18data.extErrRequestFailed
+  }
+}
+
+async function savePendingExternalFallback(notificationId, payload) {
+  const now = Date.now()
+  const pending = await storage.getSession(PENDING_EXTERNAL_FALLBACK_KEY)
+  const next = {}
+  if (pending && typeof pending === 'object') {
+    Object.entries(pending).forEach(([key, entry]) => {
+      if (entry && typeof entry.createdAt === 'number' && (now - entry.createdAt) < DOWNLOAD_CONFIRM_TTL_MS) {
+        next[key] = entry
+      }
+    })
+  }
+  next[notificationId] = {
+    url: payload.url || '',
+    profileId: payload.profileId || '',
+    createdAt: now
+  }
+  await storage.setSession(PENDING_EXTERNAL_FALLBACK_KEY, next)
+}
+
+async function takePendingExternalFallback(notificationId) {
+  const pending = await storage.getSession(PENDING_EXTERNAL_FALLBACK_KEY)
+  if (!pending || typeof pending !== 'object') {
+    return null
+  }
+  const entry = pending[notificationId]
+  const next = { ...pending }
+  delete next[notificationId]
+  await storage.setSession(PENDING_EXTERNAL_FALLBACK_KEY, next)
+  return entry && typeof entry === 'object' ? entry : null
+}
+
+async function handleExternalContextMenuSend(profileId, url, referrer) {
+  const task = buildContextMenuTask(url, referrer)
+  if (!task.url) {
+    return
+  }
+
+  const snapshot = await getExternalDownloaderSnapshot()
+  const result = await sendTasksToExternalProfile(profileId, [task], { fromContextMenu: true })
+  if (result.shouldSyncMenus) {
+    await syncAllContextMenus()
+  }
+
+  const targetName = (result.profile && result.profile.name) || common.i18data.extTitle
+  if (!result.success) {
+    const level = await chrome.notifications.getPermissionLevel()
+    if (level !== 'granted') {
+      return
+    }
+    confirmNotificationSeq += 1
+    const notificationId = `${EXTERNAL_FAIL_NOTIFICATION_PREFIX}${Date.now()}-${confirmNotificationSeq}`
+    await savePendingExternalFallback(notificationId, { url: task.url, profileId })
+
+    const reason = formatExternalErrorForNotification(result.errorCode, result.errorMessage)
+    const option = {
+      type: 'basic',
+      priority: 2,
+      iconUrl: getNotificationIcon(),
+      title: common.i18data.extSendFailedTitle.replace('{}', targetName),
+      message: reason,
+      buttons: [
+        { title: common.i18data.extFallbackBrowserDownload },
+        { title: common.i18data.extFixConfiguration }
+      ],
+      requireInteraction: true
+    }
+    const createdId = await createExtensionNotification(notificationId, option)
+    await trackActiveNotification(createdId)
+    return
+  }
+
+  if (snapshot.behavior.showNotification) {
+    const level = await chrome.notifications.getPermissionLevel()
+    if (level === 'granted') {
+      confirmNotificationSeq += 1
+      const notificationId = `${EXTERNAL_OK_NOTIFICATION_PREFIX}${Date.now()}-${confirmNotificationSeq}`
+      const option = {
+        type: 'basic',
+        priority: 1,
+        iconUrl: getNotificationIcon(),
+        title: common.i18data.extSendSuccessTitle.replace('{}', targetName),
+        message: task.filename || formatDownloadConfirmMessage(task.url)
+      }
+      const createdId = await createExtensionNotification(notificationId, option)
+      await trackActiveNotification(createdId)
+      closeNotification(createdId, option, false)
+    }
+  }
+}
+
+function createContextMenuItem(options) {
+  return new Promise((resolve) => {
+    chrome.contextMenus.create(options, () => {
+      if (chrome.runtime && chrome.runtime.lastError) {
+        console.warn('Create context menu failed:', options.id, chrome.runtime.lastError.message)
+      }
+      resolve()
+    })
+  })
+}
+
+// 统一同步上下文菜单（原生下载菜单 + 已验证外部下载器菜单）
+async function syncAllContextMenus() {
   return enqueueContextMenuUpdate(async () => {
-    const menus = await getEnabledContextMenuContexts()
+    const [browserMenusEnabled, menus, verifiedExternalProfiles] = await Promise.all([
+      storage.get('download_context_menus'),
+      getEnabledContextMenuContexts(),
+      getVerifiedContextMenuProfiles()
+    ])
+
     await new Promise((resolve) => {
       chrome.contextMenus.removeAll(() => {
-        if (chrome.runtime.lastError) {
+        if (chrome.runtime && chrome.runtime.lastError) {
           console.error(chrome.runtime.lastError)
         }
         resolve()
@@ -1640,37 +1878,41 @@ async function createDownloadContextMenus() {
       video: 'contextMenuDownloadVideo'
     }
 
-    await Promise.all(menus.map((menu) => {
-      const titleKey = contextMenuTitleKeyMap[menu]
-      const title = (titleKey && common.i18data[titleKey])
-        ? common.i18data[titleKey]
-        : common.i18data.prefixMenus + common.i18data[menu]
-      return new Promise((resolve) => {
-        chrome.contextMenus.create({
+    if (browserMenusEnabled) {
+      await Promise.all(menus.map((menu) => {
+        const titleKey = contextMenuTitleKeyMap[menu]
+        const title = (titleKey && common.i18data[titleKey])
+          ? common.i18data[titleKey]
+          : common.i18data.prefixMenus + common.i18data[menu]
+        return createContextMenuItem({
           id: 'download-' + menu,
           title,
           contexts: [menu]
-        }, () => {
-          if (chrome.runtime.lastError) {
-            console.error(chrome.runtime.lastError)
-          }
-          resolve()
         })
-      })
-    }))
-  })
-}
+      }))
+    }
 
-// 删除上下文菜单
-async function removeDownloadContextMenus() {
-  return enqueueContextMenuUpdate(async () => {
-    await new Promise((resolve) => {
-      chrome.contextMenus.removeAll(() => {
-        if (chrome.runtime.lastError) {
-          console.error(chrome.runtime.lastError)
-        }
-        resolve()
+    if (verifiedExternalProfiles.length === 1) {
+      const target = verifiedExternalProfiles[0]
+      await createContextMenuItem({
+        id: `${EXTERNAL_CONTEXT_MENU_PREFIX}${target.id}`,
+        title: common.i18data.extContextMenuSendSingle.replace('{}', target.name),
+        contexts: menus
       })
-    })
+    } else if (verifiedExternalProfiles.length > 1) {
+      await createContextMenuItem({
+        id: EXTERNAL_CONTEXT_MENU_PARENT,
+        title: common.i18data.extContextMenuSendParent,
+        contexts: menus
+      })
+      for (const target of verifiedExternalProfiles) {
+        await createContextMenuItem({
+          id: `${EXTERNAL_CONTEXT_MENU_PREFIX}${target.id}`,
+          parentId: EXTERNAL_CONTEXT_MENU_PARENT,
+          title: target.isDefault ? `★ ${target.name}` : target.name,
+          contexts: menus
+        })
+      }
+    }
   })
 }

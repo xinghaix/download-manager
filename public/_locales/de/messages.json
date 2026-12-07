@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "Fügt beim Überfahren einer Karte eine Schnellaktion zum Kopieren des Links hinzu (bei ausgeblendeten Links immer aktiv)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "Externe Downloader",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "Downloads weiterleiten und externen Fortschritt synchronisieren",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "Externe Downloader aktivieren",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "Leitet Browser-Downloads, manuelle URLs oder Kontextmenü-Einträge an Drittanbieter-Downloader weiter. Wenn deaktiviert, bleibt die Oberfläche nativ.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "Mit Download-Panel synchronisieren (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "Live-Fortschritt & Pause/Fortsetzen-Steuerung",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent und Transmission. Fortschritt in der Popup-Liste anzeigen und pausieren, fortsetzen oder entfernen.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "Nur senden (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "Nur Weiterleitung, nicht im Panel angezeigt",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, benutzerdefinierter Webhook sowie Thunder, Downie, Folx und benutzerdefiniertes URL Scheme. Leitet Aufgaben nur ohne Fortschrittssynchronisierung weiter.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "Konfigurierte Downloader",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "{} gesamt · {} für Kontextmenü verifiziert",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "Alle",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "Browser",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "Panel-Sync",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "Nur senden",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "Alle prüfen",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "Wird geprüft...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "Prüfen",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "Start testen",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "Erneut prüfen",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "Downloader hinzufügen",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "Downloader bearbeiten",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "Bearbeiten",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "Löschen",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "„{}“ und seine lokalen Zugangsdaten löschen?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "Speichern",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "Anfrage-Vorschau",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "Standard",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "Als Standard festlegen",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "Im Panel ausgeblendet",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "Verifiziert",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "Bestätigt",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "Ungeprüft",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "Verbindung fehlgeschlagen",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "Berechtigung widerrufen",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "Im Kontextmenü",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "Nicht im Kontextmenü",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "Noch keine externen Downloader in dieser Kategorie. Klicke auf „Downloader hinzufügen“, um zu starten.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "Weiterleitungs- & Listenverhalten",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "Externe Aufgaben im Download-Panel zusammenführen",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "Zeigt die Quellen-Filterleiste nur an, wenn externe Aufgaben oder Verbindungsprobleme vorliegen; sonst standardmäßig ausgeblendet. Abfrage erfolgt nur bei geöffnetem Popup.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "Webseiten-Kontextmenü (nur verifizierte Ziele)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "Nur aktivierte und verifizierte Ziele erscheinen in Kontextmenüs. Das Ändern von URL, Port, Protokoll oder Zugangsdaten setzt die Verifizierung bis zum erneuten Test zurück.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "Fehlgeschlagene Ziele im Kontextmenü ausblenden",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "Wenn die Weiterleitung wegen nicht installierter Software, geändertem Port oder Auth-Fehler fehlschlägt, aus dem Kontextmenü ausblenden und Browser-Download anbieten.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "Aktive Kontextmenü-Ziele",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{} verifiziert",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "Noch keine verifizierten Ziele. Verifiziere ein Ziel, um seinen Web-Kontextmenü-Eintrag zu aktivieren.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "Ausgeschlossen (ungeprüft oder fehlgeschlagen): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "Weiterleiten-Schaltfläche auf Download-Karten",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "Zeigt ein Schnellweiterleitungs-Symbol für http/https/ftp/magnet-Einträge; lokale blob/data-Links werden automatisch deaktiviert.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "Kartenklick-Verhalten bei mehreren Zielen",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "Wähle, ob ein Klick auf die Weiterleiten-Schaltfläche eine Zielauswahl öffnet oder direkt an das Standardziel sendet.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "Ziel wählen",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "An Standard senden",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "Nach Weiterleitung eines aktiven Downloads",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "Wähle, was mit dem ursprünglichen Browser-Download geschieht, sobald er an einen externen Downloader übergeben wurde.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "Behalten",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "Pausieren",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "Abbrechen",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "Mehrfachauswahl für Stapelweiterleitung aktivieren",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "Fügt im Popup-Header einen Mehrfachauswahl-Schalter hinzu, um mehrere Browser-Downloads gleichzeitig weiterzuleiten.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "Externes Ziel unter „Neuer Download“ erlauben",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "Fügt eine Zielauswahl unter dem manuellen URL-Eingabefeld im Popup hinzu.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "Benachrichtigung beim Senden über Kontextmenü",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "Zeigt eine kurze Bestätigungsmeldung an, wenn Links direkt über das Webseiten-Kontextmenü weitergeleitet werden.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "Lokale Zugangsdaten & Host-Berechtigungen",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "{} Zugangsdaten lokal gespeichert",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "Zugangsdaten und Prüfstatus bleiben auf diesem Gerät",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "Tokens, Passwörter und der Geräte-Prüfstatus werden strikt in chrome.storage.local gespeichert und niemals geräteübergreifend synchronisiert.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "Noch keine externen Host-Berechtigungen erteilt.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "Widerrufen",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "Berechtigung für {} widerrufen",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "Anzeigename",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "Endpunkt-URL",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "Einzelursprung-Berechtigung",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "Berechtigungsbereich: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "Geheimer Token (optional)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "Nur lokal",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "Benutzername",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "Passwort",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "Speicherverzeichnis (optional)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "Leer lassen für Downloader-Standard",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI-URL (optional)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "Fortschritt im Download-Panel anzeigen",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "Deaktivieren, um diesen Downloader nur zum Weiterleiten ohne Aufgabenabfrage zu nutzen.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager-Modus",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "Dialog „Download hinzufügen“ öffnen (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "Sofort starten (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP-Methode",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "Benutzerdefinierte Header (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "Vorlage für Anfragetext",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme-Vorlage",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "Keine Host-Berechtigung nötig",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "Vorschau-URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "Verbindungs-URL, Port, Protokoll oder Zugangsdaten wurden geändert. Durch das Speichern wird die Verifizierung zurückgesetzt und dieses Ziel bis zur erneuten Prüfung aus Kontextmenüs entfernt.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "Bitte eine gültige http://- oder https://-Endpunkt-URL eingeben.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "Benutzerdefinierte Header müssen ein gültiges JSON-Objekt sein.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "„{}“ gespeichert. Nach Verbindungsänderungen ist eine erneute Prüfung erforderlich.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "„{}“ gespeichert",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "„{}“ erfolgreich verifiziert",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "Prüfung abgeschlossen: {} bestanden, {} fehlgeschlagen",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "Test-Link für „{}“ gestartet. Bestätige unten, ob die App geöffnet wurde.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "Bestätige, dass „{}“ auf diesem Gerät geöffnet wurde, um den Kontextmenü-Eintrag zu aktivieren:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "Bestätigen & aktivieren",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "Die lokale API konzentriert sich auf das Hinzufügen von Aufgaben und bietet kein Standardprotokoll zur Fortschrittsabfrage.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "Der lokale /flashgot-Endpunkt sendet nur einseitig an LinkGrabber ohne Live-Fortschrittsabfrage.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "Benutzerdefinierte HTTP-Endpunkte haben kein einheitliches Statusabfrage- oder Steuerungsschema.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "Das Systemprotokoll thunder:// startet nur einseitig ohne Fortschrittsrückmeldung.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "Benutzerdefinierte OS-URL-Schemes starten einseitig und können keinen Download-Fortschritt synchronisieren.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "Verbindung abgelehnt. Der Downloader ist möglicherweise geschlossen, nicht installiert oder verwendet einen anderen Port.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "Zeitüberschreitung bei der Verbindung. Bitte prüfe den Downloader und die Netzwerkverbindung.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "Authentifizierung fehlgeschlagen. Token oder Zugangsdaten wurden möglicherweise geändert.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "Endpunktpfad oder Protokoll stimmt nicht überein. Prüfe URL, Port und Downloader-Typ.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "Host-Zugriffsberechtigung fehlt oder wurde widerrufen. Bitte erneut autorisieren.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "Anfrage fehlgeschlagen. Bitte überprüfe die Downloader-Konfiguration.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "An {} senden",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "An externen Downloader senden",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "Senden an {} fehlgeschlagen",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "An {} gesendet",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "Im Browser herunterladen",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "Einstellungen korrigieren",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "An externen Downloader senden",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "Lokale blob/data-Links können nicht weitergeleitet werden",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "Senden an:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "Browser-Standard",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "Senden",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "Stapelauswahl & Weiterleitung",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "{} ausgewählt",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "Alle auswählen",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "Externe Aufgaben können nicht per Stapel weitergeleitet werden",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "{} Element(e) an {} gesendet",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "An {} gesendet",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "An {} gesendet (nur senden, nicht im Panel angezeigt)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "Externen Fortschritt aktualisieren",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "Externer Fortschritt aktualisiert",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "Einige externe Downloader sind nicht erreichbar",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "Im Panel",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "Nur senden",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "{} externe(r) Downloader nicht erreichbar ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "{} externe(r) Downloader ungeprüft ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "Ungeprüft oder Konfiguration geändert; Fortschrittssynchronisierung ist bis zur Prüfung pausiert.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "Prüfen",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "Ausblenden",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "Info",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "Klicke zum Filtern auf das Label unter einem externen Symbol",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "Klicke zum Filtern auf externe Symbole · {} Nur-senden-Ziel(e)",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "Die Browser-Sandbox verhindert das direkte Öffnen externer Dateien; kopiere stattdessen den Speicherpfad. Das Leeren der Liste betrifft nur Browser-Einträge.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "Nur-senden-Ziele ({}) unterstützen keine Fortschrittssynchronisierung und werden hier nicht aufgelistet.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "Von {} (klicken zum Filtern)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · Externe Dateien können nicht direkt geöffnet werden; stattdessen Speicherpfad kopieren",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "Speicherpfad kopieren",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "WebUI öffnen",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "Pausiert",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "Abgeschlossen",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "Fehler",
+    "description": "External downloader UI: extTaskError"
   }
 }

@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "เพิ่มปุ่มคัดลอกลิงก์ด่วนเมื่อวางเมาส์บนการ์ด (เปิดใช้งานเสมอเมื่อซ่อนลิงก์ดาวน์โหลด)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "ตัวดาวน์โหลดภายนอก",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "ส่งต่อการดาวน์โหลดและซิงค์ความคืบหน้าภายนอก",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "เปิดใช้งานตัวดาวน์โหลดภายนอก",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "ส่งต่อการดาวน์โหลดของเบราว์เซอร์ URL ที่กรอกเอง หรือรายการเมนูคลิกขวาไปยังตัวดาวน์โหลดภายนอก เมื่อปิดอยู่ UI จะเป็นแบบดั้งเดิม",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "ซิงค์ไปยังแผงดาวน์โหลด (6)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "ความคืบหน้าแบบเรียลไทม์และควบคุมหยุด/ทำต่อ",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent และ Transmission แสดงความคืบหน้าในรายการป๊อปอัปพร้อมปุ่มหยุดชั่วคราว/ทำต่อ/ลบ",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "ส่งต่ออย่างเดียว (7)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "ส่งต่ออย่างเดียว ไม่แสดงในแผง",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, Webhook แบบกำหนดเอง รวมถึง Thunder, Downie, Folx และ URL Scheme แบบกำหนดเอง ส่งต่อเฉพาะงานโดยไม่ซิงค์ความคืบหน้า",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "ตัวดาวน์โหลดที่ตั้งค่าไว้",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "ทั้งหมด {} รายการ · ยืนยันแล้วสำหรับเมนูคลิกขวา {} รายการ",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "ทั้งหมด",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "เบราว์เซอร์",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "ซิงค์กับแผง",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "ส่งต่ออย่างเดียว",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "ตรวจสอบทั้งหมด",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "กำลังตรวจสอบ...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "ตรวจสอบ",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "ทดสอบการเปิด",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "ตรวจสอบอีกครั้ง",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "เพิ่มตัวดาวน์โหลด",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "แก้ไขตัวดาวน์โหลด",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "แก้ไข",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "ลบ",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "ลบ \"{}\" และข้อมูลรับรองภายในเครื่องหรือไม่?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "บันทึก",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "ดูตัวอย่างคำขอ",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "ค่าเริ่มต้น",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "ตั้งเป็นค่าเริ่มต้น",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "ซ่อนจากแผง",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "ยืนยันแล้ว",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "ยืนยันการใช้งานแล้ว",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "ยังไม่ยืนยัน",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "เชื่อมต่อไม่สำเร็จ",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "สิทธิ์ถูกเพิกถอน",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "อยู่ในเมนูคลิกขวา",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "ไม่อยู่ในเมนูคลิกขวา",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "ยังไม่มีตัวดาวน์โหลดภายนอกในหมวดหมู่นี้ คลิก \"เพิ่มตัวดาวน์โหลด\" เพื่อเริ่มต้น",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "พฤติกรรมการส่งต่อและรายการ",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "รวมงานภายนอกเข้าในแผงดาวน์โหลด",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "แสดงแถบตัวกรองแหล่งที่มาเฉพาะเมื่อมีงานภายนอกหรือปัญหาการเชื่อมต่อ มิฉะนั้นจะซ่อนไว้เป็นค่าเริ่มต้น โพลล์เฉพาะขณะที่ป๊อปอัปเปิดอยู่",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "เมนูคลิกขวาบนหน้าเว็บ (เฉพาะเป้าหมายที่ยืนยันแล้ว)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "เฉพาะเป้าหมายที่เปิดใช้งานและยืนยันแล้วเท่านั้นที่จะปรากฏในเมนูคลิกขวา การเปลี่ยน URL พอร์ต โปรโตคอล หรือข้อมูลรับรองจะรีเซ็ตการยืนยันจนกว่าจะทดสอบใหม่",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "ซ่อนเป้าหมายที่ล้มเหลวจากเมนูคลิกขวาอัตโนมัติ",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "เมื่อการส่งต่อล้มเหลวเพราะถอนการติดตั้งซอฟต์แวร์ เปลี่ยนพอร์ต หรือยืนยันตัวตนผิดพลาด ให้ซ่อนจากเมนูคลิกขวาและเสนอให้ดาวน์โหลดผ่านเบราว์เซอร์แทน",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "เป้าหมายเมนูคลิกขวาที่ใช้งานอยู่",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "ยืนยันแล้ว {} รายการ",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "ยังไม่มีเป้าหมายที่ยืนยันแล้ว โปรดยืนยันเป้าหมายเพื่อเปิดใช้งานรายการเมนูคลิกขวาบนเว็บ",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "ถูกยกเว้น (ยังไม่ยืนยันหรือล้มเหลว): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "แสดงปุ่มส่งต่อบนการ์ดดาวน์โหลด",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "แสดงไอคอนส่งต่อด่วนสำหรับรายการ http/https/ftp/magnet ส่วนลิงก์ blob/data ภายในเครื่องจะถูกปิดใช้งานอัตโนมัติ",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "พฤติกรรมเมื่อคลิกการ์ดหากมีหลายเป้าหมาย",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "เลือกว่าการคลิกปุ่มส่งต่อจะเปิดหน้าต่างเลือกเป้าหมาย หรือส่งไปยังเป้าหมายเริ่มต้นโดยตรง",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "เลือกเป้าหมาย",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "ส่งไปยังค่าเริ่มต้น",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "หลังส่งต่อการดาวน์โหลดที่กำลังดำเนินการอยู่",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "เลือกว่าจะให้ทำอย่างไรกับการดาวน์โหลดเดิมในเบราว์เซอร์เมื่อส่งมอบให้ตัวดาวน์โหลดภายนอกแล้ว",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "คงไว้",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "หยุดชั่วคราว",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "ยกเลิก",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "เปิดใช้การเลือกหลายรายการเพื่อส่งต่อเป็นชุด",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "เพิ่มปุ่มสลับการเลือกหลายรายการในส่วนหัวของป๊อปอัปเพื่อส่งต่อการดาวน์โหลดของเบราว์เซอร์หลายรายการพร้อมกัน",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "อนุญาตเป้าหมายภายนอกในการดาวน์โหลดใหม่",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "เพิ่มตัวเลือกปลายทางใต้ช่องกรอก URL ด้วยตนเองในป๊อปอัป",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "แสดงการแจ้งเตือนเมื่อส่งจากเมนูคลิกขวา",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "แสดงการแจ้งเตือนยืนยันสั้นๆ เมื่อส่งต่อลิงก์โดยตรงจากเมนูคลิกขวาของหน้าเว็บ",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "ข้อมูลรับรองภายในเครื่องและสิทธิ์โฮสต์",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "บันทึกข้อมูลรับรองไว้ในเครื่อง {} รายการ",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "ข้อมูลรับรองและสถานะการยืนยันจะอยู่บนอุปกรณ์นี้เท่านั้น",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "โทเค็น รหัสผ่าน และสถานะการยืนยันของอุปกรณ์จะถูกเก็บไว้ใน chrome.storage.local อย่างเคร่งครัด และจะไม่ซิงค์ข้ามอุปกรณ์",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "ยังไม่ได้ให้สิทธิ์เข้าถึงโฮสต์ภายนอกใดๆ",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "เพิกถอน",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "เพิกถอนสิทธิ์สำหรับ {} แล้ว",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "ชื่อที่แสดง",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "URL ปลายทาง",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "สิทธิ์เฉพาะต้นทางเดียว",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "ขอบเขตสิทธิ์: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "โทเค็นลับ (ไม่บังคับ)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "ในเครื่องเท่านั้น",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "ชื่อผู้ใช้",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "รหัสผ่าน",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "โฟลเดอร์บันทึก (ไม่บังคับ)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "เว้นว่างเพื่อใช้ค่าเริ่มต้นของตัวดาวน์โหลด",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "URL WebUI (ไม่บังคับ)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "แสดงความคืบหน้าในแผงดาวน์โหลด",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "ปิดเพื่อใช้ตัวดาวน์โหลดนี้สำหรับการส่งต่อเท่านั้นโดยไม่ดึงข้อมูลงาน",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "โหมด AB Download Manager",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "เปิดกล่องโต้ตอบเพิ่มการดาวน์โหลด (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "เริ่มทันที (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "เมธอด HTTP",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "ส่วนหัวแบบกำหนดเอง (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "เทมเพลตเนื้อหาคำขอ",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "เทมเพลต URL Scheme",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "ไม่ต้องใช้สิทธิ์โฮสต์",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "ตัวอย่าง URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "URL การเชื่อมต่อ พอร์ต โปรโตคอล หรือข้อมูลรับรองมีการเปลี่ยนแปลง การบันทึกจะรีเซ็ตการยืนยันและนำเป้าหมายนี้ออกจากเมนูคลิกขวาจนกว่าจะยืนยันใหม่",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "โปรดป้อน URL ปลายทาง http:// หรือ https:// ที่ถูกต้อง",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "ส่วนหัวแบบกำหนดเองต้องเป็นอ็อบเจ็กต์ JSON ที่ถูกต้อง",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "บันทึก \"{}\" แล้ว จำเป็นต้องยืนยันใหม่หลังเปลี่ยนค่าการเชื่อมต่อ",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "บันทึก \"{}\" แล้ว",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "ยืนยัน \"{}\" สำเร็จแล้ว",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "การตรวจสอบเสร็จสิ้น: ผ่าน {} ไม่ผ่าน {}",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "เปิดลิงก์ทดสอบสำหรับ \"{}\" แล้ว โปรดยืนยันด้านล่างหากแอปเปิดขึ้น",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "ยืนยันว่า \"{}\" เปิดขึ้นบนอุปกรณ์นี้เพื่อเปิดใช้งานรายการเมนูคลิกขวา:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "ยืนยันและเปิดใช้งาน",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "API ภายในเครื่องเน้นการเพิ่มงานและไม่มีโปรโตคอลแสดงรายการความคืบหน้ามาตรฐาน",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "ปลายทาง /flashgot ภายในเครื่องส่งข้อมูลทางเดียวไปยัง LinkGrabber โดยไม่มีการสอบถามความคืบหน้าแบบสด",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "ปลายทาง HTTP แบบกำหนดเองไม่มีสคีมาสอบถามสถานะหรือการควบคุมที่เป็นมาตรฐานเดียวกัน",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "โปรโตคอลระบบ thunder:// เปิดใช้งานแบบทางเดียวโดยไม่มีการส่งกลับความคืบหน้า",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "URL Scheme แบบกำหนดเองของระบบปฏิบัติการเปิดใช้งานแบบทางเดียวและไม่สามารถซิงค์ความคืบหน้าการดาวน์โหลดได้",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "การเชื่อมต่อถูกปฏิเสธ ตัวดาวน์โหลดอาจปิดอยู่ ถอนการติดตั้งแล้ว หรือใช้พอร์ตอื่น",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "หมดเวลาการเชื่อมต่อ โปรดตรวจสอบตัวดาวน์โหลดและการเชื่อมต่อเครือข่าย",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "การยืนยันตัวตนล้มเหลว โทเค็นหรือข้อมูลรับรองอาจมีการเปลี่ยนแปลง",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "เส้นทางปลายทางหรือโปรโตคอลไม่ตรงกัน โปรดตรวจสอบ URL พอร์ต และประเภทตัวดาวน์โหลด",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "ไม่มีสิทธิ์เข้าถึงโฮสต์หรือสิทธิ์ถูกเพิกถอน โปรดอนุญาตใหม่อีกครั้ง",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "คำขอล้มเหลว โปรดตรวจสอบการตั้งค่าตัวดาวน์โหลด",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "ส่งไปยัง {}",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "ส่งไปยังตัวดาวน์โหลดภายนอก",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "ส่งไปยัง {} ไม่สำเร็จ",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "ส่งไปยัง {} แล้ว",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "ดาวน์โหลดในเบราว์เซอร์",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "แก้ไขการตั้งค่า",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "ส่งไปยังตัวดาวน์โหลดภายนอก",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "ไม่สามารถส่งต่อลิงก์ blob/data ภายในเครื่องได้",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "ส่งไปยัง:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "ค่าเริ่มต้นเบราว์เซอร์",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "ส่ง",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "เลือกเป็นชุดและส่งต่อ",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "เลือกแล้ว {} รายการ",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "เลือกทั้งหมด",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "ไม่สามารถส่งต่องานภายนอกเป็นชุดได้",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "ส่ง {} รายการไปยัง {} แล้ว",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "ส่งไปยัง {} แล้ว",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "ส่งไปยัง {} แล้ว (ส่งต่ออย่างเดียว ไม่แสดงในแผง)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "รีเฟรชความคืบหน้าภายนอก",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "อัปเดตความคืบหน้าภายนอกแล้ว",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "ตัวดาวน์โหลดภายนอกบางรายการไม่สามารถติดต่อได้",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "ในแผง",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "ส่งต่ออย่างเดียว",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "ตัวดาวน์โหลดภายนอก {} รายการติดต่อไม่ได้ ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "ตัวดาวน์โหลดภายนอก {} รายการยังไม่ยืนยัน ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "ยังไม่ยืนยันหรือเปลี่ยนการตั้งค่า การซิงค์ความคืบหน้าถูกหยุดชั่วคราวจนกว่าจะยืนยัน",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "ตรวจสอบ",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "ซ่อน",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "ข้อมูล",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "คลิกป้ายใต้ไอคอนภายนอกเพื่อกรอง",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "คลิกป้ายไอคอนภายนอกเพื่อกรอง · เป้าหมายส่งต่ออย่างเดียว {} รายการ",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "แซนด์บ็อกซ์ของเบราว์เซอร์ไม่อนุญาตให้เปิดไฟล์ภายนอกโดยตรง ให้คัดลอกเส้นทางที่บันทึกแทน การล้างรายการมีผลเฉพาะบันทึกของเบราว์เซอร์เท่านั้น",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "เป้าหมายแบบส่งต่ออย่างเดียว ({}) ไม่รองรับการซิงค์ความคืบหน้าและไม่แสดงในรายการนี้",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "จาก {} (คลิกเพื่อกรอง)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · ไม่สามารถเปิดไฟล์ภายนอกได้โดยตรง โปรดคัดลอกเส้นทางที่บันทึกแทน",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "คัดลอกเส้นทางที่บันทึก",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "เปิด WebUI",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "หยุดชั่วคราว",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "เสร็จสมบูรณ์",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "ข้อผิดพลาด",
+    "description": "External downloader UI: extTaskError"
   }
 }

@@ -766,5 +766,633 @@
   "showCopyUrlButtonDescSetting": {
     "message": "카드에 마우스를 올리면 한 번의 클릭으로 링크를 복사할 수 있습니다(링크 숨김 시 항상 활성화)",
     "description": "Description for showCopyUrlButtonSetting"
+  },
+  "extTitle": {
+    "message": "외부 다운로더",
+    "description": "External downloader UI: extTitle"
+  },
+  "extSubtitle": {
+    "message": "다운로드를 전달하고 외부 진행 상태 동기화",
+    "description": "External downloader UI: extSubtitle"
+  },
+  "extEnableSetting": {
+    "message": "외부 다운로더 활성화",
+    "description": "External downloader UI: extEnableSetting"
+  },
+  "extEnableDesc": {
+    "message": "브라우저 다운로드, 수동 URL 또는 마우스 오른쪽 클릭 메뉴 항목을 타사 다운로더로 전달합니다. 꺼져 있으면 기본 UI가 유지됩니다.",
+    "description": "External downloader UI: extEnableDesc"
+  },
+  "extPanelCapableGroupTitle": {
+    "message": "다운로드 패널에 동기화 (6종)",
+    "description": "External downloader UI: extPanelCapableGroupTitle"
+  },
+  "extPanelCapableGroupShort": {
+    "message": "실시간 진행률 및 일시정지/재개 제어",
+    "description": "External downloader UI: extPanelCapableGroupShort"
+  },
+  "extPanelCapableGroupNote": {
+    "message": "Aria2, Motrix, Gopeed, Synology Download Station, qBittorrent, Transmission. 팝업 목록에 진행률을 표시하고 일시정지/재개/제거할 수 있습니다.",
+    "description": "External downloader UI: extPanelCapableGroupNote"
+  },
+  "extSendOnlyGroupTitle": {
+    "message": "전송 전용 (7종)",
+    "description": "External downloader UI: extSendOnlyGroupTitle"
+  },
+  "extSendOnlyGroupShort": {
+    "message": "전달만 수행, 패널에 표시 안 됨",
+    "description": "External downloader UI: extSendOnlyGroupShort"
+  },
+  "extSendOnlyGroupNote": {
+    "message": "AB DM, JDownloader 2, 사용자 지정 Webhook 및 Thunder, Downie, Folx, 사용자 지정 URL Scheme. 진행률 동기화 없이 작업만 전달합니다.",
+    "description": "External downloader UI: extSendOnlyGroupNote"
+  },
+  "extTargetsSectionTitle": {
+    "message": "구성된 다운로더",
+    "description": "External downloader UI: extTargetsSectionTitle"
+  },
+  "extTargetsSummary": {
+    "message": "총 {}개 · 컨텍스트 메뉴용 {}개 확인됨",
+    "description": "External downloader UI: extTargetsSummary"
+  },
+  "extFilterAll": {
+    "message": "전체",
+    "description": "External downloader UI: extFilterAll"
+  },
+  "extFilterBrowser": {
+    "message": "브라우저",
+    "description": "External downloader UI: extFilterBrowser"
+  },
+  "extFilterPanel": {
+    "message": "패널 동기화",
+    "description": "External downloader UI: extFilterPanel"
+  },
+  "extFilterSendOnly": {
+    "message": "전송 전용",
+    "description": "External downloader UI: extFilterSendOnly"
+  },
+  "extVerifyAll": {
+    "message": "모두 확인",
+    "description": "External downloader UI: extVerifyAll"
+  },
+  "extVerifying": {
+    "message": "확인 중...",
+    "description": "External downloader UI: extVerifying"
+  },
+  "extVerifyAction": {
+    "message": "확인",
+    "description": "External downloader UI: extVerifyAction"
+  },
+  "extTestLaunchAction": {
+    "message": "실행 테스트",
+    "description": "External downloader UI: extTestLaunchAction"
+  },
+  "extRetryVerify": {
+    "message": "다시 확인",
+    "description": "External downloader UI: extRetryVerify"
+  },
+  "extAddTarget": {
+    "message": "다운로더 추가",
+    "description": "External downloader UI: extAddTarget"
+  },
+  "extEditTargetTitle": {
+    "message": "다운로더 편집",
+    "description": "External downloader UI: extEditTargetTitle"
+  },
+  "extEditAction": {
+    "message": "편집",
+    "description": "External downloader UI: extEditAction"
+  },
+  "extDeleteAction": {
+    "message": "삭제",
+    "description": "External downloader UI: extDeleteAction"
+  },
+  "extDeleteConfirm": {
+    "message": "\"{}\" 및 로컬 자격 증명을 삭제하시겠습니까?",
+    "description": "External downloader UI: extDeleteConfirm"
+  },
+  "extSaveAction": {
+    "message": "저장",
+    "description": "External downloader UI: extSaveAction"
+  },
+  "extPreviewRequest": {
+    "message": "요청 미리보기",
+    "description": "External downloader UI: extPreviewRequest"
+  },
+  "extDefaultLabel": {
+    "message": "기본값",
+    "description": "External downloader UI: extDefaultLabel"
+  },
+  "extSetDefault": {
+    "message": "기본값으로 설정",
+    "description": "External downloader UI: extSetDefault"
+  },
+  "extHiddenInPanelTag": {
+    "message": "패널에서 숨김",
+    "description": "External downloader UI: extHiddenInPanelTag"
+  },
+  "extStatusVerified": {
+    "message": "확인됨",
+    "description": "External downloader UI: extStatusVerified"
+  },
+  "extStatusVerifiedManual": {
+    "message": "승인됨",
+    "description": "External downloader UI: extStatusVerifiedManual"
+  },
+  "extStatusUnverified": {
+    "message": "미확인",
+    "description": "External downloader UI: extStatusUnverified"
+  },
+  "extStatusOffline": {
+    "message": "연결 실패",
+    "description": "External downloader UI: extStatusOffline"
+  },
+  "extStatusPermissionRevoked": {
+    "message": "권한 취소됨",
+    "description": "External downloader UI: extStatusPermissionRevoked"
+  },
+  "extStatusInContextMenu": {
+    "message": "컨텍스트 메뉴에 포함",
+    "description": "External downloader UI: extStatusInContextMenu"
+  },
+  "extStatusNotInContextMenu": {
+    "message": "컨텍스트 메뉴에 미포함",
+    "description": "External downloader UI: extStatusNotInContextMenu"
+  },
+  "extTargetsEmpty": {
+    "message": "이 카테고리에 외부 다운로더가 아직 없습니다. \"다운로더 추가\"를 클릭하여 시작하세요.",
+    "description": "External downloader UI: extTargetsEmpty"
+  },
+  "extBehaviorSectionTitle": {
+    "message": "전달 및 목록 동작",
+    "description": "External downloader UI: extBehaviorSectionTitle"
+  },
+  "extShowInListSetting": {
+    "message": "외부 작업을 다운로드 패널에 통합",
+    "description": "External downloader UI: extShowInListSetting"
+  },
+  "extShowInListDesc": {
+    "message": "외부 작업이나 연결 문제가 있을 때만 소스 필터 막대를 표시하고, 그 외에는 기본적으로 숨깁니다. 팝업이 열려 있을 때만 폴링합니다.",
+    "description": "External downloader UI: extShowInListDesc"
+  },
+  "extContextMenuSetting": {
+    "message": "웹 페이지 컨텍스트 메뉴 (확인된 대상만)",
+    "description": "External downloader UI: extContextMenuSetting"
+  },
+  "extContextMenuDesc": {
+    "message": "활성화되고 확인된 대상만 컨텍스트 메뉴에 표시됩니다. URL, 포트, 프로토콜 또는 자격 증명을 변경하면 다시 테스트할 때까지 확인 상태가 초기화됩니다.",
+    "description": "External downloader UI: extContextMenuDesc"
+  },
+  "extAutoHideFailedMenuSetting": {
+    "message": "실패한 대상을 컨텍스트 메뉴에서 자동 숨김",
+    "description": "External downloader UI: extAutoHideFailedMenuSetting"
+  },
+  "extAutoHideFailedMenuDesc": {
+    "message": "소프트웨어 미설치, 포트 변경 또는 인증 오류로 전달이 실패하면 컨텍스트 메뉴에서 숨기고 브라우저 다운로드 대체를 제안합니다.",
+    "description": "External downloader UI: extAutoHideFailedMenuDesc"
+  },
+  "extContextMenuPreviewTitle": {
+    "message": "활성 컨텍스트 메뉴 대상",
+    "description": "External downloader UI: extContextMenuPreviewTitle"
+  },
+  "extContextMenuPreviewCount": {
+    "message": "{}개 확인됨",
+    "description": "External downloader UI: extContextMenuPreviewCount"
+  },
+  "extContextMenuPreviewEmpty": {
+    "message": "확인된 대상이 아직 없습니다. 대상을 확인하여 웹 컨텍스트 메뉴 항목을 활성화하세요.",
+    "description": "External downloader UI: extContextMenuPreviewEmpty"
+  },
+  "extContextMenuExcluded": {
+    "message": "제외됨 (미확인 또는 실패): {}",
+    "description": "External downloader UI: extContextMenuExcluded"
+  },
+  "extShowCardButtonSetting": {
+    "message": "다운로드 카드에 전달 버튼 표시",
+    "description": "External downloader UI: extShowCardButtonSetting"
+  },
+  "extShowCardButtonDesc": {
+    "message": "http/https/ftp/magnet 항목에 빠른 전달 아이콘을 표시합니다. 로컬 blob/data 링크는 자동으로 비활성화됩니다.",
+    "description": "External downloader UI: extShowCardButtonDesc"
+  },
+  "extMultiTargetModeSetting": {
+    "message": "다중 대상 시 카드 클릭 동작",
+    "description": "External downloader UI: extMultiTargetModeSetting"
+  },
+  "extMultiTargetModeDesc": {
+    "message": "전달 버튼을 클릭할 때 대상 선택기를 열지 또는 기본 대상으로 바로 보낼지 선택합니다.",
+    "description": "External downloader UI: extMultiTargetModeDesc"
+  },
+  "extMultiTargetMenu": {
+    "message": "대상 선택",
+    "description": "External downloader UI: extMultiTargetMenu"
+  },
+  "extMultiTargetDefault": {
+    "message": "기본 대상으로 전송",
+    "description": "External downloader UI: extMultiTargetDefault"
+  },
+  "extAfterSendActiveSetting": {
+    "message": "진행 중인 다운로드 전달 후 처리",
+    "description": "External downloader UI: extAfterSendActiveSetting"
+  },
+  "extAfterSendActiveDesc": {
+    "message": "외부 다운로더로 넘긴 후 원래 브라우저 다운로드를 어떻게 처리할지 선택합니다.",
+    "description": "External downloader UI: extAfterSendActiveDesc"
+  },
+  "extAfterSendKeep": {
+    "message": "유지",
+    "description": "External downloader UI: extAfterSendKeep"
+  },
+  "extAfterSendPause": {
+    "message": "일시정지",
+    "description": "External downloader UI: extAfterSendPause"
+  },
+  "extAfterSendCancel": {
+    "message": "취소",
+    "description": "External downloader UI: extAfterSendCancel"
+  },
+  "extBatchSelectSetting": {
+    "message": "다중 선택 일괄 전달 활성화",
+    "description": "External downloader UI: extBatchSelectSetting"
+  },
+  "extBatchSelectDesc": {
+    "message": "팝업 상단에 다중 선택 전환 버튼을 추가하여 여러 브라우저 다운로드를 한 번에 전달합니다.",
+    "description": "External downloader UI: extBatchSelectDesc"
+  },
+  "extNewDownloadTargetSetting": {
+    "message": "새 다운로드에서 외부 대상 선택 허용",
+    "description": "External downloader UI: extNewDownloadTargetSetting"
+  },
+  "extNewDownloadTargetDesc": {
+    "message": "팝업의 수동 URL 입력란 아래에 대상 선택기를 추가합니다.",
+    "description": "External downloader UI: extNewDownloadTargetDesc"
+  },
+  "extShowNotificationSetting": {
+    "message": "컨텍스트 메뉴 전송 시 알림 표시",
+    "description": "External downloader UI: extShowNotificationSetting"
+  },
+  "extShowNotificationDesc": {
+    "message": "웹 페이지 컨텍스트 메뉴에서 링크를 직접 전달할 때 간단한 확인 알림을 표시합니다.",
+    "description": "External downloader UI: extShowNotificationDesc"
+  },
+  "extSecuritySectionTitle": {
+    "message": "로컬 자격 증명 및 호스트 권한",
+    "description": "External downloader UI: extSecuritySectionTitle"
+  },
+  "extLocalSecretsCount": {
+    "message": "로컬에 저장된 자격 증명 {}개",
+    "description": "External downloader UI: extLocalSecretsCount"
+  },
+  "extLocalIsolationTitle": {
+    "message": "자격 증명 및 확인 상태는 이 기기에만 저장됩니다",
+    "description": "External downloader UI: extLocalIsolationTitle"
+  },
+  "extLocalIsolationDesc": {
+    "message": "토큰, 비밀번호 및 기기 확인 상태는 chrome.storage.local에만 엄격히 저장되며 기기 간에 동기화되지 않습니다.",
+    "description": "External downloader UI: extLocalIsolationDesc"
+  },
+  "extGrantedOriginsEmpty": {
+    "message": "아직 부여된 외부 호스트 권한이 없습니다.",
+    "description": "External downloader UI: extGrantedOriginsEmpty"
+  },
+  "extRevokeOrigin": {
+    "message": "취소",
+    "description": "External downloader UI: extRevokeOrigin"
+  },
+  "extOriginRevokedToast": {
+    "message": "{}의 권한을 취소했습니다",
+    "description": "External downloader UI: extOriginRevokedToast"
+  },
+  "extFieldName": {
+    "message": "표시 이름",
+    "description": "External downloader UI: extFieldName"
+  },
+  "extFieldEndpoint": {
+    "message": "엔드포인트 URL",
+    "description": "External downloader UI: extFieldEndpoint"
+  },
+  "extSingleOriginNote": {
+    "message": "단일 출처 권한",
+    "description": "External downloader UI: extSingleOriginNote"
+  },
+  "extOriginScopeLabel": {
+    "message": "권한 범위: ",
+    "description": "External downloader UI: extOriginScopeLabel"
+  },
+  "extFieldToken": {
+    "message": "비밀 토큰 (선택 사항)",
+    "description": "External downloader UI: extFieldToken"
+  },
+  "extLocalOnlyTag": {
+    "message": "로컬 전용",
+    "description": "External downloader UI: extLocalOnlyTag"
+  },
+  "extFieldUsername": {
+    "message": "사용자 이름",
+    "description": "External downloader UI: extFieldUsername"
+  },
+  "extFieldPassword": {
+    "message": "비밀번호",
+    "description": "External downloader UI: extFieldPassword"
+  },
+  "extFieldSaveDir": {
+    "message": "저장 디렉터리 (선택 사항)",
+    "description": "External downloader UI: extFieldSaveDir"
+  },
+  "extFieldSaveDirPlaceholder": {
+    "message": "비워 두면 다운로더 기본값 사용",
+    "description": "External downloader UI: extFieldSaveDirPlaceholder"
+  },
+  "extFieldWebUiUrl": {
+    "message": "WebUI URL (선택 사항)",
+    "description": "External downloader UI: extFieldWebUiUrl"
+  },
+  "extFieldShowInPanel": {
+    "message": "다운로드 패널에 진행률 표시",
+    "description": "External downloader UI: extFieldShowInPanel"
+  },
+  "extFieldShowInPanelDesc": {
+    "message": "끄면 작업을 폴링하지 않고 전달 전용으로만 사용합니다.",
+    "description": "External downloader UI: extFieldShowInPanelDesc"
+  },
+  "extFieldAbdmMode": {
+    "message": "AB Download Manager 모드",
+    "description": "External downloader UI: extFieldAbdmMode"
+  },
+  "extFieldAbdmModeDialog": {
+    "message": "다운로드 추가 대화상자 열기 (/add)",
+    "description": "External downloader UI: extFieldAbdmModeDialog"
+  },
+  "extFieldAbdmModeHeadless": {
+    "message": "즉시 시작 (/start-headless-download)",
+    "description": "External downloader UI: extFieldAbdmModeHeadless"
+  },
+  "extFieldHttpMethod": {
+    "message": "HTTP 메서드",
+    "description": "External downloader UI: extFieldHttpMethod"
+  },
+  "extFieldCustomHeaders": {
+    "message": "사용자 지정 헤더 (JSON)",
+    "description": "External downloader UI: extFieldCustomHeaders"
+  },
+  "extFieldBodyTemplate": {
+    "message": "요청 본문 템플릿",
+    "description": "External downloader UI: extFieldBodyTemplate"
+  },
+  "extFieldSchemeTemplate": {
+    "message": "URL Scheme 템플릿",
+    "description": "External downloader UI: extFieldSchemeTemplate"
+  },
+  "extNoNetworkPermNote": {
+    "message": "호스트 권한 필요 없음",
+    "description": "External downloader UI: extNoNetworkPermNote"
+  },
+  "extSchemeSampleLabel": {
+    "message": "미리보기 URI: ",
+    "description": "External downloader UI: extSchemeSampleLabel"
+  },
+  "extConfigDriftWarning": {
+    "message": "연결 URL, 포트, 프로토콜 또는 자격 증명이 변경되었습니다. 저장하면 확인 상태가 초기화되며 다시 확인할 때까지 컨텍스트 메뉴에서 제거됩니다.",
+    "description": "External downloader UI: extConfigDriftWarning"
+  },
+  "extInvalidUrl": {
+    "message": "유효한 http:// 또는 https:// 엔드포인트 URL을 입력하세요.",
+    "description": "External downloader UI: extInvalidUrl"
+  },
+  "extInvalidHeadersJson": {
+    "message": "사용자 지정 헤더는 유효한 JSON 객체여야 합니다.",
+    "description": "External downloader UI: extInvalidHeadersJson"
+  },
+  "extConfigDriftedSaved": {
+    "message": "\"{}\"이(가) 저장되었습니다. 연결 변경으로 인해 다시 확인해야 합니다.",
+    "description": "External downloader UI: extConfigDriftedSaved"
+  },
+  "extProfileSaved": {
+    "message": "\"{}\"이(가) 저장되었습니다",
+    "description": "External downloader UI: extProfileSaved"
+  },
+  "extVerifySuccess": {
+    "message": "\"{}\" 확인 성공",
+    "description": "External downloader UI: extVerifySuccess"
+  },
+  "extVerifyAllSummary": {
+    "message": "확인 완료: {}개 성공, {}개 실패",
+    "description": "External downloader UI: extVerifyAllSummary"
+  },
+  "extSchemeLaunchPrompt": {
+    "message": "\"{}\" 테스트 링크를 실행했습니다. 앱이 열렸다면 아래에서 확인해 주세요.",
+    "description": "External downloader UI: extSchemeLaunchPrompt"
+  },
+  "extSchemeConfirmPrompt": {
+    "message": "컨텍스트 메뉴 항목을 활성화하려면 이 기기에서 \"{}\"이(가) 열렸는지 확인하세요:",
+    "description": "External downloader UI: extSchemeConfirmPrompt"
+  },
+  "extSchemeConfirmAction": {
+    "message": "확인 및 활성화",
+    "description": "External downloader UI: extSchemeConfirmAction"
+  },
+  "extReasonAbdm": {
+    "message": "로컬 API는 작업 추가 중심이며 표준 진행률 목록 조회 프로토콜을 지원하지 않습니다.",
+    "description": "External downloader UI: extReasonAbdm"
+  },
+  "extReasonJdownloader": {
+    "message": "로컬 /flashgot 엔드포인트는 실시간 진행률 조회 없이 LinkGrabber로 단방향 전송만 지원합니다.",
+    "description": "External downloader UI: extReasonJdownloader"
+  },
+  "extReasonWebhook": {
+    "message": "사용자 지정 HTTP 엔드포인트에는 통합된 상태 조회 또는 제어 스키마가 없습니다.",
+    "description": "External downloader UI: extReasonWebhook"
+  },
+  "extReasonThunder": {
+    "message": "시스템 thunder:// 프로토콜은 진행률 피드백 없이 단방향으로만 실행됩니다.",
+    "description": "External downloader UI: extReasonThunder"
+  },
+  "extReasonScheme": {
+    "message": "사용자 지정 OS URL Scheme은 단방향 실행만 지원하며 다운로드 진행률을 동기화할 수 없습니다.",
+    "description": "External downloader UI: extReasonScheme"
+  },
+  "extErrConnectionRefused": {
+    "message": "연결이 거부되었습니다. 다운로더가 닫혀 있거나 설치되지 않았거나 다른 포트를 사용 중일 수 있습니다.",
+    "description": "External downloader UI: extErrConnectionRefused"
+  },
+  "extErrTimeout": {
+    "message": "연결 시간이 초과되었습니다. 다운로더 및 네트워크 연결을 확인하세요.",
+    "description": "External downloader UI: extErrTimeout"
+  },
+  "extErrAuthFailed": {
+    "message": "인증에 실패했습니다. 토큰 또는 자격 증명이 변경되었을 수 있습니다.",
+    "description": "External downloader UI: extErrAuthFailed"
+  },
+  "extErrProtocolMismatch": {
+    "message": "엔드포인트 경로 또는 프로토콜이 일치하지 않습니다. URL, 포트 및 다운로더 유형을 확인하세요.",
+    "description": "External downloader UI: extErrProtocolMismatch"
+  },
+  "extErrPermissionRevoked": {
+    "message": "호스트 접근 권한이 없거나 취소되었습니다. 다시 권한을 부여하세요.",
+    "description": "External downloader UI: extErrPermissionRevoked"
+  },
+  "extErrRequestFailed": {
+    "message": "요청에 실패했습니다. 다운로더 구성을 확인하세요.",
+    "description": "External downloader UI: extErrRequestFailed"
+  },
+  "extContextMenuSendSingle": {
+    "message": "{}(으)로 보내기",
+    "description": "External downloader UI: extContextMenuSendSingle"
+  },
+  "extContextMenuSendParent": {
+    "message": "외부 다운로더로 보내기",
+    "description": "External downloader UI: extContextMenuSendParent"
+  },
+  "extSendFailedTitle": {
+    "message": "{}(으)로 전송 실패",
+    "description": "External downloader UI: extSendFailedTitle"
+  },
+  "extSendSuccessTitle": {
+    "message": "{}(으)로 전송됨",
+    "description": "External downloader UI: extSendSuccessTitle"
+  },
+  "extFallbackBrowserDownload": {
+    "message": "브라우저에서 다운로드",
+    "description": "External downloader UI: extFallbackBrowserDownload"
+  },
+  "extFixConfiguration": {
+    "message": "설정 수정",
+    "description": "External downloader UI: extFixConfiguration"
+  },
+  "extSendToDownloader": {
+    "message": "외부 다운로더로 보내기",
+    "description": "External downloader UI: extSendToDownloader"
+  },
+  "extLocalLinkUnsupported": {
+    "message": "로컬 blob/data 링크는 전달할 수 없습니다",
+    "description": "External downloader UI: extLocalLinkUnsupported"
+  },
+  "extNewDownloadTargetLabel": {
+    "message": "전송 대상:",
+    "description": "External downloader UI: extNewDownloadTargetLabel"
+  },
+  "extTargetBrowserDefault": {
+    "message": "브라우저 기본값",
+    "description": "External downloader UI: extTargetBrowserDefault"
+  },
+  "extSendAction": {
+    "message": "보내기",
+    "description": "External downloader UI: extSendAction"
+  },
+  "extBatchSelectMode": {
+    "message": "일괄 선택 및 전달",
+    "description": "External downloader UI: extBatchSelectMode"
+  },
+  "extBatchSelectedCount": {
+    "message": "{}개 선택됨",
+    "description": "External downloader UI: extBatchSelectedCount"
+  },
+  "extBatchSelectAll": {
+    "message": "모두 선택",
+    "description": "External downloader UI: extBatchSelectAll"
+  },
+  "extBatchSkipExternal": {
+    "message": "외부 작업은 일괄 전달할 수 없습니다",
+    "description": "External downloader UI: extBatchSkipExternal"
+  },
+  "extBatchSentSuccess": {
+    "message": "{}개 항목을 {}(으)로 전송함",
+    "description": "External downloader UI: extBatchSentSuccess"
+  },
+  "extSentToTarget": {
+    "message": "{}(으)로 전송됨",
+    "description": "External downloader UI: extSentToTarget"
+  },
+  "extSentSendOnlyToast": {
+    "message": "{}(으)로 전송됨 (전송 전용, 패널에 표시되지 않음)",
+    "description": "External downloader UI: extSentSendOnlyToast"
+  },
+  "extRefreshProgress": {
+    "message": "외부 진행률 새로고침",
+    "description": "External downloader UI: extRefreshProgress"
+  },
+  "extPollSynced": {
+    "message": "외부 진행률이 업데이트되었습니다",
+    "description": "External downloader UI: extPollSynced"
+  },
+  "extPollPartialFault": {
+    "message": "일부 외부 다운로더에 연결할 수 없습니다",
+    "description": "External downloader UI: extPollPartialFault"
+  },
+  "extInListShort": {
+    "message": "패널 표시",
+    "description": "External downloader UI: extInListShort"
+  },
+  "extSendOnlyShort": {
+    "message": "전송 전용",
+    "description": "External downloader UI: extSendOnlyShort"
+  },
+  "extAlertOfflineSummary": {
+    "message": "외부 다운로더 {}개 연결 불가 ({})",
+    "description": "External downloader UI: extAlertOfflineSummary"
+  },
+  "extAlertUnverifiedSummary": {
+    "message": "외부 다운로더 {}개 미확인 ({})",
+    "description": "External downloader UI: extAlertUnverifiedSummary"
+  },
+  "extAlertUnverifiedDetail": {
+    "message": "미확인 상태이거나 구성이 변경되어 확인될 때까지 진행률 동기화가 일시중지됩니다.",
+    "description": "External downloader UI: extAlertUnverifiedDetail"
+  },
+  "extInspect": {
+    "message": "확인",
+    "description": "External downloader UI: extInspect"
+  },
+  "extCollapse": {
+    "message": "숨기기",
+    "description": "External downloader UI: extCollapse"
+  },
+  "extDetails": {
+    "message": "정보",
+    "description": "External downloader UI: extDetails"
+  },
+  "extFooterSummary": {
+    "message": "필터링하려면 외부 아이콘 아래 레이블을 클릭하세요",
+    "description": "External downloader UI: extFooterSummary"
+  },
+  "extFooterSummaryWithSendOnly": {
+    "message": "필터링하려면 외부 아이콘 레이블 클릭 · 전송 전용 대상 {}개",
+    "description": "External downloader UI: extFooterSummaryWithSendOnly"
+  },
+  "extFooterSandboxDetail": {
+    "message": "브라우저 샌드박스 제한으로 외부 파일을 직접 열 수 없으므로 저장 경로를 복사하세요. 목록 비우기는 브라우저 기록에만 영향을 미칩니다.",
+    "description": "External downloader UI: extFooterSandboxDetail"
+  },
+  "extFooterSendOnlyDetail": {
+    "message": "전송 전용 대상({})은 진행률 동기화를 지원하지 않으므로 여기에 표시되지 않습니다.",
+    "description": "External downloader UI: extFooterSendOnlyDetail"
+  },
+  "extFilterByTargetTooltip": {
+    "message": "{} 출처 (클릭하여 필터링)",
+    "description": "External downloader UI: extFilterByTargetTooltip"
+  },
+  "extSandboxOpenHint": {
+    "message": "{} · 외부 파일은 직접 열 수 없으므로 저장 경로를 복사하세요",
+    "description": "External downloader UI: extSandboxOpenHint"
+  },
+  "extCopySavePath": {
+    "message": "저장 경로 복사",
+    "description": "External downloader UI: extCopySavePath"
+  },
+  "extOpenWebUi": {
+    "message": "WebUI 열기",
+    "description": "External downloader UI: extOpenWebUi"
+  },
+  "extTaskPaused": {
+    "message": "일시정지됨",
+    "description": "External downloader UI: extTaskPaused"
+  },
+  "extTaskComplete": {
+    "message": "완료됨",
+    "description": "External downloader UI: extTaskComplete"
+  },
+  "extTaskError": {
+    "message": "오류",
+    "description": "External downloader UI: extTaskError"
   }
 }

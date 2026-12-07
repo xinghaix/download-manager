@@ -43,6 +43,10 @@
     "offscreen",
     "alarms"
   ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "homepage_url": "https://github.com/xinghaix/download-manager",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
