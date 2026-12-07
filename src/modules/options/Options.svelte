@@ -160,7 +160,7 @@
 </script>
 
 <div class="home">
-  <aside class="el-aside" style:width={isCollapse ? '60px' : '192px'}>
+  <aside class="el-aside" style:width={isCollapse ? '60px' : '220px'}>
     <div class="aside-header">
       <img
         src="{publicPath}img/icon38-white.png"
@@ -327,6 +327,8 @@
     display: flex;
     align-items: center;
     height: 56px;
+    padding-right: 12px;
+    box-sizing: border-box;
     flex-shrink: 0;
     color: var(--opt-sidebar-text, #ffffff);
     user-select: none;
@@ -346,7 +348,9 @@
   }
 
   .aside-header .title {
-    padding-left: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: 8px;
     line-height: 56px;
     font-size: 16px;
     font-weight: 600;
@@ -384,7 +388,7 @@
     align-items: center;
     width: 100%;
     height: 52px;
-    padding: 0 20px;
+    padding: 0 16px;
     border: none;
     border-left: 3px solid transparent;
     outline: none;
@@ -423,6 +427,13 @@
     margin-right: 10px;
     color: inherit;
     flex-shrink: 0;
+  }
+
+  .side-menu-item .menu-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .side-menu-item.is-collapsed .menu-icon {
