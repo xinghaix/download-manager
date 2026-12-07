@@ -15,6 +15,7 @@ let state = {
   itemRefreshTimer: null,
   eraseRefreshTimer: null,
   activeRefreshTimer: null,
+  projectionPruneTimer: null,
   activeProgressTimer: null,
   activeProgressRefreshInFlight: false,
   systemTheme: null,
@@ -602,7 +603,27 @@ async function setDownloadsProjection(projection) {
     updatedAt: Date.now()
   }
   await storage.setSession(DOWNLOADS_PROJECTION_KEY, nextProjection)
+  scheduleProjectionPrune(nextProjection.itemsById)
   return nextProjection
+}
+
+// 过期记录原本只在下次写入时清理，下载批量结束后会一直滞留在 session 存储中（Chrome 109–111 配额仅 1MB）。
+// 最后一次写入后再等一个保留期，届时本次写入的已结束记录必然全部过期，重写一次即可清掉
+function scheduleProjectionPrune(itemsById) {
+  clearTimeout(state.projectionPruneTimer)
+  state.projectionPruneTimer = null
+  const hasRetainedItems = Object.values(itemsById || {}).some(item => item && item.state !== 'in_progress' && item.retainedUntil)
+  if (!hasRetainedItems) {
+    return
+  }
+  state.projectionPruneTimer = setTimeout(async () => {
+    state.projectionPruneTimer = null
+    try {
+      await setDownloadsProjection(await getDownloadsProjection())
+    } catch (error) {
+      console.warn('Prune downloads projection failed:', error)
+    }
+  }, RECENT_DOWNLOAD_KEEP_MS + 100)
 }
 
 function getDownloadsSummary() {
