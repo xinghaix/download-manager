@@ -322,9 +322,6 @@
     if (!externalList.length) {
       return browserList
     }
-    if (!browserList.length) {
-      return externalList
-    }
 
     const rankOf = (item) => {
       if (item.__kind === 'external') {
@@ -340,7 +337,7 @@
 
     const timeOf = (item) => {
       if (typeof item.startTime === 'number') {
-        return item.startTime
+        return Number.isFinite(item.startTime) ? item.startTime : 0
       }
       if (typeof item.startTime === 'string') {
         const parsed = Date.parse(item.startTime)
@@ -349,12 +346,23 @@
       return 0
     }
 
-    return [...browserList, ...externalList].sort((a, b) => {
+    const orderOf = (item) => (
+      typeof item.serverOrder === 'number' && Number.isFinite(item.serverOrder)
+        ? item.serverOrder
+        : Number.MAX_SAFE_INTEGER
+    )
+
+    const combined = browserList.length ? [...browserList, ...externalList] : [...externalList]
+    return combined.sort((a, b) => {
       const rankDiff = rankOf(b) - rankOf(a)
       if (rankDiff !== 0) {
         return rankDiff
       }
-      return timeOf(b) - timeOf(a)
+      const timeDiff = timeOf(b) - timeOf(a)
+      if (timeDiff !== 0) {
+        return timeDiff
+      }
+      return orderOf(a) - orderOf(b)
     })
   })
 

@@ -1,3 +1,4 @@
+import storage from '../storage.js'
 import {
   extractFilenameFromUrl,
   getExternalPreset,
@@ -9,10 +10,20 @@ import { classifyExternalError, ERROR_CODES } from './health.js'
 
 const DEFAULT_TIMEOUT_MS = 5000
 const SEND_TIMEOUT_MS = 8000
+const ARIA2_TASK_TIMESTAMPS_KEY = 'external_downloader_task_timestamps'
+const ARIA2_TASK_TIMESTAMPS_MAX = 300
+const SYNOLOGY_MAX_COMPLETED_TASKS = 50
 
 // 轻量进程内缓存（Service Worker 存活期复用 Transmission Session-Id 与 Synology SID）
 const transmissionSessionCache = new Map()
 const synologySidCache = new Map()
+
+// Aria2 / Motrix 无原生任务时间戳，缓存扩展发送或运行期观测到的任务时间以支持“全部”页准确混排
+let aria2TaskTimestampsCache = null
+let aria2TaskTimestampsLoadPromise = null
+const aria2PolledProfiles = new Set()
+const aria2KnownStoppedGids = new Map()
+const aria2KnownLiveGids = new Map()
 
 function createAdapterError(code, message, httpStatus = null) {
   const err = new Error(message || code)
@@ -142,6 +153,132 @@ function basenameFromPath(pathStr, fallback = '') {
   return base || fallback
 }
 
+function parseTimestampMs(value) {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) && value > 0 ? value : 0
+  }
+  if (typeof value === 'string' && value.trim()) {
+    const parsed = Date.parse(value)
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+  }
+  return 0
+}
+
+function parseUnixSecondsMs(value) {
+  const sec = Number(value)
+  return Number.isFinite(sec) && sec > 0 ? sec * 1000 : 0
+}
+
+function getExternalTaskRank(task) {
+  if (!task) {
+    return 0
+  }
+  if (task.state === 'active') return 3
+  if (task.state === 'paused') return 2
+  return 1
+}
+
+function sortExternalTasks(tasks) {
+  return [...tasks].sort((a, b) => {
+    const rankDiff = getExternalTaskRank(b) - getExternalTaskRank(a)
+    if (rankDiff !== 0) {
+      return rankDiff
+    }
+    const timeA = typeof a.startTime === 'number' && Number.isFinite(a.startTime) ? a.startTime : 0
+    const timeB = typeof b.startTime === 'number' && Number.isFinite(b.startTime) ? b.startTime : 0
+    if (timeB !== timeA) {
+      return timeB - timeA
+    }
+    const orderA = typeof a.serverOrder === 'number' && Number.isFinite(a.serverOrder)
+      ? a.serverOrder
+      : Number.MAX_SAFE_INTEGER
+    const orderB = typeof b.serverOrder === 'number' && Number.isFinite(b.serverOrder)
+      ? b.serverOrder
+      : Number.MAX_SAFE_INTEGER
+    return orderA - orderB
+  })
+}
+
+function getAria2TimestampKey(profileId, gid) {
+  return `${profileId}:${gid}`
+}
+
+async function ensureAria2TaskTimestampsLoaded() {
+  if (aria2TaskTimestampsCache) {
+    return aria2TaskTimestampsCache
+  }
+  if (!aria2TaskTimestampsLoadPromise) {
+    aria2TaskTimestampsLoadPromise = storage.getLocalOnly(ARIA2_TASK_TIMESTAMPS_KEY)
+      .then((raw) => {
+        const cleaned = {}
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          Object.entries(raw).forEach(([key, ts]) => {
+            const num = Number(ts)
+            if (key && Number.isFinite(num) && num > 0) {
+              cleaned[key] = num
+            }
+          })
+        }
+        aria2TaskTimestampsCache = cleaned
+        return cleaned
+      })
+      .catch(() => {
+        aria2TaskTimestampsCache = {}
+        return aria2TaskTimestampsCache
+      })
+      .finally(() => {
+        aria2TaskTimestampsLoadPromise = null
+      })
+  }
+  return aria2TaskTimestampsLoadPromise
+}
+
+function pruneAria2TaskTimestamps(cache) {
+  const entries = Object.entries(cache)
+  if (entries.length <= ARIA2_TASK_TIMESTAMPS_MAX) {
+    return cache
+  }
+  entries.sort((a, b) => b[1] - a[1])
+  const trimmed = {}
+  for (let i = 0; i < ARIA2_TASK_TIMESTAMPS_MAX; i++) {
+    trimmed[entries[i][0]] = entries[i][1]
+  }
+  return trimmed
+}
+
+async function persistAria2TaskTimestamps() {
+  if (!aria2TaskTimestampsCache) {
+    return
+  }
+  aria2TaskTimestampsCache = pruneAria2TaskTimestamps(aria2TaskTimestampsCache)
+  await storage.setLocalOnly(ARIA2_TASK_TIMESTAMPS_KEY, aria2TaskTimestampsCache).catch(() => {})
+}
+
+async function recordAria2TaskTimestamp(profileId, gid, timestampMs) {
+  if (!profileId || !gid || !Number.isFinite(timestampMs) || timestampMs <= 0) {
+    return
+  }
+  const cache = await ensureAria2TaskTimestampsLoaded()
+  const key = getAria2TimestampKey(profileId, gid)
+  if (cache[key] === timestampMs) {
+    return
+  }
+  cache[key] = timestampMs
+  await persistAria2TaskTimestamps()
+}
+
+async function removeAria2TaskTimestamp(profileId, gid) {
+  if (!profileId || !gid) {
+    return
+  }
+  const cache = await ensureAria2TaskTimestampsLoaded()
+  const key = getAria2TimestampKey(profileId, gid)
+  if (Object.prototype.hasOwnProperty.call(cache, key)) {
+    delete cache[key]
+    await persistAria2TaskTimestamps()
+  }
+}
+
 // ========================== Aria2 / Motrix ==========================
 async function aria2RpcCall(profile, secret, method, params = [], timeoutMs = DEFAULT_TIMEOUT_MS) {
   const endpoint = String(profile.endpoint || '').trim()
@@ -203,7 +340,7 @@ async function aria2RpcCall(profile, secret, method, params = [], timeoutMs = DE
   return data.result
 }
 
-function normalizeAria2Task(profileId, item) {
+function normalizeAria2Task(profileId, item, startTime = 0, serverOrder = 0) {
   if (!item || !item.gid) {
     return null
   }
@@ -241,7 +378,8 @@ function normalizeAria2Task(profileId, item) {
     speedBytesPerSecond,
     state,
     error: item.errorMessage || null,
-    startTime: Date.now(),
+    startTime,
+    serverOrder,
     searchKey: basename.toLowerCase()
   }
 }
@@ -291,7 +429,7 @@ async function gopeedFetch(profile, secret, path, options = {}, timeoutMs = DEFA
   return data
 }
 
-function normalizeGopeedTask(profileId, item) {
+function normalizeGopeedTask(profileId, item, serverOrder = 0) {
   if (!item || !item.id) {
     return null
   }
@@ -326,7 +464,8 @@ function normalizeGopeedTask(profileId, item) {
     speedBytesPerSecond: Number(progress.speed) || 0,
     state,
     error: state === 'error' ? 'Gopeed download error' : null,
-    startTime: item.createdAt ? new Date(item.createdAt).getTime() : Date.now(),
+    startTime: parseTimestampMs(item.createdAt),
+    serverOrder,
     searchKey: String(name).toLowerCase()
   }
 }
@@ -412,7 +551,7 @@ async function synologyTaskApi(profile, secret, method, extraParams = {}, retryO
   return data.data
 }
 
-function normalizeSynologyTask(profileId, item) {
+function normalizeSynologyTask(profileId, item, serverOrder = 0) {
   if (!item || !item.id) {
     return null
   }
@@ -445,7 +584,8 @@ function normalizeSynologyTask(profileId, item) {
     speedBytesPerSecond: Number(transfer.speed_download) || 0,
     state,
     error: state === 'error' ? (item.status_extra && item.status_extra.error_detail) || 'Error' : null,
-    startTime: detail.create_time ? Number(detail.create_time) * 1000 : Date.now(),
+    startTime: parseUnixSecondsMs(detail.create_time),
+    serverOrder,
     searchKey: String(name).toLowerCase()
   }
 }
@@ -502,7 +642,7 @@ async function qbitFetch(profile, secret, path, options = {}, retryOn403 = true)
   return res
 }
 
-function normalizeQbitTask(profileId, item) {
+function normalizeQbitTask(profileId, item, serverOrder = 0) {
   if (!item || !item.hash) {
     return null
   }
@@ -543,7 +683,8 @@ function normalizeQbitTask(profileId, item) {
     speedBytesPerSecond,
     state,
     error: state === 'error' ? item.state : null,
-    startTime: item.added_on ? Number(item.added_on) * 1000 : Date.now(),
+    startTime: parseUnixSecondsMs(item.added_on),
+    serverOrder,
     searchKey: String(name).toLowerCase()
   }
 }
@@ -591,7 +732,7 @@ async function transmissionRpcCall(profile, secret, method, args = {}, retryOn40
   return data.arguments || {}
 }
 
-function normalizeTransmissionTask(profileId, item) {
+function normalizeTransmissionTask(profileId, item, serverOrder = 0) {
   if (!item || typeof item.id === 'undefined') {
     return null
   }
@@ -625,7 +766,8 @@ function normalizeTransmissionTask(profileId, item) {
     speedBytesPerSecond: Number(item.rateDownload) || 0,
     state,
     error: item.errorString || null,
-    startTime: item.addedDate ? Number(item.addedDate) * 1000 : Date.now(),
+    startTime: parseUnixSecondsMs(item.addedDate),
+    serverOrder,
     searchKey: String(name).toLowerCase()
   }
 }
@@ -780,7 +922,9 @@ export async function sendTaskToTarget(profile, secret, rawTask) {
       options['user-agent'] = ctx.userAgent
     }
     const gid = await aria2RpcCall(profile, secret, 'aria2.addUri', [[ctx.url], options], SEND_TIMEOUT_MS)
-    return { ok: true, mode: 'http', taskId: String(gid) }
+    const taskId = String(gid)
+    await recordAria2TaskTimestamp(profile.id, taskId, Date.now())
+    return { ok: true, mode: 'http', taskId }
   }
 
   if (presetId === 'gopeed') {
@@ -945,44 +1089,190 @@ export async function listTasksForTarget(profile, secret = null) {
     const calls = [
       { methodName: 'aria2.tellActive', params: [...tokenPrefix, fields] },
       { methodName: 'aria2.tellWaiting', params: [...tokenPrefix, 0, 20, fields] },
-      { methodName: 'aria2.tellStopped', params: [...tokenPrefix, 0, 20, fields] }
+      // Aria2 规范中 offset=-1 表示从停止队列尾部反向取最新 N 条（新→旧），避免历史超过 20 条时新完成任务不可见
+      { methodName: 'aria2.tellStopped', params: [...tokenPrefix, -1, 20, fields] }
     ]
-    const results = await aria2RpcCall(profile, secret, 'system.multicall', [calls], DEFAULT_TIMEOUT_MS)
-    const merged = []
-    if (Array.isArray(results)) {
-      results.forEach((entry) => {
-        const list = Array.isArray(entry) && Array.isArray(entry[0]) ? entry[0] : []
-        list.forEach((raw) => {
-          const item = normalizeAria2Task(profile.id, raw)
-          if (item) {
-            merged.push(item)
+    const [results, timestampCache] = await Promise.all([
+      aria2RpcCall(profile, secret, 'system.multicall', [calls], DEFAULT_TIMEOUT_MS),
+      ensureAria2TaskTimestampsLoaded()
+    ])
+    const extractList = (index) => (
+      Array.isArray(results) && Array.isArray(results[index]) && Array.isArray(results[index][0])
+        ? results[index][0]
+        : []
+    )
+    const activeRaw = extractList(0)
+    const waitingRaw = extractList(1)
+    const stoppedRaw = extractList(2)
+
+    const seenGids = new Set()
+    const liveItems = []
+    const stoppedItems = []
+    const currentLiveGids = new Set()
+    const currentStoppedGids = new Set()
+    const hasBaseline = aria2PolledProfiles.has(profile.id)
+    const prevStoppedGids = aria2KnownStoppedGids.get(profile.id) || new Set()
+    const prevLiveGids = aria2KnownLiveGids.get(profile.id) || new Set()
+    const pollNow = Date.now()
+    let cacheDirty = false
+
+    const pushLive = (raw, isActiveBucket) => {
+      if (!raw || !raw.gid) {
+        return
+      }
+      const gid = String(raw.gid)
+      if (seenGids.has(gid)) {
+        return
+      }
+      seenGids.add(gid)
+      currentLiveGids.add(gid)
+      const cacheKey = getAria2TimestampKey(profile.id, gid)
+      let knownTs = timestampCache[cacheKey] || 0
+      if (!knownTs && (isActiveBucket || (hasBaseline && !prevLiveGids.has(gid)))) {
+        knownTs = pollNow
+        timestampCache[cacheKey] = knownTs
+        cacheDirty = true
+      }
+      const item = normalizeAria2Task(profile.id, raw, knownTs, liveItems.length)
+      if (item) {
+        liveItems.push(item)
+      }
+    }
+
+    activeRaw.forEach(raw => pushLive(raw, true))
+    waitingRaw.forEach(raw => pushLive(raw, false))
+
+    stoppedRaw.forEach((raw) => {
+      if (!raw || !raw.gid) {
+        return
+      }
+      const gid = String(raw.gid)
+      if (seenGids.has(gid)) {
+        return
+      }
+      seenGids.add(gid)
+      currentStoppedGids.add(gid)
+      const item = normalizeAria2Task(profile.id, raw, 0, liveItems.length + stoppedItems.length)
+      if (item) {
+        stoppedItems.push(item)
+      }
+    })
+
+    if (hasBaseline) {
+      // 仅对“刚刚从运行态转入停止态”或“出现在上次最新停止记录之前”的任务补记观测时间，
+      // 避免删除旧任务导致更早历史从尾部滑入窗口时被误判为最新任务
+      let firstKnownStoppedIdx = -1
+      if (prevStoppedGids.size === 0) {
+        firstKnownStoppedIdx = stoppedItems.length
+      } else {
+        for (let i = 0; i < stoppedItems.length; i++) {
+          if (prevStoppedGids.has(stoppedItems[i].rawId)) {
+            firstKnownStoppedIdx = i
+            break
           }
-        })
+        }
+      }
+
+      stoppedItems.forEach((item, idx) => {
+        const gid = item.rawId
+        const isHeadNewArrival = firstKnownStoppedIdx > 0 && idx < firstKnownStoppedIdx
+        const transitionedFromLive = prevLiveGids.has(gid)
+        if (isHeadNewArrival || transitionedFromLive) {
+          const cacheKey = getAria2TimestampKey(profile.id, gid)
+          const candidateTs = Math.max(timestampCache[cacheKey] || 0, pollNow - idx)
+          if (timestampCache[cacheKey] !== candidateTs) {
+            timestampCache[cacheKey] = candidateTs
+            cacheDirty = true
+          }
+        }
       })
     }
-    return merged
+
+    // 自旧到新构造与 tellStopped(-1, 20) 严格单调一致的排序时间戳：
+    // 无已知时间的早期历史保持 startTime=0（避免压过浏览器新下载且不受跨毫秒抖动影响），
+    // 有已知时间或其之后的新完成任务自动保持严格降序与全局传递性
+    let minFloor = 0
+    for (let i = stoppedItems.length - 1; i >= 0; i--) {
+      const task = stoppedItems[i]
+      const knownTs = timestampCache[getAria2TimestampKey(profile.id, task.rawId)] || 0
+      if (knownTs > 0) {
+        task.startTime = Math.max(knownTs, minFloor)
+        minFloor = task.startTime + 1
+      } else if (minFloor > 0) {
+        task.startTime = minFloor
+        minFloor += 1
+      } else {
+        task.startTime = 0
+      }
+    }
+
+    aria2PolledProfiles.add(profile.id)
+    aria2KnownLiveGids.set(profile.id, currentLiveGids)
+    aria2KnownStoppedGids.set(profile.id, currentStoppedGids)
+    if (cacheDirty) {
+      await persistAria2TaskTimestamps()
+    }
+
+    return sortExternalTasks([...liveItems, ...stoppedItems])
   }
 
   if (presetId === 'gopeed') {
     const res = await gopeedFetch(profile, secret, '/api/v1/tasks', { method: 'GET' }, DEFAULT_TIMEOUT_MS)
     const list = Array.isArray(res && res.data) ? res.data : []
-    return list.map(raw => normalizeGopeedTask(profile.id, raw)).filter(Boolean)
+    const normalized = list
+      .map((raw, index) => normalizeGopeedTask(profile.id, raw, list.length - 1 - index))
+      .filter(Boolean)
+    return sortExternalTasks(normalized)
   }
 
   if (presetId === 'synology') {
+    // 群晖 SYNO.DownloadStation.Task list v1 默认按创建时间正序返回且无排序参数，
+    // 省略 offset/limit 拉取完整任务后在本地按状态与 create_time 降序排序再裁剪，避免 >30 条时新任务被截断
     const data = await synologyTaskApi(profile, secret, 'list', {
-      additional: 'detail,transfer',
-      limit: '30',
-      offset: '0'
+      additional: 'detail,transfer'
     })
     const list = Array.isArray(data && data.tasks) ? data.tasks : []
-    return list.map(raw => normalizeSynologyTask(profile.id, raw)).filter(Boolean)
+    const sorted = sortExternalTasks(
+      list.map((raw, index) => normalizeSynologyTask(profile.id, raw, list.length - 1 - index)).filter(Boolean)
+    )
+    const activeOrPaused = sorted.filter(item => item.state === 'active' || item.state === 'paused')
+    const finished = sorted
+      .filter(item => item.state !== 'active' && item.state !== 'paused')
+      .slice(0, SYNOLOGY_MAX_COMPLETED_TASKS)
+    return [...activeOrPaused, ...finished]
   }
 
   if (presetId === 'qbittorrent') {
-    const res = await qbitFetch(profile, secret, '/api/v2/torrents/info?sort=added_on&reverse=true&limit=30', { method: 'GET' })
-    const list = await parseJsonOrThrow(res)
-    return Array.isArray(list) ? list.map(raw => normalizeQbitTask(profile.id, raw)).filter(Boolean) : []
+    const [recentRes, activeRes] = await Promise.all([
+      qbitFetch(profile, secret, '/api/v2/torrents/info?sort=added_on&reverse=true&limit=30', { method: 'GET' }),
+      qbitFetch(profile, secret, '/api/v2/torrents/info?filter=active', { method: 'GET' }).catch(() => null)
+    ])
+    const recentList = await parseJsonOrThrow(recentRes)
+    const activeList = activeRes ? await parseJsonOrThrow(activeRes).catch(() => []) : []
+    const mergedRaw = []
+    const seenHashes = new Set()
+    const appendUnique = (arr) => {
+      if (!Array.isArray(arr)) {
+        return
+      }
+      arr.forEach((raw) => {
+        if (!raw || !raw.hash) {
+          return
+        }
+        const key = String(raw.hash)
+        if (seenHashes.has(key)) {
+          return
+        }
+        seenHashes.add(key)
+        mergedRaw.push(raw)
+      })
+    }
+    appendUnique(activeList)
+    appendUnique(recentList)
+    const normalized = mergedRaw
+      .map((raw, index) => normalizeQbitTask(profile.id, raw, index))
+      .filter(Boolean)
+    return sortExternalTasks(normalized)
   }
 
   if (presetId === 'transmission') {
@@ -990,7 +1280,14 @@ export async function listTasksForTarget(profile, secret = null) {
       fields: ['id', 'name', 'status', 'totalSize', 'percentDone', 'rateDownload', 'downloadDir', 'addedDate', 'errorString']
     })
     const list = Array.isArray(data && data.torrents) ? data.torrents : []
-    return list.map(raw => normalizeTransmissionTask(profile.id, raw)).filter(Boolean)
+    const normalized = list
+      .map((raw, index) => {
+        const numericId = Number(raw && raw.id)
+        const order = Number.isFinite(numericId) ? -numericId : (list.length - 1 - index)
+        return normalizeTransmissionTask(profile.id, raw, order)
+      })
+      .filter(Boolean)
+    return sortExternalTasks(normalized)
   }
 
   return []
@@ -1023,6 +1320,7 @@ export async function controlTaskForTarget(profile, secret, rawId, action) {
       } catch (error) {
         // 忽略重复清理
       }
+      await removeAria2TaskTimestamp(profile.id, String(rawId))
       return { ok: true }
     }
   }
