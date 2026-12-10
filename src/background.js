@@ -37,7 +37,7 @@ let state = {
 }
 
 const ALL_CONTEXT_DOWNLOAD_MENUS = ['link', 'image', 'audio', 'video']
-const pendingDownloadIds = new Set()
+const pendingDownloadUpdates = new Map()
 const pendingErasedIds = new Set()
 const PENDING_DOWNLOAD_CONFIRM_KEY = 'pending_download_confirms'
 const PENDING_POPUP_DOWNLOAD_CONFIRM_KEY = 'pending_popup_download_confirm'
@@ -137,19 +137,29 @@ chrome.downloads.onCreated.addListener((item) => {
   ensureBrowserDownloadUiDisabled().catch(error => {
     console.warn('Disable download UI on download created failed:', error)
   })
-  queueDownloadRefresh(item.id)
+  // Chromium 恢复已结束的历史下载时也会触发 onCreated。
+  queueDownloadRefresh(item.id, {
+    started: item.state === 'in_progress',
+    warning: item.state === 'in_progress' && isDangerousDownload(item)
+  })
 })
 
 // 下载变化监听
 chrome.downloads.onChanged.addListener((delta) => {
   if (delta && typeof delta.id === 'number') {
-    queueDownloadRefresh(delta.id)
+    // 续传的首条更新可能没有 previous；历史终态快照仍需与真实状态变化区分。
+    const changedState = delta.state?.previous ? delta.state.current : null
+    queueDownloadRefresh(delta.id, {
+      started: delta.state?.current === 'in_progress',
+      completed: changedState === 'complete',
+      warning: Boolean(changedState || delta.danger?.previous || (!delta.state && delta.error?.current))
+    })
   }
 })
 
 // 下载删除监听（合并短时间内的批量清除，避免清空列表时触发数百次并发查询与存储写入）
 chrome.downloads.onErased.addListener((id) => {
-  pendingDownloadIds.delete(id)
+  pendingDownloadUpdates.delete(id)
   if (typeof id === 'number') {
     pendingErasedIds.add(id)
   }
@@ -830,12 +840,17 @@ function scheduleActiveDownloadsRefresh() {
   }, 80)
 }
 
-function queueDownloadRefresh(id) {
+function queueDownloadRefresh(id, events) {
   if (typeof id !== 'number') {
     return
   }
 
-  pendingDownloadIds.add(id)
+  const pending = pendingDownloadUpdates.get(id) || {}
+  pendingDownloadUpdates.set(id, {
+    started: pending.started || events.started,
+    completed: pending.completed || events.completed,
+    warning: pending.warning || events.warning
+  })
   if (state.itemRefreshTimer) {
     return
   }
@@ -851,22 +866,22 @@ function queueDownloadRefresh(id) {
 }
 
 async function flushPendingDownloadUpdates() {
-  const ids = [...pendingDownloadIds]
-  pendingDownloadIds.clear()
+  const updates = [...pendingDownloadUpdates]
+  pendingDownloadUpdates.clear()
 
-  if (!ids.length) {
+  if (!updates.length) {
     scheduleActiveDownloadsRefresh()
     return
   }
 
   const [projection, fetchedItems] = await Promise.all([
     getDownloadsProjection(),
-    Promise.all(ids.map(id => getDownloadById(id)))
+    Promise.all(updates.map(([id]) => getDownloadById(id)))
   ])
   projection.removedIds = []
 
-  for (let i = 0; i < ids.length; i++) {
-    const id = ids[i]
+  for (let i = 0; i < updates.length; i++) {
+    const [id, events] = updates[i]
     const item = fetchedItems[i]
     const projectionItem = pickProjectionItemFields(item)
 
@@ -880,17 +895,19 @@ async function flushPendingDownloadUpdates() {
       projection.itemsById[id] = projectionItem
     }
 
-    if (isDangerousDownload(item)) {
-      if (item.state === 'in_progress') {
-        await handleDownloadStartedNotification(item)
-      }
-      await handleDownloadWarningNotification(item)
-    } else if (item.state === 'in_progress') {
+    if (item.state === 'in_progress' && events.started) {
       await handleDownloadStartedNotification(item)
+    }
+
+    if (isDangerousDownload(item)) {
+      if (events.warning) {
+        await handleDownloadWarningNotification(item)
+      }
+    } else if (item.state === 'in_progress' || item.state === 'complete') {
       await deleteDownloadNotificationId(item.id, '-warning')
-    } else if (item.state === 'complete') {
-      await deleteDownloadNotificationId(item.id, '-warning')
-      await handleDownloadCompletedNotification(item)
+      if (item.state === 'complete' && events.completed) {
+        await handleDownloadCompletedNotification(item)
+      }
     } else {
       await deleteAllDownloadNotificationId(item.id)
     }
