@@ -132,27 +132,58 @@ async function initialize() {
   }
 }
 
+function isFreshDownloadItem(item, now = Date.now()) {
+  if (!item || !item.startTime) {
+    return false
+  }
+  const startMs = Date.parse(item.startTime)
+  if (!Number.isFinite(startMs)) {
+    return false
+  }
+  return Math.abs(now - startMs) <= RECENT_DOWNLOAD_KEEP_MS
+}
+
 // 下载创建监听
 chrome.downloads.onCreated.addListener((item) => {
+  if (!item || typeof item.id !== 'number') {
+    return
+  }
+  // Chromium 冷启动恢复历史记录时也会触发已结束记录的 onCreated；
+  // 跳过历史终态记录，避免批量查询、撑大 session 投影并触发冗余清理。
+  const isInProgress = item.state === 'in_progress'
+  if (!isInProgress && (item.state === 'complete' || !isFreshDownloadItem(item))) {
+    return
+  }
+
   ensureBrowserDownloadUiDisabled().catch(error => {
     console.warn('Disable download UI on download created failed:', error)
   })
-  // Chromium 恢复已结束的历史下载时也会触发 onCreated。
   queueDownloadRefresh(item.id, {
-    started: item.state === 'in_progress',
-    warning: item.state === 'in_progress' && isDangerousDownload(item)
+    started: isInProgress,
+    warning: isInProgress && isDangerousDownload(item)
   })
 })
 
 // 下载变化监听
 chrome.downloads.onChanged.addListener((delta) => {
   if (delta && typeof delta.id === 'number') {
-    // 续传的首条更新可能没有 previous；历史终态快照仍需与真实状态变化区分。
-    const changedState = delta.state?.previous ? delta.state.current : null
+    // 续传或扩展重载后的首条更新可能没有 previous；历史终态快照仍需与真实状态变化区分。
+    const hasStateTransition = Boolean(delta.state?.previous)
+    const changedState = hasStateTransition ? delta.state.current : null
+    const isInProgressState = delta.state?.current === 'in_progress'
+    const isInitialInProgressDanger = !hasStateTransition &&
+      isInProgressState &&
+      isDangerousDownload({ state: 'in_progress', danger: delta.danger?.current })
+
     queueDownloadRefresh(delta.id, {
-      started: delta.state?.current === 'in_progress',
+      started: isInProgressState && (hasStateTransition || delta.paused?.current !== true),
       completed: changedState === 'complete',
-      warning: Boolean(changedState || delta.danger?.previous || (!delta.state && delta.error?.current))
+      warning: Boolean(
+        changedState ||
+        delta.danger?.previous ||
+        isInitialInProgressDanger ||
+        (!delta.state && delta.error?.current)
+      )
     })
   }
 })
@@ -184,10 +215,14 @@ async function flushPendingErasedDownloads() {
   }
 
   const eventIdsToUnmark = []
+  const warningNotificationIdsToClear = []
   erasedIds.forEach((id) => {
-    eventIdsToUnmark.push(`${id}-started`, `${id}-completed`, `${id}-warning`)
+    const warningId = `${id}-warning`
+    eventIdsToUnmark.push(`${id}-started`, `${id}-completed`, warningId)
+    warningNotificationIdsToClear.push(warningId)
   })
   await unmarkNotifiedDownloadEvents(eventIdsToUnmark)
+  await clearActiveNotifications(warningNotificationIdsToClear)
 
   const projection = await getDownloadsProjection()
   erasedIds.forEach((id) => {
@@ -840,16 +875,16 @@ function scheduleActiveDownloadsRefresh() {
   }, 80)
 }
 
-function queueDownloadRefresh(id, events) {
+function queueDownloadRefresh(id, events = {}) {
   if (typeof id !== 'number') {
     return
   }
 
   const pending = pendingDownloadUpdates.get(id) || {}
   pendingDownloadUpdates.set(id, {
-    started: pending.started || events.started,
-    completed: pending.completed || events.completed,
-    warning: pending.warning || events.warning
+    started: Boolean(pending.started || events.started),
+    completed: Boolean(pending.completed || events.completed),
+    warning: Boolean(pending.warning || events.warning)
   })
   if (state.itemRefreshTimer) {
     return
@@ -880,6 +915,10 @@ async function flushPendingDownloadUpdates() {
   ])
   projection.removedIds = []
 
+  const eventIdsToUnmark = []
+  const warningNotificationIdsToClear = []
+  const notificationsToDispatch = []
+
   for (let i = 0; i < updates.length; i++) {
     const [id, events] = updates[i]
     const item = fetchedItems[i]
@@ -896,20 +935,37 @@ async function flushPendingDownloadUpdates() {
     }
 
     if (item.state === 'in_progress' && events.started) {
-      await handleDownloadStartedNotification(item)
+      notificationsToDispatch.push({ type: 'started', item })
     }
 
     if (isDangerousDownload(item)) {
       if (events.warning) {
-        await handleDownloadWarningNotification(item)
+        notificationsToDispatch.push({ type: 'warning', item })
       }
     } else if (item.state === 'in_progress' || item.state === 'complete') {
-      await deleteDownloadNotificationId(item.id, '-warning')
+      const warningId = `${item.id}-warning`
+      eventIdsToUnmark.push(warningId)
+      warningNotificationIdsToClear.push(warningId)
       if (item.state === 'complete' && events.completed) {
-        await handleDownloadCompletedNotification(item)
+        notificationsToDispatch.push({ type: 'completed', item })
       }
     } else {
-      await deleteAllDownloadNotificationId(item.id)
+      const warningId = `${item.id}-warning`
+      eventIdsToUnmark.push(`${item.id}-started`, `${item.id}-completed`, warningId)
+      warningNotificationIdsToClear.push(warningId)
+    }
+  }
+
+  await unmarkNotifiedDownloadEvents(eventIdsToUnmark)
+  await clearActiveNotifications(warningNotificationIdsToClear)
+
+  for (const notification of notificationsToDispatch) {
+    if (notification.type === 'started') {
+      await handleDownloadStartedNotification(notification.item)
+    } else if (notification.type === 'warning') {
+      await handleDownloadWarningNotification(notification.item)
+    } else if (notification.type === 'completed') {
+      await handleDownloadCompletedNotification(notification.item)
     }
   }
 
@@ -1512,21 +1568,26 @@ async function isActiveNotification(id) {
   })
 }
 
-// 删除所有通知去重标记
-async function deleteAllDownloadNotificationId(id) {
-  await unmarkNotifiedDownloadEvents([
-    `${id}-started`,
-    `${id}-completed`,
-    `${id}-warning`
-  ])
-}
+async function clearActiveNotifications(ids) {
+  const targets = new Set((Array.isArray(ids) ? ids : [ids]).filter(Boolean))
+  if (!targets.size) {
+    return
+  }
 
-async function deleteDownloadNotificationId(id, suffix) {
-  const notificationId = `${id}${suffix}`
-  await unmarkNotifiedDownloadEvents([notificationId])
-  if (suffix === '-warning' && (await isActiveNotification(notificationId))) {
+  const matchedIds = await enqueueNotificationStackOp(async () => {
+    const activeIds = await getStoredActiveNotificationIds()
+    const matched = activeIds.filter(id => targets.has(id))
+    if (!matched.length) {
+      return []
+    }
+    const next = activeIds.filter(id => !targets.has(id))
+    await storage.setSession(ACTIVE_NOTIFICATIONS_KEY, next)
+    return matched
+  })
+
+  for (const notificationId of matchedIds) {
+    cancelNotificationCloseTimer(notificationId)
     await clearSystemNotification(notificationId)
-    await removeActiveNotification(notificationId)
   }
 }
 
